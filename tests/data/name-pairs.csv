@@ -1,0 +1,101 @@
+a,b,same_person,expected_verdict,note
+MEENA KULKARNI,Meena Kulkarni,yes,same,capitals
+Kamath Vinod,Vinod Kamath,yes,same,holdout: reversed order
+Smt. Geeta Hegde,Geeta Hegde,yes,same,title
+Late Mohan Shetty,Mohan Shetty,yes,same,title
+Dr. Arvind Pai,Arvind Pai,yes,same,title
+SHRI DINESH BABU NAYAK,Dinesh Babu Nayak,yes,same,title and capitals
+Desai Kiran Prakash,Kiran Prakash Desai,yes,same,reversed order
+Mrs Farida Shaikh,SHAIKH FARIDA,yes,same,holdout: title and reversed order
+सुनीता देशपांडे,सुनीता देशपांडे,yes,same,holdout: identical Hindi script
+ಮಂಜುನಾಥ ಗೌಡ,ಮಂಜುನಾಥ ಗೌಡ,yes,same,identical Kannada script
+S. Venkatesan,Subramaniam Venkatesan,yes,initials,holdout: South Indian initial
+K. P. Nambiar,Kunhi Prabhakaran Nambiar,yes,initials,South Indian initials
+Venkataraman S,Venkataraman Seshadri,yes,initials,initial at the end
+T. N. Murugan,Thanjavur Natarajan Murugan,yes,initials,holdout: South Indian initials
+Padma V Iyengar,Padma Varadarajan Iyengar,yes,initials,middle initial
+M S Prakash,Mysore Shivanna Prakash,yes,initials,South Indian initials
+Nagaraj B. K.,Bangalore Krishnappa Nagaraj,yes,initials,holdout: initials and reversed order
+V. Sowmya,Sowmya Vasudevan,yes,initials,initial and reversed order
+Smt. L. Bhavani,Bhavani Loganathan,yes,initials,title with initial and reversed order
+P. Senthil,Senthil,yes,unsure,holdout: initial with nothing to match
+G. R. Kavitha,Kavitha Ramasamy,yes,unsure,one initial with nothing to match
+Kamla Yadav,Kamla Devi Yadav,yes,added_word,Devi added
+Ramesh Gupta,Ramesh Kumar Gupta,yes,added_word,holdout: Kumar added
+Jasbir Gill,Jasbir Singh Gill,yes,added_word,Singh added
+Harpreet Sandhu,Harpreet Kaur Sandhu,yes,added_word,Kaur added
+Shanta Patel,Shanta Ben Patel,yes,added_word,Ben added
+Chhotu Verma,Chhotu Lal Verma,yes,added_word,Lal added
+Savitri Mishra,Savitri Bai Mishra,yes,added_word,holdout: Bai added
+Naresh Solanki,Nareshbhai Solanki,yes,unsure,bhai joined to the name
+Prakash Joshi,Prakash Chandra Joshi,yes,unsure,extra word not on the short list
+Abdul Karim,Abdul Karim Ansari,yes,unsure,holdout: extra surname
+Ravi Naidu,Ravi Teja Naidu,yes,unsure,extra word not on the short list
+Laxmi Narayan Tiwari,Lakshmi Narayan Tiwari,yes,spelling_variant,transliteration
+Sreenivas Reddy,Srinivas Reddy,yes,spelling_variant,transliteration
+Mohammed Irfan Khan,Muhammad Irfan Khan,yes,spelling_variant,holdout: transliteration
+Rajkumar Chaudhary,Rajkumar Choudhary,yes,spelling_variant,transliteration
+Dipak Ghosh,Deepak Ghosh,yes,spelling_variant,transliteration
+Puja Saxena,Pooja Saxena,yes,spelling_variant,transliteration
+Viswanath Bhandari,Vishwanath Bhandari,yes,spelling_variant,holdout: transliteration
+Nirmala Gouda,Nirmala Gowda,yes,spelling_variant,transliteration
+Jyoti Pillai,Jyothi Pillai,yes,spelling_variant,transliteration
+Minaxi Trivedi,Meenakshi Trivedi,yes,unsure,less common transliteration
+Manjnuath Shenoy,Manjunath Shenoy,yes,unsure,typing mistake
+Santosh Pawar,Santsoh Pawar,yes,unsure,holdout: typing mistake
+Anita Sharma,Anita Verma,yes,different,married name replaces surname
+Divya Kulkarni,Divya Joglekar,yes,different,holdout: married name replaces surname
+Rekha Nair,Rekha Nair Menon,yes,unsure,married name added
+Kavya Rao,Kavya Rao Shetty,yes,unsure,married name added
+राजेश वर्मा,Rajesh Verma,yes,unsure,Hindi script against English
+ಲಕ್ಷ್ಮಿ ಹೆಗ್ಡೆ,Lakshmi Hegde,yes,unsure,holdout: Kannada script against English
+Rakesh Kulkarni,Rajesh Kulkarni,no,unsure,near miss
+Sunil Deshmukh,Anil Deshmukh,no,unsure,holdout: near miss brothers
+Suresh Patil,Ramesh Patil,no,unsure,near miss brothers
+Mahesh Jadhav,Naresh Jadhav,no,unsure,near miss
+Dinesh Shukla,Ganesh Shukla,no,unsure,near miss
+Kavita Bose,Savita Bose,no,unsure,near miss sisters
+Anita Das,Sunita Das,no,unsure,holdout: near miss sisters
+Vinay Thakur,Vijay Thakur,no,unsure,near miss
+Harish Acharya,Girish Acharya,no,unsure,holdout: near miss brothers
+Ramya Bhat,Rama Bhat,no,unsure,near miss
+Seema Chopra,Reema Chopra,no,unsure,near miss sisters
+Mohan Rathod,Rohan Rathod,no,unsure,near miss father and son
+Arun Pandey,Varun Pandey,no,unsure,near miss
+Leela Varghese,Sheela Varghese,no,unsure,holdout: near miss sisters
+Kiran Mehra,Karan Mehra,no,unsure,near miss
+Kumar Rajan,Kumari Rajan,no,unsure,near miss brother and sister
+Arjun Malhotra,Pooja Malhotra,no,different,siblings
+Vikram Sethi,Om Prakash Sethi,no,different,holdout: father and son
+Gopal Krishna Bhat,Lalitha Bhat,no,different,husband and wife
+Shyam Sundar Agarwal,Nitin Agarwal,no,different,father and son
+Bhaskar Chavan,Tanvi Chavan,no,different,father and daughter
+Imran Qureshi,Salma Qureshi,no,different,siblings
+Thomas Kurian,Elizabeth Kurian,no,different,holdout: siblings
+Narayan Poojary,Chetan Poojary,no,different,father and son
+Sanjay Bhatt,Sanjay Wagle,no,different,same first name only
+Priya Nambiar,Priya Chatterjee,no,different,holdout: same first name only
+Asha Rane,Asha Fernandes,no,different,same first name only
+Gurpreet Dhillon,Lakshmi Subramanian,no,different,unrelated
+Zubair Merchant,Hemant Bisht,no,different,unrelated
+Nalini Raghavan,Yusuf Kazi,no,different,unrelated
+M. Shankaran,K. Shankaran,no,different,different initials
+A. V. Ranganathan,A. S. Ranganathan,no,different,holdout: different initials
+R. Gopalan,Dinakar Gopalan,no,different,initial does not fit
+S. K. Mohanty,S. P. Mohanty,no,different,different initials
+B. Chandrika,Hariharan Chandrika,no,different,holdout: initial does not fit
+R. Naik,Ramya Naik,no,initials,initial is her brother Rohit
+S. Ganapathy,Suresh Ganapathy,no,initials,holdout: initial is his father Shankar
+V K Menon,Vimala Kumari Menon,no,initials,initials are her husband Vinod Karthik
+D. Fernandes,Daisy Fernandes,no,initials,initial is her brother Denis
+P. Lokesh,Parvati Lokesh,no,initials,holdout: initial is her husband Prasad
+Ram Chauhan,Ram Singh Chauhan,no,added_word,cousins
+Kishan Meena,Kishan Lal Meena,no,added_word,holdout: uncle and nephew
+Shobha Gaikwad,Shobha Devi Gaikwad,no,added_word,sisters-in-law
+Vijay Kadam,Vijay Anand Kadam,no,unsure,uncle and nephew with an extra word
+Ashok Rana,Ashok Pratap Rana,no,unsure,holdout: cousins with an extra word
+राम जोशी,रमा जोशी,no,unsure,Hindi script vowel signs differ
+सुनील यादव,सुनीता यादव,no,unsure,holdout: Hindi script brother and sister
+ರಮೇಶ ಗೌಡ,ಸುರೇಶ ಗೌಡ,no,unsure,holdout: Kannada script near miss brothers
+ಕಮಲ ಭಟ್,ಕೋಮಲ ಭಟ್,no,unsure,Kannada script vowel sign differs
+मीना शर्मा,Rajesh Sharma,no,unsure,Hindi script against English
