@@ -60,7 +60,7 @@ Every rule is in `lib/rules/rules.ts` with its source, link, date checked and le
 ## Privacy
 - No Aadhaar collected or stored, no OTPs, no money, no accounts, no database.
 - Photos are held in memory for one request and never written to disk or logs. Our AI provider may keep them for a time under its own policy, so the consent screen must not promise that every copy is deleted.
-- PAN, account and UAN numbers show only the last four characters on screen.
+- PAN, account and UAN numbers show only the last four characters on screen, except in the form where the family checks or types them.
 - Judges and testers use the fictional papers, not real ones.
 
 ## Not in this version
