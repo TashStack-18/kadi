@@ -35,7 +35,7 @@ export default async function PrivacyPage() {
         </li>
         <li>
           {t(
-            "Your browser keeps a copy of the text reader so it starts faster next time. It holds English letter shapes, not your papers.",
+            "Your browser keeps a copy of the text reader so it starts faster next time. It holds English and Hindi letter shapes, not your papers.",
           )}
         </li>
         <li>{t("Your photos and details are gone from this page when you close or reload it.")}</li>
