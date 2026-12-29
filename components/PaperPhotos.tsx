@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { openPhoto } from "@/lib/blackout/image";
+import { labelInSentence } from "@/lib/labels";
 import { PAPER_KINDS, PAPER_LABELS, type PaperKind } from "@/lib/types";
 import { BlackoutEditor } from "./BlackoutEditor";
 import { PaperIcon } from "./PaperSheet";
@@ -14,10 +15,7 @@ const HELP: Record<PaperKind, string> = {
   death_certificate: "From the registrar or municipal office",
 };
 
-type Photos = Partial<Record<PaperKind, Blob>>;
-
-const inSentence = (kind: PaperKind) =>
-  PAPER_LABELS[kind].replace(/^[A-Z](?=[a-z])/, (letter) => letter.toLowerCase());
+export type Photos = Partial<Record<PaperKind, Blob>>;
 
 function Thumbnail({ photo }: { photo: Blob }) {
   const [url, setUrl] = useState<string>();
@@ -29,20 +27,27 @@ function Thumbnail({ photo }: { photo: Blob }) {
   return url ? <img className={styles.thumbnail} src={url} alt="" /> : null;
 }
 
-export function PaperPhotos() {
+interface Props {
+  /** False when no AI key is set. Then nothing can be sent, and details are typed. */
+  canRead: boolean;
+  reading: boolean;
+  onPhotos: (photos: Photos) => void;
+  onType: () => void;
+}
+
+export function PaperPhotos({ canRead, reading, onPhotos, onType }: Props) {
   const [agreed, setAgreed] = useState(false);
   const [started, setStarted] = useState(false);
   const [photos, setPhotos] = useState<Photos>({});
   const [editing, setEditing] = useState<{ kind: PaperKind; image: ImageBitmap } | null>(null);
   const [opening, setOpening] = useState<PaperKind | null>(null);
   const [error, setError] = useState<{ kind: PaperKind; message: string } | null>(null);
-  const [finished, setFinished] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
   const count = Object.keys(photos).length;
 
   useEffect(() => {
     if (started && !editing) heading.current?.focus();
-  }, [started, editing, finished]);
+  }, [started, editing]);
 
   const choose = async (kind: PaperKind, file: File | undefined) => {
     if (!file) return;
@@ -62,6 +67,22 @@ export function PaperPhotos() {
     setEditing(null);
   };
 
+  if (!canRead) {
+    return (
+      <>
+        <h1>Use your own papers</h1>
+        <p>
+          Photo reading is off right now, so please type the details from each paper. They are not
+          saved.
+        </p>
+        <p>We never ask for an Aadhaar number, an OTP, a password or money.</p>
+        <button type="button" className="button" onClick={onType}>
+          Type the details
+        </button>
+      </>
+    );
+  }
+
   if (!started) {
     return (
       <>
@@ -80,16 +101,18 @@ export function PaperPhotos() {
             <strong>We never ask for an OTP, a password or money.</strong>
           </li>
         </ul>
-        <p className={styles.notice}>
-          Photo reading is not ready yet. For now you can prepare your photos here, and nothing will be sent.
-        </p>
         <label className={styles.consent}>
           <input type="checkbox" checked={agreed} onChange={(event) => setAgreed(event.target.checked)} />
           <span>I understand, and I am allowed to use these papers.</span>
         </label>
-        <button type="button" className="button" disabled={!agreed} onClick={() => setStarted(true)}>
-          Add photos
-        </button>
+        <div className={styles.actions}>
+          <button type="button" className="button" disabled={!agreed} onClick={() => setStarted(true)}>
+            Add photos
+          </button>
+          <button type="button" className="button secondary" onClick={onType}>
+            Type the details instead
+          </button>
+        </div>
       </>
     );
   }
@@ -98,30 +121,13 @@ export function PaperPhotos() {
     return (
       <BlackoutEditor
         image={editing.image}
-        label={inSentence(editing.kind)}
+        label={labelInSentence(editing.kind)}
         onCancel={closeEditor}
         onDone={(photo) => {
           setPhotos((all) => ({ ...all, [editing.kind]: photo }));
           closeEditor();
         }}
       />
-    );
-  }
-
-  if (finished) {
-    return (
-      <>
-        <h1 ref={heading} tabIndex={-1}>
-          Your photos are ready
-        </h1>
-        <p>
-          The next step, reading the photos, is still being built. Nothing has been sent. Your photos are only on this
-          page and will be gone when you close it.
-        </p>
-        <button type="button" className="button secondary" onClick={() => setFinished(false)}>
-          Back to the photos
-        </button>
-      </>
     );
   }
 
@@ -144,7 +150,7 @@ export function PaperPhotos() {
               <div className={styles.paperActions}>
                 <label className="button secondary" data-disabled={opening !== null || undefined}>
                   {photo ? "Change" : "Add photo"}
-                  <span className="visually-hidden"> of the {inSentence(kind)}</span>
+                  <span className="visually-hidden"> of the {labelInSentence(kind)}</span>
                   <input
                     type="file"
                     accept="image/*"
@@ -166,7 +172,7 @@ export function PaperPhotos() {
                       heading.current?.focus();
                     }}
                   >
-                    Remove<span className="visually-hidden"> the {inSentence(kind)}</span>
+                    Remove<span className="visually-hidden"> the {labelInSentence(kind)}</span>
                   </button>
                 )}
               </div>
@@ -179,9 +185,10 @@ export function PaperPhotos() {
           );
         })}
       </ul>
-      <button type="button" className="button" disabled={count === 0} onClick={() => setFinished(true)}>
-        Continue
+      <button type="button" className="button" disabled={count === 0 || reading} onClick={() => onPhotos(photos)}>
+        {reading ? "Reading your photos" : "Read my photos"}
       </button>
+      <p role="status">{reading ? "This can take up to a minute." : ""}</p>
     </>
   );
 }

@@ -1,0 +1,74 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import { labelInSentence } from "@/lib/labels";
+import { PAPER_LABELS, type ChainLink, type Difference, type FamilyAnswer } from "@/lib/types";
+import { PersonName } from "./PersonName";
+import styles from "./flow.module.css";
+
+const ANSWERS: [FamilyAnswer, string][] = [
+  ["same_person", "Same person"],
+  ["different_person", "Someone else"],
+  ["not_sure", "Not sure"],
+];
+
+interface Props {
+  difference: Difference;
+  chain: ChainLink[];
+  note?: string;
+  onAnswer: (answer: FamilyAnswer) => void;
+  onEdit?: () => void;
+}
+
+export function FamilyQuestion({ difference, chain, note, onAnswer, onEdit }: Props) {
+  const { paper, reference, match } = difference;
+  const heading = useRef<HTMLHeadingElement>(null);
+  useEffect(() => heading.current?.focus({ preventScroll: true }), []);
+  const clues = chain.filter(
+    (link) => (link.from === paper || link.to === paper) && (link.strength === "strong" || link.strength === "weak"),
+  );
+
+  return (
+    <div className={`inner ${styles.question}`}>
+      <h1 ref={heading} tabIndex={-1}>
+        Is this the same person?
+      </h1>
+      <dl className={styles.names}>
+        {[
+          { kind: reference, name: match.b, against: null },
+          { kind: paper, name: match.a, against: match.b },
+        ].map(({ kind, name, against }) => (
+          <div key={kind}>
+            <dt>{PAPER_LABELS[kind]}</dt>
+            <dd>
+              <PersonName name={name} reference={against} />
+            </dd>
+          </div>
+        ))}
+      </dl>
+      <p>{match.reason}</p>
+      {clues.length > 0 && (
+        <p>
+          <strong>What may help:</strong> {clues.map((c) => c.basis).join(". ")}.
+        </p>
+      )}
+      <div className={styles.actions}>
+        {ANSWERS.map(([answer, text]) => (
+          <button key={answer} type="button" className="button secondary" onClick={() => onAnswer(answer)}>
+            {text}
+          </button>
+        ))}
+      </div>
+      <p className={styles.small}>
+        Only say &ldquo;same person&rdquo; if you are certain. If you are not, we will not suggest changing the{" "}
+        {labelInSentence(paper)}.
+      </p>
+      {onEdit && (
+        <button type="button" className={styles.back} onClick={onEdit}>
+          A name is typed wrong. Change the details
+        </button>
+      )}
+      {note && <p className={styles.small}>{note}</p>}
+    </div>
+  );
+}

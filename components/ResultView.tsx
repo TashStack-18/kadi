@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+import { labelInSentence } from "@/lib/labels";
 import { PAPER_LABELS, type CaseInput, type CaseResult, type PaperKind } from "@/lib/types";
 import { DifferenceList } from "./DifferenceList";
 import { FixList } from "./FixList";
@@ -13,7 +15,7 @@ function summary({ differences, fixes, questions }: CaseResult): string {
   if (differences.length === 0) return "We found no name differences between these papers.";
   const count = differences.length === 1 ? "One paper spells" : `${COUNT[differences.length] ?? differences.length} papers spell`;
   const first = fixes[0]?.paper;
-  return `${count} the name differently.${first ? ` Start with the ${PAPER_LABELS[first].replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase())}.` : ""}`;
+  return `${count} the name differently.${first ? ` Start with the ${labelInSentence(first)}.` : ""}`;
 }
 
 interface Props {
@@ -21,9 +23,13 @@ interface Props {
   result: CaseResult;
   /** Shown under the heading, for example to say the papers are fictional. */
   note?: string;
+  /** Buttons shown after the steps. */
+  children?: ReactNode;
 }
 
-export function ResultView({ input, result, note }: Props) {
+export function ResultView({ input, result, note, children }: Props) {
+  const conflicts = result.chain.filter((link) => link.strength === "conflict");
+
   return (
     <>
       <div className={styles.top}>
@@ -35,6 +41,8 @@ export function ResultView({ input, result, note }: Props) {
             <p className={styles.notice}>
               <strong>Still to answer:</strong> {names(result.questions)}. We will not suggest a fix for these until you
               are sure.
+              {conflicts.length > 0 &&
+                ` ${conflicts.map((link) => link.basis).join(". ")}. Check the papers again, and ask the office that issued them.`}
             </p>
           )}
           {result.excluded.length > 0 && (
@@ -53,6 +61,7 @@ export function ResultView({ input, result, note }: Props) {
       <div className="inner">
         <div className={styles.section}>
           <FixList fixes={result.fixes} />
+          {children}
         </div>
         <DifferenceList differences={result.differences} />
 
