@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { createContext, useContext, type ReactNode } from "react";
 import { pathIn, translator, withoutLang, type Lang } from "@/lib/i18n/translate";
@@ -13,18 +14,24 @@ export function Language({ lang, children }: { lang: Lang; children: ReactNode }
 export const useLang = () => useContext(Current);
 export const useT = () => translator(useLang());
 
-/** Plain links, because the whole page changes language, including the parts that stay between pages. */
-export function LanguageSwitch() {
-  const lang = useLang();
-  const path = withoutLang(usePathname());
+/** A plain link, because the whole page changes language, including the parts that stay between pages. */
+export function LanguageLink() {
+  const other = useLang() === "hi" ? "en" : "hi";
   return (
-    <div className="languages" role="group" aria-label="Language / भाषा">
-      <a href={pathIn("en", path)} lang="en" hrefLang="en" aria-current={lang === "en" ? "true" : undefined}>
-        English
-      </a>
-      <a href={pathIn("hi", path)} lang="hi" hrefLang="hi" aria-current={lang === "hi" ? "true" : undefined}>
-        हिन्दी
-      </a>
-    </div>
+    <a className="language" href={pathIn(other, withoutLang(usePathname()))} lang={other} hrefLang={other}>
+      {other === "hi" ? "हिन्दी" : "English"}
+    </a>
+  );
+}
+
+/** The one thing to do here. It is not shown on the page it leads to. */
+export function StartLink() {
+  const lang = useLang();
+  const t = useT();
+  if (withoutLang(usePathname()) === "/start") return null;
+  return (
+    <Link href={pathIn(lang, "/start")} className="button small">
+      {t("Your papers")}
+    </Link>
   );
 }
