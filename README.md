@@ -10,7 +10,7 @@ Built for CodeSolstice 2026, theme "Worst Day Ever", by team Claude's Clan: Tash
 
 ## Status
 
-In development. The start page and result screen are live with a fictional family and a result we prepared by hand. The name matching, proof chain logic and photo reading are not built yet.
+In development. The start page and result screen are live with a fictional family and a result we prepared by hand. Families can add photos and black out Aadhaar numbers in the browser, but nothing is sent or read yet. The name matching, proof chain logic and photo reading are not built yet.
 
 ## Run it
 
