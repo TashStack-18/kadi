@@ -76,6 +76,7 @@
 
 /* PF record: a boxed office form */
 .sheet[data-kind="pf"] .name {
+  font-family: var(--font-anek);
   font-stretch: 75%;
   font-weight: 700;
   text-transform: uppercase;

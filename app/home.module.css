@@ -102,7 +102,7 @@
 }
 
 .names [data-kind="passbook"] b { font-family: var(--typed); }
-.names [data-kind="pf"] b { font-stretch: 80%; text-transform: uppercase; }
+.names [data-kind="pf"] b { font-family: var(--font-anek); font-stretch: 80%; text-transform: uppercase; }
 .names [data-kind="death_certificate"] b { font-family: var(--hand); }
 
 .hero .told {

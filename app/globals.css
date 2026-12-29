@@ -184,19 +184,20 @@ main.wide {
   height: 2.75rem;
 }
 
-/* A Hindi word in an English headline hangs from the logo's line. */
-.hinglish {
-  display: inline-block;
-  border-top: 0.075em solid var(--pen);
-  line-height: 1;
-  color: var(--pen);
-  white-space: nowrap;
+/* Hindi has its own lettering: a storybook face for headings, a very clear one for reading. */
+:root:lang(hi) {
+  --body: var(--font-mukta), system-ui, sans-serif;
+  --tale: var(--font-tiro), Georgia, serif;
 }
 
-/* Hindi vowel signs sit above and below the line, so they need room and no squeezing. */
+/* Vowel signs sit above and below the line, so they need room. Tiro has one weight. */
 :lang(hi) :is(h1, h2, h3) {
   letter-spacing: 0;
   line-height: 1.4;
+}
+
+:lang(hi) :is(h1, h2) {
+  font-weight: 400;
 }
 
 .languages {
