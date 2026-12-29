@@ -368,7 +368,6 @@ export const hi: Record<string, string> = {
   "The claimant's identity and address proof": "क्लेम करने वाले की पहचान और पते का सबूत",
   "Preparing the draft": "मसौदा तैयार हो रहा है",
   "Download the draft affidavit": "हलफ़नामे का मसौदा डाउनलोड करें",
-  "The draft is in English.": "यह मसौदा अंग्रेज़ी में है। दस्तख़त करने से पहले किसी से पढ़वाकर समझ लें।",
   "We could not prepare the draft. Reload the page and try again.":
     "हम मसौदा तैयार नहीं कर पाए। पेज दोबारा खोलकर फिर कोशिश करें।",
 
