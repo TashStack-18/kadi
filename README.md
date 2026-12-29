@@ -10,9 +10,17 @@ Built for CodeSolstice 2026, theme "Worst Day Ever", by team Claude's Clan: Tash
 
 ## Status
 
-Working: comparing names, linking papers by shared numbers, asking the family when unsure, ordering the fixes, and a draft affidavit PDF. Families can type the details.
+Working: comparing names, linking papers by shared numbers, asking the family when unsure, ordering the fixes, and a draft affidavit PDF. Families type the details from each paper. Plain code compares them, and no paper details go to an AI service.
 
-Photo reading is built but needs an `ANTHROPIC_API_KEY`. It has been tested with stand-in replies, not yet with the real AI. The matcher has not yet been measured on hand-labelled name pairs.
+Photo reading is built but switched off on the live site. It needs an `ANTHROPIC_API_KEY`, and has only been tested with stand-in replies, never the real AI.
+
+## How well the matcher does
+
+- 100 made-up name pairs: no two different people were called the same person.
+- Over 45,000 pairs of different names from Wikidata: none were joined. Most are easy pairs, so this is not an accuracy figure.
+- Most real spelling variants go to the family as a question. That is on purpose: a wrong "same person" is the costly mistake.
+
+Claude wrote the labels for the 100 pairs, and a person has not checked them yet. See the [results and limits](docs/matcher-results.md).
 
 ## Run it
 
@@ -25,7 +33,7 @@ npm run dev
 
 Run every check with `npm run check`. See the [design](docs/superpowers/specs/2026-12-29-kadi-design.md), the [plan](docs/superpowers/plans/2026-12-29-kadi-plan.md) and [how we work together](CONTRIBUTING.md).
 
-## Planned first version
+## What it does
 
 - Compare names across a PAN card, bank passbook, PF record and death certificate
 - Link papers that share an account, PAN or UAN number into a proof chain
