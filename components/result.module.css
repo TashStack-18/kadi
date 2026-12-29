@@ -1,255 +1,50 @@
-.result {
-  overflow-wrap: anywhere;
-}
-
-.result p,
-.result li {
-  max-width: 40rem;
+.top {
+  padding: 2rem 0 3.5rem;
+  background: var(--table);
 }
 
 .fictional {
-  color: var(--muted);
+  max-width: 42rem;
 }
 
-.notice {
-  padding: 1rem 1.25rem;
-  background: var(--saffron-tint);
-}
-
-.columns {
-  display: grid;
-  gap: 3.5rem;
-  margin-top: 3rem;
-}
-
-/* The chain: papers joined by rings */
-.paper {
-  padding: 1rem 1.25rem 1.125rem;
-  border-radius: 0.5rem;
-  background: var(--indigo);
-  color: #fff;
-}
-
-.paper p {
-  margin: 0;
-}
-
-.paper[data-missing] {
-  border: 2px dashed var(--muted);
-  background: transparent;
-  color: var(--muted);
-}
-
-.paperKind {
-  color: var(--saffron-tint);
-  font-size: var(--text-note);
-}
-
-.paper[data-missing] .paperKind {
-  color: var(--ink);
-}
-
-.paperName {
-  font-family: var(--heading);
-  font-size: var(--text-name);
-  font-weight: 600;
-  line-height: 1.25;
-}
-
-.numbers {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 1rem;
-  padding-top: 0.25rem;
-  color: var(--indigo-tint);
-  font-size: var(--text-note);
-  font-variant-numeric: tabular-nums;
-}
-
-.link {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  position: relative;
-  z-index: 1;
-  margin: -0.5rem 0;
-  padding-left: 1.25rem;
-}
-
-.link p {
-  margin: 0;
-  padding: 0.875rem 0;
-  font-size: var(--text-note);
-  line-height: 1.4;
-}
-
-.link strong {
-  font-size: var(--text-body);
-}
-
-.link span {
-  display: block;
-  color: var(--muted);
-}
-
-.rings {
-  flex: none;
-  width: 2.25rem;
-  height: 4.8rem;
-  fill: none;
-  stroke: var(--saffron);
-  stroke-width: 4.5;
-}
-
-.rings[data-strength="weak"] rect:last-child {
-  stroke-dasharray: 6 4;
-}
-
-.rings[data-strength="unproven"] {
-  stroke: var(--muted);
-  stroke-dasharray: 2 5;
-}
-
-.rings[data-strength="conflict"] {
-  stroke: var(--ink);
-}
-
-/* Fixes */
-.fixes {
-  margin: 1.75rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.fix {
-  display: grid;
-  grid-template-columns: 2.5rem minmax(0, 1fr);
-  gap: 0.5rem;
-  padding: 1.75rem 0 1.25rem;
-  border-top: 1px solid var(--line);
-}
-
-.order {
-  color: var(--indigo);
-  font-family: var(--heading);
-  font-size: 2.75rem;
-  font-weight: 700;
-  line-height: 0.75;
-  /* Lines the figure up with the capitals of the heading */
-  padding-top: 0.05em;
-}
-
-.waits {
-  display: inline-block;
-  padding: 0.125rem 0.625rem;
-  background: var(--saffron-tint);
-  font-size: var(--text-note);
-}
-
-.details {
-  display: grid;
-  gap: 0.25rem 1.5rem;
-  margin: 0.5rem 0 1rem;
-}
-
-.details dt {
-  font-weight: 600;
-}
-
-.details dd {
-  margin: 0 0 0.75rem;
-}
-
-.details ul {
-  margin: 0;
-  padding-left: 1.125rem;
-  list-style: disc;
-}
-
-.details li + li {
-  margin-top: 0.25rem;
-}
-
-.fix summary {
-  display: flex;
-  align-items: center;
-  gap: 0.625rem;
-  width: fit-content;
-  min-height: 2.75rem;
-  color: var(--indigo);
-  font-weight: 600;
-  list-style: none;
-  cursor: pointer;
-}
-
-.fix summary::-webkit-details-marker {
-  display: none;
-}
-
-.fix summary::before {
-  content: "";
-  width: 0.5rem;
-  height: 0.5rem;
-  border: solid currentcolor;
-  border-width: 0 2px 2px 0;
-  rotate: -45deg;
-}
-
-.fix details[open] summary::before {
-  rotate: 45deg;
-}
-
-.fix summary span {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
-}
-
-.rule {
-  padding: 0.75rem 0 0.5rem;
-}
-
-.rule p {
-  margin-bottom: 0.5rem;
-}
-
-.unconfirmed {
-  margin-bottom: 0.75rem;
-  padding: 0.25rem 1.25rem;
-  background: var(--card);
-}
-
-.rule .source {
-  color: var(--muted);
-  font-size: var(--text-note);
-  line-height: 1.5;
-}
-
-.source a {
-  display: inline-block;
-  padding: 0.25rem 0;
-}
-
-.source span {
-  display: block;
-}
-
-/* Differences */
 .section {
   margin-top: 4.5rem;
 }
 
+.notice {
+  max-width: 46rem;
+  padding: 1rem 1.25rem;
+  border-radius: 0.75rem;
+  background: #fff6c9;
+}
+
+.chain {
+  margin-top: 2.5rem;
+}
+
 .differences {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
-  gap: 2.5rem 3rem;
   margin: 1.5rem 0 0;
   padding: 0;
   list-style: none;
 }
 
+.differences li {
+  display: grid;
+  gap: 1rem 4rem;
+  padding: 1.75rem 0;
+  border-top: 1px solid var(--line);
+}
+
 .differences dl {
-  margin: 0.75rem 0;
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.differences dl div {
+  display: grid;
+  gap: 0 1rem;
+  align-items: baseline;
 }
 
 .differences dt {
@@ -258,35 +53,29 @@
 }
 
 .differences dd {
-  margin: 0 0 0.625rem;
-  font-family: var(--heading);
-  font-size: var(--text-name);
-  font-weight: 600;
+  margin: 0;
+  font-family: var(--typed);
+  font-size: clamp(1.5rem, 1.3rem + 0.9vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
   line-height: 1.25;
 }
 
-@media (min-width: 40rem) {
-  .fix {
-    grid-template-columns: 3.5rem minmax(0, 1fr);
-  }
+.differences p {
+  margin: 0;
+}
 
-  .details {
-    grid-template-columns: 7rem minmax(0, 1fr);
-  }
+.limits {
+  max-width: 44rem;
 }
 
 @media (min-width: 60rem) {
-  .columns {
-    grid-template-columns: 22rem minmax(0, 1fr);
-    gap: 4rem;
-    align-items: start;
+  .differences li {
+    grid-template-columns: 1.3fr 1fr;
+    align-items: center;
   }
-}
 
-/* Only pin the chain when all of it fits on the screen */
-@media (min-width: 60rem) and (min-height: 54rem) {
-  .columns > section:first-child {
-    position: sticky;
-    top: 1.5rem;
+  .differences dl div {
+    grid-template-columns: 9rem minmax(0, 1fr);
   }
 }

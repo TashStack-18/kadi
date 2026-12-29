@@ -1,21 +1,22 @@
 .hero {
+  overflow: hidden;
+  background: var(--table);
+}
+
+.heroInner {
   display: grid;
   gap: 2.5rem;
-  margin-bottom: 5rem;
+  padding-block: 1.5rem 3.5rem;
 }
 
 .hero h1 {
   font-size: var(--text-display);
-  letter-spacing: -0.03em;
-  line-height: 0.98;
-}
-
-.hero h1 span {
-  display: block;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
 }
 
 .lead {
-  max-width: 32rem;
+  max-width: 33rem;
   font-size: var(--text-lead);
   line-height: 1.45;
 }
@@ -27,70 +28,345 @@
   margin-top: 1.75rem;
 }
 
+/* The papers lie on the table, tied by one thread */
+.table {
+  container-type: inline-size;
+  max-width: 40rem;
+  margin: 0;
+}
+
 .papers {
-  margin: 0;
+  position: relative;
+  aspect-ratio: 100 / 82;
+  font-size: 2.95cqw;
 }
 
-.papers dl {
-  margin: 0;
-  padding: 0.75rem 1.5rem;
-  border-radius: 0.5rem;
-  background: var(--indigo);
-  color: #fff;
+.papers > div {
+  position: absolute;
+  animation: settle 0.7s cubic-bezier(0.16, 1, 0.3, 1) backwards;
 }
 
-.papers dl div {
-  padding: 1rem 0;
+.passbook {
+  top: 5.6%;
+  left: 0;
+  width: 48%;
+  rotate: -4deg;
 }
 
-.papers dl div + div {
-  border-top: 1px solid rgb(255 255 255 / 0.2);
+.pf {
+  top: 1.1%;
+  right: 0;
+  width: 49%;
+  rotate: 3deg;
+  animation-delay: 0.08s !important;
 }
 
-.papers dt {
-  color: var(--saffron-tint);
-  font-size: var(--text-note);
-  letter-spacing: 0.005em;
+.pan {
+  top: 62.8%;
+  left: 1%;
+  width: 48%;
+  rotate: 2.5deg;
+  animation-delay: 0.16s !important;
 }
 
-.papers dd {
-  margin: 0.125rem 0 0;
-  font-family: var(--heading);
-  font-size: clamp(1.75rem, 1.5rem + 1.2vw, 2.25rem);
-  font-weight: 600;
-  line-height: 1.2;
+.death_certificate {
+  top: 60.6%;
+  right: 0;
+  width: 47%;
+  rotate: -3deg;
+  animation-delay: 0.24s !important;
 }
 
-.papers figcaption {
+.thread {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  fill: none;
+  stroke: var(--thread);
+  stroke-linecap: round;
+  stroke-width: 1.1;
+}
+
+.thread path {
+  stroke-dasharray: 1;
+  animation: draw 0.6s 0.7s cubic-bezier(0.65, 0, 0.35, 1) backwards;
+}
+
+.thread path:nth-child(2) {
+  animation-duration: 0.9s;
+  animation-delay: 1.2s;
+}
+
+.thread .loose {
+  stroke-dasharray: 0.09 0.1;
+  animation: show 0.4s 2s backwards;
+}
+
+.table figcaption {
   margin-top: 0.75rem;
-  color: var(--muted);
   font-size: var(--text-note);
 }
 
-.steps {
+.tall {
+  display: none;
+}
+
+/* On a phone the papers are stacked, so the names stay easy to read */
+@media (max-width: 39.99rem) {
+  .papers {
+    aspect-ratio: 100 / 184;
+    font-size: 4.6cqw;
+  }
+
+  .papers > div {
+    width: 80%;
+  }
+
+  .passbook {
+    top: 1%;
+    rotate: -1.5deg;
+  }
+
+  .pf {
+    top: 26%;
+    rotate: 1.5deg;
+  }
+
+  .pan {
+    top: 54%;
+    left: 0;
+    rotate: -1deg;
+  }
+
+  .death_certificate {
+    top: 79%;
+    rotate: 1.5deg;
+  }
+
+  .tall {
+    display: block;
+    stroke-width: 1.8;
+  }
+
+  .square {
+    display: none;
+  }
+}
+
+@keyframes settle {
+  from {
+    opacity: 0;
+    translate: 0 -1.5rem;
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes show {
+  from {
+    opacity: 0;
+  }
+}
+
+/* How it works */
+.how {
+  padding-block: 5rem;
+}
+
+.how ol {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-  gap: 1.75rem 3rem;
-  margin: 1.5rem 0 0;
+  gap: 3rem;
+  margin: 2.5rem 0 0;
   padding: 0;
   list-style: none;
 }
 
-.steps p {
-  max-width: 22rem;
+.how ol > li > p {
+  max-width: 24rem;
   margin: 0;
 }
 
-.limits {
-  max-width: 40rem;
-  margin-top: 5rem;
+.picture {
+  display: grid;
+  place-items: center;
+  height: 11rem;
+  margin-bottom: 1.25rem;
+  border-radius: 1.25rem;
+  background: var(--wash);
 }
 
-@media (min-width: 60rem) {
-  .hero {
-    grid-template-columns: minmax(0, 1fr) 26rem;
+.picture > svg {
+  display: none;
+}
+
+.photo {
+  display: grid;
+  align-content: center;
+  gap: 0.625rem;
+  width: 10.5rem;
+  height: 7rem;
+  padding: 1.125rem;
+  border-radius: 0.375rem;
+  background: #fff;
+  box-shadow: 0 0.75rem 1.5rem -0.5rem rgb(16 48 42 / 0.35);
+  rotate: -4deg;
+}
+
+.photo i {
+  height: 0.375rem;
+  border-radius: 1rem;
+  background: #b7c7bf;
+}
+
+.photo i:last-child {
+  width: 55%;
+}
+
+.photo b {
+  width: 80%;
+  height: 1.125rem;
+  background: #000;
+}
+
+.compare {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+  font-family: var(--typed);
+  font-size: 2.5rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.checks {
+  display: flex;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.checks li {
+  display: grid;
+  place-items: center;
+  width: 3.75rem;
+  height: 3.75rem;
+  border: 3px solid var(--green);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--green);
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+.checks li[data-done] {
+  background: var(--green);
+  color: #fff;
+}
+
+/* Questions */
+.questions h2 {
+  margin-bottom: 1.5rem;
+}
+
+.questions details {
+  border-top: 1px solid var(--line);
+}
+
+.questions details:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.questions summary {
+  min-height: 3.5rem;
+  padding: 0.875rem 0;
+  font-size: 1.3125rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.questions summary::marker {
+  color: var(--thread);
+}
+
+.questions details p {
+  max-width: 42rem;
+  padding: 0 0 0.75rem 1.375rem;
+}
+
+/* One table, one thread through all three */
+@media (min-width: 48rem) {
+  .how ol {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+  }
+
+  .picture {
+    position: relative;
+    height: 13rem;
+    border-radius: 0;
+  }
+
+  .how ol > li:first-child .picture {
+    border-radius: 1.25rem 0 0 1.25rem;
+  }
+
+  .how ol > li:last-child .picture {
+    border-radius: 0 1.25rem 1.25rem 0;
+  }
+
+  .checks li {
+    width: 3rem;
+    height: 3rem;
+    font-size: 1.375rem;
+  }
+
+  .checks {
+    gap: 0.375rem;
+  }
+
+  .picture > svg {
+    display: block;
+    position: absolute;
+    z-index: 1;
+    top: 50%;
+    left: 100%;
+    width: clamp(3.25rem, 11vw, 9rem);
+    translate: -50% -50%;
+  }
+
+  .how h3,
+  .how ol > li > p {
+    padding-right: 1.5rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .checks li {
+    width: 3.75rem;
+    height: 3.75rem;
+    font-size: 1.75rem;
+  }
+
+  .checks {
+    gap: 0.75rem;
+  }
+
+  .heroInner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
     gap: 4rem;
     align-items: center;
-    padding-top: 1.5rem;
+    padding-block: 2rem 4rem;
+  }
+
+  .questions > div {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 4rem;
   }
 }

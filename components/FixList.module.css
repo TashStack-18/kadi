@@ -1,0 +1,154 @@
+.intro {
+  max-width: 42rem;
+}
+
+.progress {
+  margin: 1.5rem 0 0.75rem;
+  color: var(--thread);
+  font-weight: 700;
+}
+
+.steps {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: #fff;
+}
+
+.step:has(> details[open]) {
+  border-color: var(--green);
+}
+
+.step > details > summary {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  border-radius: 1rem;
+  list-style: none;
+  cursor: pointer;
+}
+
+.step summary::-webkit-details-marker {
+  display: none;
+}
+
+.step > details > summary:hover {
+  background: var(--wash);
+}
+
+.order {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 2px solid var(--green);
+  border-radius: 50%;
+  color: var(--green);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.step[data-done] .order {
+  background: var(--green);
+  color: #fff;
+}
+
+.order svg {
+  width: 1.75rem;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 3;
+}
+
+.title h3 {
+  margin: 0;
+  font-size: clamp(1.25rem, 1.1rem + 0.7vw, 1.5rem);
+  text-wrap: pretty;
+}
+
+.title > span {
+  color: var(--muted);
+  font-size: var(--text-note);
+}
+
+.body {
+  padding: 0.5rem 1rem 1.25rem;
+}
+
+.body h4 {
+  margin: 0;
+  font-size: var(--text-note);
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.facts {
+  display: grid;
+  gap: 1.25rem 2.5rem;
+}
+
+.facts p {
+  margin: 0;
+}
+
+.facts ul {
+  margin: 0;
+  list-style: disc;
+  padding-left: 1.125rem;
+}
+
+.unconfirmed {
+  margin-top: 1.25rem;
+  padding: 0.5rem 1.25rem;
+  border-radius: 0.75rem;
+  background: #fff6c9;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1.5rem 0 0.5rem;
+}
+
+.rules summary {
+  width: fit-content;
+  padding: 0.5rem 0;
+  color: var(--green);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.forget {
+  margin-top: 0.875rem;
+  color: var(--muted);
+  font-size: var(--text-note);
+}
+
+@media (min-width: 48rem) {
+  .step > details > summary {
+    padding: 1.125rem 1.5rem;
+    gap: 1.25rem;
+  }
+
+  .body {
+    padding: 0.5rem 1.5rem 1.5rem 5.25rem;
+  }
+
+  .facts {
+    grid-template-columns: 1fr 1.2fr;
+  }
+}

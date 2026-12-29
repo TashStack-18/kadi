@@ -15,22 +15,24 @@ export function DifferenceList({ differences }: { differences: Difference[] }) {
   if (differences.length === 0) return null;
   return (
     <section aria-labelledby="differences-heading" className={styles.section}>
-      <h2 id="differences-heading">What differs</h2>
+      <h2 id="differences-heading">Look closely at the names</h2>
       <ul className={styles.differences}>
         {differences.map((d) => (
           <li key={d.paper}>
-            <h3>{VERDICT[d.match.verdict]}</h3>
             <dl>
-              <div>
-                <dt>{PAPER_LABELS[d.paper]}</dt>
-                <dd>{d.match.a ? <PersonName name={d.match.a} reference={d.match.b || null} /> : "Name not readable"}</dd>
-              </div>
               <div>
                 <dt>{PAPER_LABELS[d.reference]}</dt>
                 <dd>{d.match.b || "Name not readable"}</dd>
               </div>
+              <div>
+                <dt>{PAPER_LABELS[d.paper]}</dt>
+                <dd>{d.match.a ? <PersonName name={d.match.a} reference={d.match.b || null} /> : "Name not readable"}</dd>
+              </div>
             </dl>
-            <p>{d.match.reason}</p>
+            <div>
+              <h3>{VERDICT[d.match.verdict]}</h3>
+              <p>{d.match.reason}</p>
+            </div>
           </li>
         ))}
       </ul>

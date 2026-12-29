@@ -60,6 +60,6 @@ describe("ResultView", () => {
     const html = render();
     const warning = html.indexOf("we could not confirm the current form");
     expect(warning).toBeGreaterThan(-1);
-    expect(warning).toBeLessThan(html.lastIndexOf("<details>"));
+    expect(warning).toBeLessThan(html.lastIndexOf("Why? See the rules"));
   });
 });

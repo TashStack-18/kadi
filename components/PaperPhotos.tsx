@@ -4,7 +4,15 @@ import { useEffect, useRef, useState } from "react";
 import { openPhoto } from "@/lib/blackout/image";
 import { PAPER_KINDS, PAPER_LABELS, type PaperKind } from "@/lib/types";
 import { BlackoutEditor } from "./BlackoutEditor";
+import { PaperIcon } from "./PaperSheet";
 import styles from "./photos.module.css";
+
+const HELP: Record<PaperKind, string> = {
+  pan: "The income tax card",
+  passbook: "The first page, with the name and account number",
+  pf: "From the employer or the EPFO website",
+  death_certificate: "From the registrar or municipal office",
+};
 
 type Photos = Partial<Record<PaperKind, Blob>>;
 
@@ -128,10 +136,10 @@ export function PaperPhotos() {
           const photo = photos[kind];
           return (
             <li key={kind}>
-              {photo && <Thumbnail photo={photo} />}
+              {photo ? <Thumbnail photo={photo} /> : <PaperIcon kind={kind} />}
               <div className={styles.paperText}>
                 <h2>{PAPER_LABELS[kind]}</h2>
-                <p>{opening === kind ? "Opening the photo" : photo ? "Ready" : "Not added"}</p>
+                <p>{opening === kind ? "Opening the photo" : photo ? "Ready" : HELP[kind]}</p>
               </div>
               <div className={styles.paperActions}>
                 <label className="button secondary" data-disabled={opening !== null || undefined}>

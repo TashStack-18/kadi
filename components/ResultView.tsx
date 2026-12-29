@@ -25,37 +25,46 @@ interface Props {
 
 export function ResultView({ input, result, note }: Props) {
   return (
-    <div className={styles.result}>
-      <h1>{summary(result)}</h1>
-      {note && <p className={styles.fictional}>{note}</p>}
+    <>
+      <div className={styles.top}>
+        <div className="inner">
+          <h1>{summary(result)}</h1>
+          {note && <p className={styles.fictional}>{note}</p>}
 
-      {result.questions.length > 0 && (
-        <p className={styles.notice}>
-          <strong>Still to answer:</strong> {names(result.questions)}. We will not suggest a fix for these until you are
-          sure.
-        </p>
-      )}
-      {result.excluded.length > 0 && (
-        <p className={styles.notice}>
-          <strong>Left out:</strong> {names(result.excluded)}. This may belong to someone else. If you think it is the
-          same person, speak to a lawyer or the office that issued it.
-        </p>
-      )}
+          {result.questions.length > 0 && (
+            <p className={styles.notice}>
+              <strong>Still to answer:</strong> {names(result.questions)}. We will not suggest a fix for these until you
+              are sure.
+            </p>
+          )}
+          {result.excluded.length > 0 && (
+            <p className={styles.notice}>
+              <strong>Left out:</strong> {names(result.excluded)}. This may belong to someone else. If you think it is
+              the same person, speak to a lawyer or the office that issued it.
+            </p>
+          )}
 
-      <div className={styles.columns}>
-        <ProofChain papers={input.papers} chain={result.chain} reference={result.reference} />
-        <FixList fixes={result.fixes} />
+          <div className={styles.chain}>
+            <ProofChain papers={input.papers} chain={result.chain} reference={result.reference} />
+          </div>
+        </div>
       </div>
-      <DifferenceList differences={result.differences} />
 
-      <section aria-labelledby="limits-heading" className={styles.section}>
-        <h2 id="limits-heading">What Kadi cannot do</h2>
-        <p>
-          Steps vary by state and institution. The death certificate steps here are for Karnataka only. We point out
-          likely problems and cannot promise a claim will be approved. If there is a dispute, speak to a lawyer. This is
-          guidance, not legal advice.
-        </p>
-      </section>
-    </div>
+      <div className="inner">
+        <div className={styles.section}>
+          <FixList fixes={result.fixes} />
+        </div>
+        <DifferenceList differences={result.differences} />
+
+        <section aria-labelledby="limits-heading" className={`${styles.section} ${styles.limits}`}>
+          <h2 id="limits-heading">What Kadi cannot do</h2>
+          <p>
+            Steps vary by state and institution. The death certificate steps here are for Karnataka only. We point out
+            likely problems and cannot promise a claim will be approved. If there is a dispute, speak to a lawyer. This
+            is guidance, not legal advice.
+          </p>
+        </section>
+      </div>
+    </>
   );
 }
