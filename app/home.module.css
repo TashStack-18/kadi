@@ -1,535 +1,194 @@
-/* The page starts loud and crooked, and straightens as the papers join up. */
-.hero,
-.chair,
-.pile,
-.stuck,
-.close {
+/* A shadow-puppet tale. On a phone the words come first, then the picture.
+   On a wide screen the words sit in the empty light beside the figures. */
+.tale {
+  --stage: max(24rem, min(46.7vw, 86svh));
   overflow: clip;
 }
 
-.drawing {
-  max-width: min(34rem, 78svh);
-  margin-inline: auto;
+.tale :is(.hero, .act, .close) {
+  position: relative;
 }
 
-/* 1. Four names shouting at once */
-.hero {
-  background: var(--marigold);
-}
-
-.hero > div {
-  padding-top: var(--space-m);
-}
-
-.hero h1 {
+.told {
   position: relative;
   z-index: 1;
-  margin: 0;
-  font-size: clamp(2.5rem, 1.5rem + 3vw, 4.25rem);
-  line-height: 0.95;
-}
-
-.names {
-  display: grid;
-  margin: var(--space-s) calc(50% - min(50vw, 44rem)) 0;
-  padding: 0;
-  list-style: none;
-}
-
-.names li {
-  position: relative;
-  display: flex;
-  align-items: baseline;
-  width: max-content;
-  gap: 0.75rem;
-  padding: 0.04em 0.5rem 0;
-  border: 3px solid var(--ink);
-  background: #fff;
-  line-height: 1;
-  animation: slap 0.45s cubic-bezier(0.16, 1, 0.3, 1) backwards;
-}
-
-.names b {
-  letter-spacing: -0.04em;
-  white-space: nowrap;
-}
-
-.names small {
-  font-family: var(--loud);
-  font-size: clamp(0.8125rem, 0.75rem + 0.25vw, 0.9375rem);
-  font-weight: 700;
-  line-height: 1.1;
-}
-
-.names [data-kind="passbook"] {
-  z-index: 1;
-  justify-self: end;
-  margin-right: 1.25rem;
-  background: var(--sky);
-  font-family: var(--typed);
-  font-size: max(2rem, min(7.6vw, 10.5svh, 6rem));
-  rotate: 3deg;
-}
-
-.names [data-kind="pf"] {
-  z-index: 2;
-  margin: 0 0 0 -0.75rem;
-  background: #fff;
-  font-size: max(3rem, min(10.5vw, 14svh, 8rem));
-  font-stretch: 75%;
-  font-weight: 800;
-  text-transform: uppercase;
-  rotate: -2deg;
-  animation-delay: 0.12s;
-}
-
-.names [data-kind="pan"] {
-  justify-self: center;
-  margin-top: -0.03em;
-  padding-top: 0.12em;
-  background: var(--pen);
-  color: #fff;
-  font-size: max(1.875rem, min(7vw, 9.5svh, 5.5rem));
-  font-weight: 700;
-  rotate: 1deg;
-  animation-delay: 0.24s;
-}
-
-.names [data-kind="death_certificate"] {
-  z-index: 3;
-  justify-self: end;
-  margin: 0 1rem 0 0;
-  padding-top: 0.16em;
-  background: var(--break);
-  font-family: var(--hand);
-  font-size: clamp(1.625rem, min(7.6vw, 10.5svh), 6rem);
-  rotate: -3deg;
-  animation-delay: 0.36s;
-}
-
-.names [data-kind="death_certificate"] mark {
-  display: inline-block;
-  margin: -0.1em 0;
-  padding: 0.06em 0.08em 0;
-  border: 0.05em solid var(--pen);
-  border-radius: 58% 42% 55% 45% / 45% 58% 42% 55%;
-  background: #fff;
-  line-height: 0.72;
-  text-decoration: none;
-}
-
-.names .rays {
-  position: absolute;
-  z-index: -1;
-  top: 50%;
-  left: 0.68em;
-  width: 1.9em;
-  translate: 0 -50%;
-}
-
-.names .rays path {
-  stroke: var(--ink);
-  stroke-width: 8;
-  stroke-dasharray: 1 1.02;
-  animation: ray 0.5s 0.8s cubic-bezier(0.16, 1, 0.3, 1) backwards;
-  animation-timeline: auto;
-}
-
-@keyframes ray {
-  from {
-    stroke-dashoffset: 1.01;
-  }
-}
-
-@keyframes slap {
-  from {
-    opacity: 0;
-    scale: 1.35;
-  }
-}
-
-.pitch {
-  display: grid;
-  gap: var(--space-m);
-  margin-top: clamp(var(--space-m), 4vw, 3.25rem);
-}
-
-.pitch p {
   max-width: 34rem;
+  margin-inline: auto;
+  padding: var(--space-section) 1.25rem 0;
+}
+
+.told p {
   margin: 0;
   font-size: var(--text-lead);
-  font-weight: 600;
-  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.told h2 {
+  font-size: var(--text-title);
 }
 
 .actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
+  margin-top: var(--space-m);
 }
 
-/* 2. Silence */
-.chair {
-  padding-inline: 1.25rem;
-  text-align: center;
-}
-
-.chair h2 {
-  margin: var(--space-m) auto var(--space-s);
-  font-family: var(--hand);
-  font-size: var(--text-section);
-  letter-spacing: -0.01em;
-  line-height: 1.2;
-}
-
-.chair > p {
-  max-width: 28rem;
-  margin: 0 auto 1.5rem;
-  color: var(--muted);
-}
-
-/* 3. The pile */
-.pile {
-  padding: var(--space-section) 0;
-  background: var(--pen);
-  color: #fff;
-}
-
-.pile h2 {
-  max-width: var(--page);
-  margin: 0 auto;
-  padding-inline: 1.25rem;
-  font-size: var(--text-shout);
-  line-height: 0.9;
-}
-
-.papers {
+/* 1. His four names hang from the top line, as Hindi letters do. */
+.names {
   position: relative;
   z-index: 1;
-  margin-top: var(--space-m);
-  color: var(--ink);
-  font-size: 1.0625rem;
-}
-
-.papers > div {
-  width: min(18rem, 80vw);
-  view-timeline: --sheet;
-}
-
-.papers > div > * {
-  rotate: var(--turn);
-}
-
-.papers [data-kind="passbook"] { --turn: -6deg; margin-left: 4vw; }
-.papers [data-kind="pf"] { --turn: 5deg; margin: -2.5rem 0 0 14vw; }
-.papers [data-kind="pan"] { --turn: -3deg; margin: -2.5rem 0 0 2vw; }
-.papers [data-kind="death_certificate"] { --turn: 7deg; margin: -2rem 0 0 15vw; }
-
-.pile > p {
-  max-width: 38rem;
-  margin: var(--space-l) auto 0;
-  padding-inline: 1.25rem;
-  text-align: center;
-  font-size: var(--text-lead);
-  font-weight: 600;
-}
-
-/* 4. One letter */
-.stuck {
-  background: var(--break);
-}
-
-.stuck h2 {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 0;
-  padding-top: 0.3em;
-  font-size: max(6.5rem, min(14vw, 26svh, 11rem));
-  font-stretch: 75%;
-  letter-spacing: -0.05em;
-  line-height: 0.9;
-}
-
-.swap {
   display: grid;
-  margin-inline: 0.04em;
-  line-height: 0.62;
-}
-
-.swap i {
-  padding: 0 0.04em 0.13em;
-  font-style: normal;
-}
-
-.swap i:last-child {
-  background: #fff;
-  color: var(--pen);
-  font-family: var(--hand);
-  rotate: -6deg;
-}
-
-.counter {
-  display: grid;
-  gap: var(--space-m);
+  grid-template-columns: 1fr 1fr;
+  gap: 0 0.75rem;
   max-width: var(--page);
-  margin: var(--space-m) auto 0;
-  padding-inline: 1.25rem;
-}
-
-.scene {
-  position: relative;
-}
-
-.scene ul {
-  position: absolute;
-  inset: 0;
-  margin: 0;
-  padding: 0;
+  margin: 0 auto;
+  padding: 0 1.25rem;
   list-style: none;
-  font-family: var(--hand);
-  font-size: clamp(1.125rem, 0.9rem + 0.8vw, 1.625rem);
-  line-height: 1.05;
 }
 
-.scene li {
-  position: absolute;
-  width: max-content;
-  max-width: 9em;
-  padding: 0.3em 0.45em 0.15em;
-  border: 3px solid var(--ink);
-  background: #fff;
-}
-
-.scene li:nth-child(1) { top: 2%; right: 0; rotate: 4deg; }
-.scene li:nth-child(2) { top: 20%; right: 6%; background: var(--marigold); rotate: -5deg; }
-.scene li:nth-child(3) { top: 34%; left: 0; background: var(--sky); rotate: -8deg; }
-
-.counter p {
-  margin: 0;
-  font-size: var(--text-section);
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  line-height: 1.02;
-}
-
-/* 5. The line straightens */
-.holds {
-  padding-block: var(--space-section);
-}
-
-.holds h2,
-.steps h2 {
-  font-size: var(--text-title);
-}
-
-.lead {
-  max-width: 38rem;
-  font-size: var(--text-lead);
-  line-height: 1.35;
-}
-
-.holds table {
-  width: 100%;
-  margin-top: var(--space-l);
-  border-collapse: collapse;
-  table-layout: fixed;
-}
-
-.holds thead th {
-  padding: 0 0.5rem 0.5rem 0;
-  font-size: var(--text-note);
-  line-height: 1.15;
-  text-align: left;
-  vertical-align: bottom;
-}
-
-.holds tbody th {
-  padding: 1rem 0;
-  border-top: 2px solid var(--ink);
-  font-size: var(--text-note);
-  font-weight: 400;
-  text-align: left;
-}
-
-.holds tbody th strong {
-  display: block;
-  font-size: var(--text-item);
-  line-height: 1.2;
-}
-
-.holds td {
+.names li {
+  --drop: 1.5rem;
   position: relative;
-  padding: 1rem 0.5rem var(--space-m) 0;
-  font-size: clamp(1rem, 0.9rem + 0.4vw, 1.25rem);
-  font-weight: 700;
+  display: grid;
+  align-content: center;
+  justify-self: center;
+  width: 100%;
+  max-width: 15rem;
+  min-height: 4.75rem;
+  margin-top: var(--drop);
+  padding: 0.625rem 0.5rem;
+  border: 1.5px solid var(--mid);
+  border-radius: 0.25rem;
+  background: var(--paper);
+  text-align: center;
   line-height: 1.2;
-  vertical-align: top;
+  transform-origin: 50% calc(-1 * var(--drop));
+  animation: hang 6s ease-in-out infinite alternate;
 }
 
-.holds td::before,
-.holds td::after {
+.names li::before {
   content: "";
   position: absolute;
-  top: 0;
-  height: 0.5rem;
+  bottom: 100%;
+  left: calc(50% - 1px);
+  width: 2px;
+  height: var(--drop);
   background: var(--pen);
 }
 
-.holds td::before {
-  left: 0;
-  width: 58%;
+.names li:nth-child(2) { --drop: 2.25rem; animation-delay: -2s; }
+.names li:nth-child(3) { --drop: 1rem; animation-delay: -4s; }
+.names li:nth-child(4) { --drop: 1.75rem; animation-delay: -5s; }
+
+/* On a phone the lower pair hangs from the upper pair. */
+.names li:nth-child(n + 3) {
+  animation: none;
 }
 
-.holds td::after {
-  left: 58%;
-  right: 0;
-  display: none;
+@keyframes hang {
+  from { transform: rotate(-1.4deg); }
+  to { transform: rotate(1.4deg); }
 }
 
-.holds td[data-after]::after {
-  display: block;
+.names b {
+  font-size: clamp(1rem, 0.55rem + 1.9vw, 1.375rem);
+  white-space: nowrap;
 }
 
-.holds td:is([data-before="weak"], [data-after="weak"])::before,
-.holds td[data-after="weak"]::after {
-  background: repeating-linear-gradient(90deg, var(--pen) 0 0.75rem, transparent 0.75rem 1.125rem);
+.names small {
+  color: var(--muted);
+  font-size: 0.9375rem;
 }
 
-.holds td[data-empty]::before {
-  display: none;
+.names [data-kind="passbook"] b { font-family: var(--typed); }
+.names [data-kind="pf"] b { font-stretch: 80%; text-transform: uppercase; }
+.names [data-kind="death_certificate"] b { font-family: var(--hand); }
+
+.hero .told {
+  padding-top: var(--space-l);
 }
 
-.holds tbody:first-of-type td::before {
-  height: 0.5rem;
-  background: var(--break);
-  rotate: var(--tilt, -7deg);
+.hero h1 {
+  margin-bottom: var(--space-s);
 }
 
-.holds tbody:first-of-type td:nth-child(even) {
-  --tilt: 6deg;
+/* Quiet parts between the pictures */
+.part {
+  padding-block: calc(var(--space-section) * 0.7);
 }
 
-/* 6. The word */
 .word {
-  overflow: clip;
-  padding-block: var(--space-section);
-  background: var(--marigold);
+  display: grid;
+  justify-items: center;
+  gap: var(--space-m);
+  padding-block: calc(var(--space-section) * 0.7);
+  text-align: center;
 }
 
-.logo {
-  --tall: max(9rem, min(20vw, 38svh, 15rem));
-  position: relative;
-  width: max-content;
-  margin-bottom: var(--space-m);
+.word svg {
+  height: 7.5rem;
   color: var(--pen);
 }
 
-.logo svg {
-  display: block;
-  height: var(--tall);
+.word p {
+  max-width: 34rem;
+  font-size: var(--text-lead);
 }
 
-/* The logo's own top line, carried across the whole page */
-.logo::before {
-  content: "";
-  position: absolute;
-  top: calc(var(--tall) * 47 / 184);
-  left: -100vw;
-  width: 300vw;
-  height: calc(var(--tall) * 22 / 184);
-  background: currentcolor;
-}
-
-@supports (animation-timeline: view()) {
-  .word {
-    view-timeline: --word;
-  }
-
-  .logo::before {
-    transform-origin: 100vw;
-    animation: string linear both;
-    animation-timeline: --word;
-    animation-range: cover 25% cover 55%;
-  }
-}
-
-@keyframes string {
-  from {
-    transform: scaleX(0);
-  }
-}
-
-/* 7. Steps, square and in order */
-.steps {
-  padding-block: var(--space-section);
-}
-
-.steps ol {
+/* The road again: one thread past every office */
+.offices {
+  display: grid;
+  gap: var(--space-m);
   margin: var(--space-l) 0;
   padding: 0;
   list-style: none;
-  counter-reset: step;
 }
 
-.steps li {
+.offices li {
   position: relative;
-  padding: 0 0 var(--space-m) 3.75rem;
-  counter-increment: step;
-}
-
-.steps li::before {
-  content: counter(step);
-  position: absolute;
-  z-index: 1;
-  top: 0;
-  left: 0;
   display: grid;
-  place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  background: var(--pen);
-  color: #fff;
-  font-size: 1.375rem;
-  font-weight: 800;
+  grid-template-columns: 6rem 1fr;
+  gap: 0 1.25rem;
 }
 
-.steps li:not(:last-child)::after {
+.offices svg {
+  grid-row: span 2;
+  width: 6rem;
+}
+
+.offices li:not(:last-child)::after {
   content: "";
   position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 1rem;
-  width: 0.5rem;
+  top: 6.25rem;
+  bottom: calc(-1 * var(--space-m));
+  left: 3rem;
+  width: 3px;
   background: var(--pen);
 }
 
-.steps h3 {
-  padding-top: 0.35rem;
-  font-size: var(--text-item);
-  line-height: 1.1;
+.offices h3 {
+  align-self: end;
 }
 
-.steps li p {
+.offices p {
   margin: 0;
   color: var(--muted);
 }
 
-/* 8. Questions */
-.questions {
-  padding-block: var(--space-section);
-  background: var(--sky);
+.questions details {
+  border-top: 1.5px solid var(--rule);
 }
 
-.questions details {
-  border-top: 3px solid var(--ink);
+.questions details:last-child {
+  border-bottom: 1.5px solid var(--rule);
 }
 
 .questions summary {
   padding: 1rem 0;
   font-size: var(--text-item);
-  font-weight: 700;
-  line-height: 1.2;
+  font-weight: 600;
+  line-height: 1.25;
   cursor: pointer;
 }
 
@@ -539,96 +198,144 @@
 
 .questions details p {
   max-width: 42rem;
-  padding: 0 0 1rem 1.5rem;
+  padding-left: 1.5rem;
 }
 
-/* 9. Home */
 .close {
-  --doodle-ink: #fff;
-  padding: 0 1.25rem var(--space-section);
-  background: var(--pen);
-  color: #fff;
   text-align: center;
 }
 
-.close h2 {
-  max-width: 16ch;
-  margin: var(--space-m) auto;
-  font-size: var(--text-title);
+/* The ground she walks on runs into the foot of the page. */
+.close > svg {
+  margin-bottom: calc(var(--stage) * -0.085);
 }
 
-main:has(.close) {
+.close h2 {
+  max-width: 20ch;
+  margin-inline: auto;
+}
+
+main.tale {
   padding-bottom: 0;
 }
 
 @media (min-width: 60rem) {
-  .pitch {
-    grid-template-columns: 1fr auto;
-    align-items: center;
-    gap: 3rem;
+  .hero > svg {
+    overflow: visible;
+    translate: var(--shift, 0);
   }
 
-  .papers {
-    display: flex;
+  .hero {
+    --stage: min(40vw, 70svh);
+    --shift: 17vw;
+    height: max(32rem, min(calc(100svh - 4rem - 3px), 50rem));
+  }
+
+  .hero > svg {
+    position: absolute;
+    bottom: 0;
+  }
+
+  .names {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .names li:nth-child(n + 3) {
+    animation: hang 6s ease-in-out -4s infinite alternate;
+  }
+
+  .hero .told {
+    max-width: var(--page);
+    padding-top: clamp(1.5rem, 5svh, 3.5rem);
+  }
+
+  .hero .told > * {
+    max-width: 27rem;
+  }
+
+  .word {
+    grid-template-columns: auto auto;
     justify-content: center;
-    font-size: 1.125rem;
-  }
-
-  .papers > div {
-    flex: 0 0 min(19.5rem, 27vw);
-  }
-
-  .papers [data-kind="passbook"] { margin: 2.5rem 0 0; }
-  .papers [data-kind="pf"] { margin: 0 0 0 -1.25rem; }
-  .papers [data-kind="pan"] { margin: 4rem 0 0 -1.25rem; }
-  .papers [data-kind="death_certificate"] { margin: 1rem 0 0 -1.25rem; }
-
-  .counter {
-    grid-template-columns: 1.2fr 1fr;
-    gap: 0 4rem;
-  }
-
-  .counter .scene {
-    grid-row: 1 / 3;
-    grid-column: 1;
-  }
-
-  .counter h2 {
-    align-self: end;
-    justify-content: start;
-  }
-
-  .counter p {
-    padding-top: var(--space-l);
-  }
-
-  .word > div {
-    display: grid;
-    grid-template-columns: auto 1fr;
     align-items: center;
     gap: 4rem;
+    text-align: left;
   }
 
-  .word > div > div:last-child {
-    padding-top: 4rem;
+  .word svg {
+    height: 11rem;
   }
 
-  .steps > div,
-  .questions > div {
+  .offices {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+  }
+
+  .offices li {
+    grid-template-columns: 1fr;
+    align-content: start;
+    padding-top: 0;
+  }
+
+  .offices svg {
+    grid-row: auto;
+    margin-bottom: 1.5rem;
+  }
+
+  .offices h3 {
+    align-self: start;
+  }
+
+  .offices li::after,
+  .offices li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 6.25rem;
+    bottom: auto;
+    left: 0;
+    width: calc(100% + 2rem);
+    height: 3px;
+    background: var(--pen);
+  }
+
+  .offices li:last-child::after {
+    width: 100%;
+  }
+
+  .questions {
     display: grid;
-    grid-template-columns: 1fr 1.4fr;
+    grid-template-columns: 1fr 1.6fr;
     gap: 2rem 4rem;
   }
+}
 
-  .steps h2 {
-    grid-row: span 2;
-  }
-
-  .steps ol {
+/* Only here is there room for the words inside the picture. */
+@media (min-width: 76rem) {
+  .act .told {
+    position: absolute;
+    width: 22rem;
     margin: 0;
+    padding: 0;
   }
 
-  .steps :global(.button) {
-    justify-self: start;
+  .act {
+    --side: max(1.25rem, calc((100vw - var(--page)) / 2 + 1.25rem));
+    margin-top: var(--space-section);
   }
+
+  .act svg {
+    overflow: visible;
+    translate: var(--shift, 0);
+  }
+
+  .act[data-text="right"] { --shift: -12vw; }
+  .act[data-text="right"] .told { top: 22%; right: var(--side); }
+
+  .act[data-text="sky"] { --shift: -6vw; }
+  .act[data-text="sky"] .told { top: 0; right: var(--side); width: 33rem; }
+
+  .act[data-text="left"] { --shift: 10vw; }
+  .act[data-text="left"] .told { top: 16%; left: var(--side); width: 21rem; }
+
+  .act[data-text="low"] { --shift: -12vw; }
+  .act[data-text="low"] .told { right: var(--side); bottom: 16%; }
 }
