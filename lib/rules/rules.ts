@@ -26,7 +26,7 @@ export const rules: Rule[] = [
     id: "death-declaration-karnataka",
     topic: "death_certificate",
     text: "In Karnataka, for a mistake of substance, two trustworthy people who know the facts must sign a declaration. For a simple writing mistake, the rule does not ask for this.",
-    caution: "The Registrar decides which kind of mistake it is, so it helps to have the declaration ready. The rules were amended in 2024 and we have not read that amendment.",
+    caution: "The Registrar decides which kind of mistake it is, so it helps to have the declaration ready. The rules were amended in 2024. We could not find that text, so ask the Registrar if this has changed.",
     source: "Karnataka Registration of Births and Deaths Rules 1999, Rule 11, as quoted by the Karnataka High Court in 2023",
     url: RULE_11,
     level: "secondary",
