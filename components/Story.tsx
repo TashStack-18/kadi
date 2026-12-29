@@ -12,12 +12,12 @@ interface Props {
   next: { href: string; label: string };
 }
 
-/** Long enough to read each scene slowly. The first one says the most. */
-const stay = (index: number) => (index === 0 ? 8000 : 6500);
+/** How long each scene stays, in milliseconds. The first one says the most. */
+const stay = (index: number) => (index === 0 ? 5500 : 4500);
 
 /**
  * The story tells itself once per visit, each scene melting into the next in the same place.
- * It waits until the picture is on screen, and stops as soon as someone takes over.
+ * It waits until the picture is on screen, and stops when someone picks a scene, swipes or uses the arrow keys.
  * Without scripts it is a plain row of scenes to swipe.
  */
 export function Story({ above, chapters, next }: Props) {
@@ -47,11 +47,6 @@ export function Story({ above, chapters, next }: Props) {
   const go = (index: number) => {
     setPlaying(false);
     setHere(Math.min(Math.max(index, 0), end));
-  };
-
-  const play = () => {
-    if (here === end) setHere(0);
-    setPlaying(true);
   };
 
   const onKeyDown = (event: KeyboardEvent) => {
@@ -109,20 +104,9 @@ export function Story({ above, chapters, next }: Props) {
           ))}
         </ol>
         <div className={styles.turn}>
-          {playing ? (
-            <button type="button" className="button light" onClick={() => setPlaying(false)}>
-              {t("Pause")}
-            </button>
-          ) : (
-            <button type="button" className="button light" onClick={play}>
-              {here === end ? t("Play again") : t("Play the story")}
-            </button>
-          )}
-          {here === end && (
-            <a href={next.href} className="button gold">
-              {next.label}
-            </a>
-          )}
+          <a href={next.href} className="button gold">
+            {next.label}
+          </a>
         </div>
       </div>
     </section>

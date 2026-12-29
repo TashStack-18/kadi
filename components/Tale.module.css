@@ -182,16 +182,16 @@
 }
 
 [data-here] .leaving {
-  animation: leave 2.6s 1.4s ease-in-out both;
+  animation: leave 2s 1.2s ease-in-out both;
 }
 
 [data-here] .walk {
-  animation: walk 6s ease-out both;
+  animation: walk 4.5s ease-out both;
 }
 
 /* Far hills move less than near people. */
 [data-here] .horizon {
-  animation: horizon 8s ease-out both;
+  animation: horizon 5s ease-out both;
 }
 
 @keyframes horizon {

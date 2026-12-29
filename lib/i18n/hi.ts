@@ -75,9 +75,6 @@ export const hi: Record<string, string> = {
   "The long road": "दफ़्तरों के चक्कर",
   "One wrong letter": "एक गलत अक्षर",
   "The thread": "जोड़ने वाला धागा",
-  Pause: "रोकें",
-  "Play the story": "कहानी चलाएँ",
-  "Play again": "फिर से देखें",
   "See what matched": "देखें क्या मिला",
 
   // Foot of the page

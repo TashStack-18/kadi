@@ -7,7 +7,7 @@
 **One colour:** the gold thread, like the zari in a sari border. Everything else is ink on cream. It is the top line of the logo, which joins letters into a word. In the tale it is the wire along the road, the thread through the papers, and the string that ties them.
 
 ## The tale on the home page
-The first five scenes share one place, one ground and one thread (`components/Story.tsx`). The story tells itself once per visit, about 35 seconds, each scene melting into the next. It waits until the picture is on screen, and pauses for the Pause button, a named knot, a swipe, an arrow key or a focused link. With reduced motion it does not start by itself. Page scrolling is never taken over. The rest of the page is ordinary sections.
+The first five scenes share one place, one ground and one thread (`components/Story.tsx`). The story tells itself once per visit, about 20 seconds, each scene melting into the next. It waits until the picture is on screen, and stops for a named knot, a swipe, an arrow key or a focused link. With reduced motion it does not start by itself. Page scrolling is never taken over. The rest of the page is ordinary sections.
 
 1. A man in his chair, his four names hanging from the top line. 2. The same room. He fades and the chair stays. 3. The long road from office to office. 4. The clerk, larger than she is, and one wrong letter. 5. At night, one thread runs through every paper. No diya in this scene. 6. What ties the papers (press a link). 7. The offices in order. 8. What *kadi* means. 9. Questions. 10. Home, with the papers tied.
 
