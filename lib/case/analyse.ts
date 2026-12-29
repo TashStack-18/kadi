@@ -35,7 +35,13 @@ const conflictOn = (chain: ChainLink[], kind: PaperKind) =>
 
 type Draft = Omit<Fix, "order">;
 
-function correction(paper: PaperKind, claims: ClaimKind[], reference: string, certificate: string): Draft | null {
+function correction(
+  paper: PaperKind,
+  claims: ClaimKind[],
+  reference: string,
+  certificate: string,
+  linked: boolean,
+): Draft | null {
   switch (paper) {
     case "death_certificate":
       return {
@@ -65,7 +71,7 @@ function correction(paper: PaperKind, claims: ClaimKind[], reference: string, ce
         paper,
         title: "Show the bank that the names are one person",
         office: "The bank branch",
-        proof: ["The proof chain", "The affidavit, once checked and signed", reference],
+        proof: [...(linked ? ["The proof chain"] : []), "The affidavit, once checked and signed", reference],
         holdsUp: ["bank"],
         ruleIds: ["same-person-affidavit"],
       };
@@ -123,7 +129,9 @@ export function analyseCase({ papers, answers, bankHasNominee }: CaseInput): Cas
 
   const referencePaper = `The ${labelInSentence(reference)}`;
   const certificate = toFix.includes("death_certificate") ? "The corrected death certificate" : "The death certificate";
-  const drafts = toFix.map((kind) => correction(kind, claims, referencePaper, certificate)).filter((d) => d !== null);
+  const drafts = toFix
+    .map((kind) => correction(kind, claims, referencePaper, certificate, hasStrongPath(chain, kind, reference)))
+    .filter((d) => d !== null);
   // Say "file" only when nothing is open and the certificate, if we have seen it, is really theirs.
   if (questions.length === 0 && claims.length > 0 && !excluded.includes("death_certificate")) {
     drafts.push(filing(claims, bankHasNominee, certificate));

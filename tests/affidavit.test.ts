@@ -48,6 +48,12 @@ describe("affidavitPdf", () => {
       expect(pdf.getPageCount()).toBeGreaterThan(0);
     }
   });
+
+  it.each(["\t", "\n", "\u2003", "\u200b"])("survives an unusual space pasted into a name (%j)", async (space) => {
+    const papers = raoPapers.map((p) => (p.kind === "passbook" ? { ...p, fields: { ...p.fields, name: `R. K.${space}Rao` } } : p));
+    const input = { ...raoAnsweredCase, papers, answers: { ...raoAnsweredCase.answers, passbook: "same_person" as const } };
+    await expect(affidavitPdf(input, analyseCase(input))).resolves.toBeInstanceOf(Uint8Array);
+  });
 });
 
 describe("POST /api/affidavit", () => {

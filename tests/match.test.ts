@@ -93,3 +93,15 @@ describe("matchNames", () => {
     expect(verdict(long, "Rajesh Rao")).toBe("unsure");
   });
 });
+
+describe("names in different scripts", () => {
+  it.each([
+    ["राजेश राव", "Rajesh Rao"],
+    ["ರಾಜೇಶ್ ರಾವ್", "Rajesh Rao"],
+    ["राजेश राव", "ರಾಜೇಶ್ ರಾವ್"],
+    ["R. Rao", "राजेश राव"],
+  ])("asks the family about %s and %s", (a, b) => {
+    expect(matchNames(a, b).verdict).toBe("unsure");
+    expect(matchNames(a, b).reason).toMatch(/different scripts/);
+  });
+});

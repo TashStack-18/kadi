@@ -41,7 +41,8 @@ const PAGE = { width: 595, height: 842, margin: 64 };
 function drawable(font: PDFFont, text: string): string {
   const known = new Set(font.getCharacterSet());
   // The built-in font has no Indian scripts, so leave a clear gap instead of a wrong letter.
-  return text.replace(/\S+/gu, (word) =>
+  // It cannot draw tabs or wide spaces either, and those can be pasted into a name.
+  return text.replace(/\s/gu, " ").replace(/\S+/gu, (word) =>
     [...word].every((letter) => known.has(letter.codePointAt(0)!)) ? word : "[write as on the paper]",
   );
 }

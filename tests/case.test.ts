@@ -130,6 +130,13 @@ describe("odd input", () => {
     expect(JSON.stringify(run({ papers: without("pan") }).fixes)).not.toContain("PAN card");
   });
 
+  it("offers the proof chain only when shared numbers link the passbook", () => {
+    const answers = { passbook: "same_person" } as const;
+    const proof = (papers: Paper[]) => run({ papers, answers }).fixes.find((f) => f.paper === "passbook")!.proof;
+    expect(proof(without("pf", "death_certificate"))).not.toContain("The proof chain");
+    expect(proof(without("death_certificate"))).toContain("The proof chain");
+  });
+
   it("only uses rules that exist and numbers the steps from 1", () => {
     for (const result of [run(), run({ bankHasNominee: null }), run({ papers: without("passbook") })]) {
       result.fixes.flatMap((f) => f.ruleIds).forEach((id) => expect(getRule(id).id).toBe(id));
