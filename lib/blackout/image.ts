@@ -5,7 +5,8 @@ export type Point = { x: number; y: number };
 /** In pixels of the original photo. */
 export type Box = Point & Size;
 
-const MAX_SIDE = 1600;
+/** Large enough to read small print. */
+const MAX_SIDE = 2400;
 const MAX_FILE_BYTES = 30 * 1024 * 1024;
 
 export class PhotoError extends Error {}

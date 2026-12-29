@@ -28,14 +28,12 @@ function Thumbnail({ photo }: { photo: Blob }) {
 }
 
 interface Props {
-  /** False when no AI key is set. Then nothing can be sent, and details are typed. */
-  canRead: boolean;
   reading: boolean;
   onPhotos: (photos: Photos) => void;
   onType: () => void;
 }
 
-export function PaperPhotos({ canRead, reading, onPhotos, onType }: Props) {
+export function PaperPhotos({ reading, onPhotos, onType }: Props) {
   const [agreed, setAgreed] = useState(false);
   const [started, setStarted] = useState(false);
   const [photos, setPhotos] = useState<Photos>({});
@@ -67,22 +65,6 @@ export function PaperPhotos({ canRead, reading, onPhotos, onType }: Props) {
     setEditing(null);
   };
 
-  if (!canRead) {
-    return (
-      <>
-        <h1>Use your own papers</h1>
-        <p>
-          Photo reading is off right now, so please type the details from each paper. They are not
-          saved.
-        </p>
-        <p>We never ask for an Aadhaar number, an OTP, a password or money.</p>
-        <button type="button" className="button" onClick={onType}>
-          Type the details
-        </button>
-      </>
-    );
-  }
-
   if (!started) {
     return (
       <>
@@ -90,15 +72,16 @@ export function PaperPhotos({ canRead, reading, onPhotos, onType }: Props) {
         <p>Before you add photos, please read this.</p>
         <ul className={styles.terms}>
           <li>
-            <strong>An AI service reads your photos.</strong> Kadi does not save them. The AI company may keep a copy
-            for a time under its own rules.
+            <strong>Your photos stay on this phone or computer.</strong> They are read here, not sent to us or anyone
+            else, and not saved.
           </li>
           <li>
-            <strong>Black out any Aadhaar number first.</strong> You can do that here, before anything leaves your
-            phone or computer.
+            <strong>You check every letter.</strong> Reading can get letters wrong, so compare each name with the
+            paper.
           </li>
           <li>
-            <strong>We never ask for an OTP, a password or money.</strong>
+            <strong>We never ask for an Aadhaar number, an OTP, a password or money.</strong> You can black out an Aadhaar
+            number on the next screen.
           </li>
         </ul>
         <label className={styles.consent}>
@@ -136,7 +119,7 @@ export function PaperPhotos({ canRead, reading, onPhotos, onType }: Props) {
       <h1 ref={heading} tabIndex={-1}>
         Add the papers you have
       </h1>
-      <p>One clear photo of each paper. It is fine if some are missing.</p>
+      <p>One clear, straight photo of each paper, in good light. It is fine if some are missing.</p>
       <ul className={styles.papers}>
         {PAPER_KINDS.map((kind) => {
           const photo = photos[kind];
@@ -188,7 +171,7 @@ export function PaperPhotos({ canRead, reading, onPhotos, onType }: Props) {
       <button type="button" className="button" disabled={count === 0 || reading} onClick={() => onPhotos(photos)}>
         {reading ? "Reading your photos" : "Read my photos"}
       </button>
-      <p role="status">{reading ? "This can take up to a minute." : ""}</p>
+      <p role="status">{reading ? "This can take up to a minute the first time." : ""}</p>
     </>
   );
 }
