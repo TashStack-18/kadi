@@ -8,7 +8,18 @@ Built for CodeSolstice 2026, theme "Worst Day Ever", by team Claude's Clan: Tash
 
 ## Status
 
-In development. No features are built yet.
+In development. The project base, sample data and rule notes are in place. No features are built yet.
+
+## Run it
+
+Needs Node 22 or newer.
+
+```
+npm install
+npm run dev
+```
+
+Run every check with `npm run check`. See the [design](docs/superpowers/specs/2026-12-29-kadi-design.md), the [plan](docs/superpowers/plans/2026-12-29-kadi-plan.md) and [how we work together](CONTRIBUTING.md).
 
 ## Planned first version
 
@@ -21,7 +32,7 @@ All sample people and papers in this repository are fictional.
 
 ## AI disclosure
 
-Claude Code (Anthropic) is used to help write this project. This section will be completed before submission.
+Claude Code (Anthropic) is used to help research, plan and write this project. See [AI disclosure and contributions](docs/AI-DISCLOSURE.md).
 
 ## Limits
 
