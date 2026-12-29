@@ -53,10 +53,18 @@ const COST: Record<NameVerdict, number> = {
   different: 100,
 };
 
+/** Latin letters are 0. Each Indian script has its own block of 128 characters. */
+const script = (word: Word) => {
+  const code = word.key.codePointAt(0)!;
+  return code < 0x250 ? 0 : code >> 7;
+};
+
 function compareWords(a: Word, b: Word): Pick<Pair, "level" | "score" | "cost"> {
   // A closer spelling breaks ties between equal levels.
   const as = (level: Level, score: number, cost = COST[level]) => ({ level, score, cost: cost + 1 - score });
   if (a.key === b.key) return as("same", 1);
+  // We cannot read across scripts, so the family decides. "Different" would rule the paper out.
+  if (script(a) !== script(b)) return as("unsure", 0);
   const [short, long] = a.key.length <= b.key.length ? [a.key, b.key] : [b.key, a.key];
   if (short.length === 1) {
     return long.startsWith(short) ? as("initials", 0.9) : as("different", 0);
@@ -144,6 +152,9 @@ export function matchNames(a: string | null, b: string | null): NameMatch {
   const unsure = of("unsure");
   if (unsure.length > 0) {
     const pair = unsure[0];
+    if (script(pair.a) !== script(pair.b)) {
+      return result("unsure", score, `${both(pair)} are written in different scripts, so we cannot compare them.`);
+    }
     const oneLetter = editDistance(pair.a.key, pair.b.key) === 1;
     return result(
       "unsure",
