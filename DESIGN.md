@@ -7,7 +7,7 @@
 **One colour:** the thread. It is the top line of the logo, which joins letters into a word. In the tale it is the wire along the road, the thread through the papers, and the string that ties them.
 
 ## The tale on the home page
-1. A man in his chair, his four names hanging from the top line. 2. The same room. He fades and the chair stays. 3. The long road from office to office. 4. The clerk, larger than she is, and one wrong letter. 5. By the lamp, one thread runs through every paper. 6. What ties the papers (press a link). 7. What *kadi* means. 8. The offices in order. 9. Questions. 10. Home, with the papers tied.
+1. A man in his chair, his four names hanging from the top line. 2. The same room. He fades and the chair stays. 3. The long road from office to office. 4. The clerk, larger than she is, and one wrong letter. 5. At night, one thread runs through every paper. No diya in this scene. 6. What ties the papers (press a link). 7. What *kadi* means. 8. The offices in order. 9. Questions. 10. Home, with the papers tied.
 
 ## Colours
 | Token | Means |
@@ -25,7 +25,7 @@ A strong link is a whole line. Weak is dashed. Not proven is open in the middle.
 - `components/Puppet.tsx` is every person: pose them with joint angles, so she is the same woman in each scene.
 - `components/Tale.tsx` holds the scenes. The middle 520 units of a scene always show, because a phone crops the sides.
 - Solid shapes with punched dots and slits. No outlines, no gradients on figures. Lamplight is the only gradient.
-- Motion is slow: a nod, steam, a flame, a few steps. With reduced motion, or in a browser without scroll animation, each scene stands still and complete.
+- Motion is slow: a nod, steam, a few steps. With reduced motion, or in a browser without scroll animation, each scene stands still and complete.
 
 ## Logo
 `components/Logo.tsx`: the English letters KADI hang from the Hindi top line. The I carries the curl of ी and the D carries the dot of ड़. Always one colour. `app/icon.svg` is the small version.

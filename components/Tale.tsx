@@ -165,18 +165,10 @@ export const TheCounter = () => (
   </Scene>
 );
 
-const Diya = () => (
-  <>
-    <path d="M628 470C640 474 690 474 706 462C712 484 694 498 672 498C648 498 630 488 628 470Z" />
-    <path className={styles.dots} d="M644 482C660 488 680 488 692 480" />
-    <path className={styles.flame} d="M700 464C690 452 698 440 706 424C714 440 720 454 710 464Z" />
-  </>
-);
-
 /** One thread runs from her hand through every paper. */
 export const TheLamp = () => (
   <Scene>
-    <circle className={styles.glow} clipPath="url(#above)" cx="706" cy="430" r="460" />
+    <circle className={styles.glow} clipPath="url(#above)" cx="640" cy="322" r="258" />
     <path className={styles.thread} d="M540 392C470 350 380 300 412 196C452 120 540 96 596 104C680 84 720 96 762 128C806 150 838 190 858 222C930 300 1240 170 1600 140" />
     <g>
       <Paper x={412} y={200} turn={-14} size={1.15} />
@@ -186,7 +178,6 @@ export const TheLamp = () => (
     </g>
     <path className={styles.thread} d="M392 226C396 208 404 190 418 178M534 122C550 108 564 102 580 100M700 98C716 98 734 106 748 116M816 172C832 184 846 204 854 222" />
     <Puppet who="her" x={480} y={436} scale={1.3} pose="floor" lean={5} nod={-6} near={[24, 58]} far={[52, 56]} />
-    <Diya />
   </Scene>
 );
 
@@ -218,7 +209,6 @@ export const TwoPapers = () => (
       who="her" x={480} y={436} scale={1.3} pose="floor" lean={5} nod={6} near={[24, 58]} far={[52, 56]}
       holds={<Paper x={16} y={-18} turn={7} />}
     />
-    <Diya />
     <path d="M384 498C500 494 700 500 836 496C740 512 480 512 384 498Z" />
   </svg>
 );

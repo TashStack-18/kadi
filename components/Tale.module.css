@@ -139,8 +139,7 @@
   stroke-linecap: round;
 }
 
-.scene .window,
-.scene .flame {
+.scene .window {
   fill: var(--flame);
 }
 
@@ -196,12 +195,6 @@
   animation: breathe 5s ease-in-out infinite alternate;
 }
 
-.flame {
-  transform-box: fill-box;
-  transform-origin: 50% 100%;
-  animation: flicker 3.4s ease-in-out infinite alternate;
-}
-
 .drift > * {
   animation: drift 6s ease-in-out infinite alternate;
 }
@@ -209,15 +202,6 @@
 @keyframes breathe {
   from {
     opacity: 0.35;
-  }
-}
-
-@keyframes flicker {
-  from {
-    transform: scale(0.92, 0.9);
-  }
-  60% {
-    transform: scale(1, 1.06);
   }
 }
 
