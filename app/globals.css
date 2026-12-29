@@ -36,3 +36,98 @@ main {
   margin: 0 auto;
   padding: 3rem 1.25rem;
 }
+
+main.wide {
+  max-width: 68rem;
+}
+
+h1 {
+  margin: 0 0 1.5rem;
+  font-size: clamp(2rem, 1.4rem + 2.6vw, 3.25rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.625rem;
+  font-weight: 650;
+}
+
+h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1.25rem;
+  font-weight: 650;
+}
+
+p {
+  margin: 0 0 0.75rem;
+}
+
+a {
+  color: var(--indigo);
+}
+
+:focus-visible {
+  outline: 3px solid var(--saffron);
+  outline-offset: 3px;
+}
+
+.tag {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.site-header {
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: 1rem 1.25rem 0;
+}
+
+.site-header + main {
+  padding-top: 2rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding: 0.25rem 0;
+  font-family: var(--font-heading), system-ui, sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.brand span {
+  font-family: var(--font-hindi), system-ui, sans-serif;
+  font-weight: 600;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0.625rem 1.25rem;
+  border: 2px solid var(--indigo);
+  border-radius: 0.5rem;
+  background: var(--indigo);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.button:hover {
+  background: var(--ink);
+}
+
+.button.secondary {
+  background: transparent;
+  color: var(--indigo);
+}
+
+.button.secondary:hover {
+  background: var(--indigo-tint);
+}
