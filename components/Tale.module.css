@@ -61,7 +61,7 @@
 
 .scene .thread {
   fill: none;
-  stroke: var(--pen);
+  stroke: var(--thread);
   stroke-width: 4;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -156,7 +156,7 @@
 @supports (animation-timeline: view()) {
   /* He is there as the room comes into view, and then he is not. */
   .scene:has(.leaving) {
-    view-timeline: --room;
+    view-timeline: --room var(--axis, block);
   }
 
   .leaving {
@@ -166,13 +166,34 @@
   }
 
   .scene:has(.walk) {
-    view-timeline: --road;
+    view-timeline: --road var(--axis, block);
   }
 
   .walk {
     animation: walk linear both;
     animation-timeline: --road;
     animation-range: cover 10% cover 60%;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  .scene:has(.horizon) {
+    view-timeline: --road var(--axis, block);
+  }
+
+  /* Far hills move less than near people. */
+  .horizon {
+    animation: horizon linear both;
+    animation-timeline: --road;
+  }
+}
+
+@keyframes horizon {
+  from {
+    transform: translateX(-90px);
+  }
+  to {
+    transform: translateX(90px);
   }
 }
 

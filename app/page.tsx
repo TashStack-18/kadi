@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Logo } from "@/components/Logo";
 import { PersonName } from "@/components/PersonName";
 import { ProofChain } from "@/components/ProofChain";
+import { Story } from "@/components/Story";
 import { EmptyChair, GoingHome, HisEvening, LongRoad, Office, TheCounter, TheLamp } from "@/components/Tale";
 import { language, pageMetadata } from "@/lib/i18n/server";
 import { pathIn } from "@/lib/i18n/translate";
@@ -40,82 +41,118 @@ export default async function Home() {
   const { lang, t } = await language();
   return (
     <main id="main" className={`wide ${styles.tale}`}>
-      <section className={styles.hero}>
-        <ul className={styles.names} aria-label={t("His name on four papers")}>
-          {papers.map(({ kind, fields }) => (
-            <li key={kind} data-kind={kind}>
-              <b>
-                <PersonName name={fields.name!} reference={reference} />
-              </b>
-              <small>{t(PAPER_LABELS[kind])}</small>
-            </li>
-          ))}
-        </ul>
-        <div className={styles.told}>
-          <h1>{t("There was a man whose name was written four ways.")}</h1>
-          <p>
-            {t(
-              "After someone dies, one wrong letter can hold up the family’s bank or PF claim. Kadi shows what to fix first, where to go and what to take.",
-            )}
-          </p>
-          <div className={styles.actions}>
-            <Link href={pathIn(lang, "/start")} className="button">
-              {t("Use our own papers")}
-            </Link>
-            <Link href={pathIn(lang, "/sample")} className="button secondary">
-              {t("See an example family")}
-            </Link>
-          </div>
-        </div>
-        <HisEvening />
-      </section>
+      <Story
+        above={
+          <ul className={styles.names} aria-label={t("His name on four papers")}>
+            {papers.map(({ kind, fields }) => (
+              <li key={kind} data-kind={kind}>
+                <b>
+                  <PersonName name={fields.name!} reference={reference} />
+                </b>
+                <small>{t(PAPER_LABELS[kind])}</small>
+              </li>
+            ))}
+          </ul>
+        }
+        next={{ href: "#papers", label: t("See what matched") }}
+        chapters={[
+          {
+            name: t("His evening"),
+            words: (
+              <>
+                <h1>{t("There was a man whose name was written four ways.")}</h1>
+                <p>
+                  {t(
+                    "After someone dies, one wrong letter can hold up the family’s bank or PF claim. Kadi shows what to fix first, where to go and what to take.",
+                  )}
+                </p>
+                <div className={styles.actions}>
+                  <Link href={pathIn(lang, "/start")} className="button">
+                    {t("Use our own papers")}
+                  </Link>
+                  <Link href={pathIn(lang, "/sample")} className="button secondary">
+                    {t("See an example family")}
+                  </Link>
+                </div>
+              </>
+            ),
+            picture: <HisEvening />,
+          },
+          {
+            name: t("The empty chair"),
+            words: (
+              <>
+                <h2>
+                  {t("On 4 October, he died.")}
+                  <br />
+                  {t("His tea was still warm.")}
+                </h2>
+                <p>{t("Rajesh Kumar Rao and his family are made up. What happens next is not rare.")}</p>
+              </>
+            ),
+            picture: <EmptyChair />,
+          },
+          {
+            name: t("The long road"),
+            words: (
+              <>
+                <h2>{t("She took his papers from office to office.")}</h2>
+                <p>{t("Each one wanted to see the same name. No two of his papers had it.")}</p>
+              </>
+            ),
+            picture: <LongRoad />,
+          },
+          {
+            name: t("One wrong letter"),
+            words: (
+              <>
+                <h2>{t("“This one says Rajash. Not Rajesh.”")}</h2>
+                <p>{t("She had the right man. She had the wrong letter. The claim can stop here.")}</p>
+              </>
+            ),
+            picture: <TheCounter />,
+          },
+          {
+            name: t("The thread"),
+            words: (
+              <>
+                <h2>{t("That night, she looked under the name.")}</h2>
+                <p>{t("Other details on the same papers still matched.")}</p>
+              </>
+            ),
+            picture: <TheLamp />,
+          },
+        ]}
+      />
 
-      <section className={styles.act} data-text="right">
-        <div className={styles.told}>
-          <h2>
-            {t("On 4 October, he died.")}
-            <br />
-            {t("His tea was still warm.")}
-          </h2>
-          <p>{t("Rajesh Kumar Rao and his family are made up. What happens next is not rare.")}</p>
-        </div>
-        <EmptyChair />
-      </section>
-
-      <section className={styles.act} data-text="sky">
-        <div className={styles.told}>
-          <h2>{t("She took his papers from office to office.")}</h2>
-          <p>{t("Each one wanted to see the same name. No two of his papers had it.")}</p>
-        </div>
-        <LongRoad />
-      </section>
-
-      <section className={styles.act} data-text="left">
-        <div className={styles.told}>
-          <h2>{t("“This one says Rajash. Not Rajesh.”")}</h2>
-          <p>{t("She had the right man. She had the wrong letter. The claim can stop here.")}</p>
-        </div>
-        <TheCounter />
-      </section>
-
-      <section className={styles.act} data-text="low">
-        <div className={styles.told}>
-          <h2>{t("That night, she looked under the name.")}</h2>
-          <p>{t("Other details on the same papers still matched.")}</p>
-        </div>
-        <TheLamp />
-      </section>
-
-      <div className={`inner ${styles.part}`}>
+      <div id="papers" className={`inner ${styles.part}`}>
         <ProofChain papers={raoPapers} chain={raoResult.chain} reference={raoResult.reference} />
       </div>
+
+      <section className={styles.dark}>
+        <div className="inner">
+          <h2>{t("Then, one office at a time.")}</h2>
+          <ol className={styles.offices}>
+            {raoResult.fixes.map((fix, index) => (
+              <li key={fix.order}>
+                <Office step={index} />
+                <h3>{t(fix.title)}</h3>
+                <p>{t(fix.office)}</p>
+              </li>
+            ))}
+          </ol>
+          <Link href={pathIn(lang, "/sample")} className="button light">
+            {t("Walk through the Rao family’s papers")}
+          </Link>
+        </div>
+      </section>
 
       <section className={`inner ${styles.word}`}>
         <Logo />
         <div>
           <h2>
             {lang === "hi" ? (
-              "कड़ी का मतलब है जोड़।"
+              "कड़ी, यानी जो जोड़े रखे।"
             ) : (
               <>
                 Kadi, <span lang="hi">कड़ी</span>, means link.
@@ -130,23 +167,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className={`inner ${styles.part}`}>
-        <h2>{t("Then, one office at a time.")}</h2>
-        <ol className={styles.offices}>
-          {raoResult.fixes.map((fix, index) => (
-            <li key={fix.order}>
-              <Office step={index} />
-              <h3>{t(fix.title)}</h3>
-              <p>{t(fix.office)}</p>
-            </li>
-          ))}
-        </ol>
-        <Link href={pathIn(lang, "/sample")} className="button secondary">
-          {t("Walk through the Rao family’s papers")}
-        </Link>
-      </section>
-
-      <section className={`inner ${styles.part} ${styles.questions}`}>
+      <section id="questions" className={`inner ${styles.part} ${styles.questions}`}>
         <h2>{t("Before you start")}</h2>
         <div>
           {QUESTIONS.map(([question, answer]) => (

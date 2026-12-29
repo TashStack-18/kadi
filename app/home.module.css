@@ -1,11 +1,10 @@
-/* A shadow-puppet tale. On a phone the words come first, then the picture.
-   On a wide screen the words sit in the empty light beside the figures. */
+/* The tale itself is in Story.module.css. */
 .tale {
   --stage: max(24rem, min(46.7vw, 86svh));
   overflow: clip;
 }
 
-.tale :is(.hero, .act, .close) {
+.tale .close {
   position: relative;
 }
 
@@ -34,14 +33,15 @@
   margin-top: var(--space-m);
 }
 
-/* 1. His four names hang from the top line, as Hindi letters do. */
+/* His four names hang from the top line, as Hindi letters do. */
 .names {
   position: relative;
   z-index: 1;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0 0.75rem;
-  max-width: var(--page);
+  width: 100%;
+  max-width: 36rem;
   margin: 0 auto;
   padding: 0 1.25rem;
   list-style: none;
@@ -74,7 +74,7 @@
   left: calc(50% - 1px);
   width: 2px;
   height: var(--drop);
-  background: var(--pen);
+  background: var(--thread);
 }
 
 .names li:nth-child(2) { --drop: 2.25rem; animation-delay: -2s; }
@@ -105,14 +105,6 @@
 .names [data-kind="pf"] b { font-family: var(--font-anek); font-stretch: 80%; text-transform: uppercase; }
 .names [data-kind="death_certificate"] b { font-family: var(--hand); }
 
-.hero .told {
-  padding-top: var(--space-l);
-}
-
-.hero h1 {
-  margin-bottom: var(--space-s);
-}
-
 /* Quiet parts between the pictures */
 .part {
   padding-block: calc(var(--space-section) * 0.7);
@@ -128,7 +120,7 @@
 
 .word svg {
   height: 7.5rem;
-  color: var(--pen);
+  color: var(--ink);
 }
 
 .word p {
@@ -136,7 +128,22 @@
   font-size: var(--text-lead);
 }
 
-/* The road again: one thread past every office */
+/* The road again, at night: one gold thread past every office */
+.dark {
+  --shadow: var(--glow);
+  --lit: var(--ink);
+  --thread: var(--gold);
+  --paper: var(--ink);
+  --muted: var(--far);
+  padding-block: var(--space-section);
+  background: var(--ink);
+  color: var(--glow);
+}
+
+.dark :focus-visible {
+  outline-color: var(--gold);
+}
+
 .offices {
   display: grid;
   gap: var(--space-m);
@@ -164,7 +171,7 @@
   bottom: calc(-1 * var(--space-m));
   left: 3rem;
   width: 3px;
-  background: var(--pen);
+  background: var(--thread);
 }
 
 .offices h3 {
@@ -193,7 +200,7 @@
 }
 
 .questions summary::marker {
-  color: var(--pen);
+  color: var(--thread);
 }
 
 .questions details p {
@@ -220,39 +227,6 @@ main.tale {
 }
 
 @media (min-width: 60rem) {
-  .hero > svg {
-    overflow: visible;
-    translate: var(--shift, 0);
-  }
-
-  .hero {
-    --stage: min(40vw, 70svh);
-    --shift: 17vw;
-    height: max(32rem, min(calc(100svh - 4rem - 3px), 50rem));
-  }
-
-  .hero > svg {
-    position: absolute;
-    bottom: 0;
-  }
-
-  .names {
-    grid-template-columns: repeat(4, 1fr);
-  }
-
-  .names li:nth-child(n + 3) {
-    animation: hang 6s ease-in-out -4s infinite alternate;
-  }
-
-  .hero .told {
-    max-width: var(--page);
-    padding-top: clamp(1.5rem, 5svh, 3.5rem);
-  }
-
-  .hero .told > * {
-    max-width: 27rem;
-  }
-
   .word {
     grid-template-columns: auto auto;
     justify-content: center;
@@ -294,7 +268,7 @@ main.tale {
     left: 0;
     width: calc(100% + 2rem);
     height: 3px;
-    background: var(--pen);
+    background: var(--thread);
   }
 
   .offices li:last-child::after {
@@ -308,35 +282,29 @@ main.tale {
   }
 }
 
-/* Only here is there room for the words inside the picture. */
+@media (min-width: 48rem) {
+  .names {
+    grid-template-columns: repeat(4, 1fr);
+    max-width: 46rem;
+  }
+}
+
+/* The words take the left of the picture, so the names hang over the room on the right. */
 @media (min-width: 76rem) {
-  .act .told {
+  .names {
     position: absolute;
-    width: 22rem;
-    margin: 0;
+    top: 0;
+    right: var(--edge);
+    width: 42rem;
+    max-width: none;
     padding: 0;
   }
 
-  .act {
-    --side: max(1.25rem, calc((100vw - var(--page)) / 2 + 1.25rem));
-    margin-top: var(--space-section);
+  .names li:nth-child(n + 3) {
+    animation: hang 6s ease-in-out -4s infinite alternate;
   }
 
-  .act svg {
-    overflow: visible;
-    translate: var(--shift, 0);
+  .names b {
+    font-size: 1.125rem;
   }
-
-  .act[data-text="right"] { --shift: -12vw; }
-  .act[data-text="right"] .told { top: 22%; right: var(--side); }
-
-  .act[data-text="sky"] { --shift: -6vw; }
-  .act[data-text="sky"] .told { top: 0; right: var(--side); width: 33rem; }
-  .act[data-text="sky"]:lang(hi) .told { top: -2.25rem; }
-
-  .act[data-text="left"] { --shift: 10vw; }
-  .act[data-text="left"] .told { top: 16%; left: var(--side); width: 21rem; }
-
-  .act[data-text="low"] { --shift: -12vw; }
-  .act[data-text="low"] .told { right: var(--side); bottom: 16%; }
 }
