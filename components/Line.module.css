@@ -3,7 +3,7 @@
   --along: var(--down, 90deg);
   display: block;
   width: var(--line-width, 100%);
-  height: var(--line-height, 0.625rem);
+  height: var(--line-height, 0.25rem);
   background: var(--pen);
 }
 
@@ -18,5 +18,5 @@
 
 .line[data-strength="conflict"] {
   --pen: var(--break);
-  rotate: 6deg;
+  rotate: 3deg;
 }

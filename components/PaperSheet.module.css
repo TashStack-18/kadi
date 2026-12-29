@@ -1,7 +1,8 @@
 /* Sized in em, so a parent can scale a whole sheet with font-size. */
 .sheet {
-  border: 0.2em solid var(--ink);
-  background: #fff;
+  border: 1.5px solid var(--mid);
+  border-radius: 0.3em;
+  background: var(--paper);
   color: var(--ink);
   line-height: 1.25;
 }
@@ -12,8 +13,8 @@
 
 .head {
   padding: 0.4em 0.8em 0.3em;
-  border-bottom: 0.2em solid var(--ink);
-  font-weight: 800;
+  border-bottom: 1.5px solid var(--rule);
+  font-weight: 700;
 }
 
 .body {
@@ -62,11 +63,11 @@
 
 /* Bank passbook: a ruled ledger from a dot printer */
 .sheet[data-kind="passbook"] .head {
-  background: var(--sky);
+  background: var(--notice);
 }
 
 .sheet[data-kind="passbook"] .body {
-  background: repeating-linear-gradient(transparent 0 1.55em, var(--sky) 1.55em 1.65em);
+  background: repeating-linear-gradient(transparent 0 1.55em, var(--notice) 1.55em 1.65em);
 }
 
 .sheet[data-kind="passbook"] .name {
@@ -76,18 +77,18 @@
 /* PF record: a boxed office form */
 .sheet[data-kind="pf"] .name {
   font-stretch: 75%;
-  font-weight: 800;
+  font-weight: 700;
   text-transform: uppercase;
 }
 
 .sheet[data-kind="pf"] dl div {
-  border-top: 0.12em solid var(--ink);
+  border-top: 1px solid var(--rule);
 }
 
 /* PAN card: a laminated card */
 .sheet[data-kind="pan"] {
   border-radius: 1em;
-  background: var(--sky);
+  background: var(--notice);
 }
 
 /* Death certificate: a framed register page, filled in by hand */
@@ -96,7 +97,7 @@
 }
 
 .sheet[data-kind="death_certificate"] > * {
-  border: 0.1em solid var(--ink);
+  border: 1px solid var(--mid);
 }
 
 .sheet[data-kind="death_certificate"] .head {
@@ -132,8 +133,9 @@
   width: 2.75rem;
   height: 3.5rem;
   padding: 0.4rem;
-  border: 3px solid var(--ink);
-  background: linear-gradient(var(--head, var(--sky)) 0.75rem, var(--ink) 0.75rem 0.9375rem, #fff 0.9375rem);
+  border: 1.5px solid var(--mid);
+  border-radius: var(--soft);
+  background: linear-gradient(var(--head, var(--notice)) 0.75rem, var(--ink) 0.75rem 0.9375rem, var(--paper) 0.9375rem);
 }
 
 .icon i {
@@ -152,13 +154,13 @@
 .icon[data-kind="pan"] {
   height: 2.375rem;
   border-radius: 0.5rem;
-  background: var(--sky);
+  background: var(--notice);
 }
 
 .icon[data-kind="death_certificate"] {
   align-content: center;
-  background: #fff;
-  outline: 2px solid var(--ink);
+  background: var(--paper);
+  outline: 1px solid var(--mid);
   outline-offset: -7px;
   padding: 0.6rem;
 }
