@@ -1,15 +1,22 @@
 :root {
-  --ground: #ffffff;
-  --ink: #14122b;
-  --pen: #1b27d1; /* ballpoint: what ties papers together */
-  --marigold: #ffb800;
-  --sky: #c4e4ff;
-  --break: #ff5a2b; /* where a name breaks */
-  --muted: #4b4968;
-  --rule: #c9c8d8;
-  --notice: #fff0b8;
+  --ground: #f7ecd7; /* the cloth screen */
+  --glow: #fff4d8;
+  --paper: #fffaf0;
+  --ink: #2c211c;
+  --shadow: #2c211c; /* the puppets */
+  --lit: #ffe9b8; /* light through their holes */
+  --far: #e4cfa8;
+  --mid: #b5946a;
+  --flame: #eeb04c;
+  --flame-soft: #ffdf9e;
+  --pen: #2e3f8f; /* the thread: what ties papers together */
+  --break: #b0552f; /* where a name breaks */
+  --muted: #67523f;
+  --rule: #d3bb93;
+  --notice: #ffedc4;
 
-  --loud: var(--font-anek), system-ui, sans-serif;
+  --body: var(--font-anek), system-ui, sans-serif;
+  --tale: var(--font-laila), Georgia, serif;
   --hand: var(--font-pen), cursive;
   --typed: var(--font-typed), "Courier New", monospace;
 
@@ -18,9 +25,8 @@
   --text-body: 1.125rem;
   --text-lead: 1.25rem;
   --text-item: 1.375rem;
-  --text-section: clamp(1.75rem, 1.5rem + 1.2vw, 2.5rem);
-  --text-title: clamp(2.125rem, 1.7rem + 2vw, 3.25rem);
-  --text-shout: clamp(2.75rem, 1.6rem + 5vw, 6rem);
+  --text-section: clamp(1.625rem, 1.4rem + 1vw, 2.25rem);
+  --text-title: clamp(2rem, 1.6rem + 1.6vw, 3rem);
 
   /* One gap per job. */
   --space-s: 0.75rem;
@@ -29,6 +35,7 @@
   --space-section: clamp(3rem, 2.25rem + 3vw, 5rem);
 
   --page: 72rem;
+  --soft: 0.625rem;
 }
 
 * {
@@ -42,7 +49,7 @@
 
 html {
   accent-color: var(--pen);
-  scrollbar-color: var(--pen) #fff;
+  scrollbar-color: var(--mid) var(--ground);
   -webkit-text-size-adjust: 100%;
 }
 
@@ -50,7 +57,7 @@ body {
   margin: 0;
   background: var(--ground);
   color: var(--ink);
-  font-family: var(--loud);
+  font-family: var(--body);
   overflow-x: clip;
   font-size: var(--text-body);
   line-height: 1.45;
@@ -58,22 +65,22 @@ body {
 
 h1,
 h2 {
-  font-weight: 800;
-  font-stretch: 112%;
-  letter-spacing: -0.03em;
+  font-family: var(--tale);
+  font-weight: 600;
+  letter-spacing: -0.015em;
   text-wrap: balance;
 }
 
 h1 {
   margin: 0 0 1.25rem;
   font-size: var(--text-title);
-  line-height: 1;
+  line-height: 1.15;
 }
 
 h2 {
   margin: 0 0 1rem;
   font-size: var(--text-section);
-  line-height: 1.05;
+  line-height: 1.2;
 }
 
 h3 {
@@ -104,20 +111,20 @@ a {
 }
 
 a:hover {
-  text-decoration-thickness: 4px;
+  text-decoration-thickness: 3px;
 }
 
 /* The part of a name that differs, struck with a pen */
 mark {
   background: none;
   color: inherit;
-  text-decoration: underline 0.15em var(--break);
+  text-decoration: underline 0.09em var(--break);
   text-decoration-skip-ink: none;
-  text-underline-offset: 0.1em;
+  text-underline-offset: 0.14em;
 }
 
 :focus-visible {
-  outline: 4px solid var(--pen);
+  outline: 3px solid var(--pen);
   outline-offset: 3px;
 }
 
@@ -148,7 +155,7 @@ main.wide {
   top: 0.5rem;
   left: 0.5rem;
   padding: 0.5rem 1rem;
-  background: #fff;
+  background: var(--paper);
   translate: 0 -200%;
 }
 
@@ -161,33 +168,20 @@ main.wide {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  overflow: clip;
-  border-bottom: 3px solid var(--ink);
-  background: var(--marigold);
+  border-bottom: 3px solid var(--pen);
 }
 
 .brand {
   position: relative;
   display: inline-flex;
   align-items: center;
-  height: 4.25rem;
+  height: 4rem;
   margin-left: max(1.25rem, calc((100vw - var(--page)) / 2 + 1.25rem));
   color: var(--pen);
 }
 
 .brand svg {
-  height: 3.25rem;
-}
-
-/* The logo's top line runs in from the edge of the page. */
-.brand::before {
-  content: "";
-  position: absolute;
-  top: calc(0.5rem + 3.25rem * 47 / 184);
-  right: calc(100% - 1px);
-  width: 100vw;
-  height: calc(3.25rem * 22 / 184);
-  background: currentcolor;
+  height: 2.75rem;
 }
 
 .site-header nav {
@@ -207,13 +201,14 @@ main.wide {
 }
 
 .site-header nav a:hover {
-  text-decoration: underline 3px;
+  text-decoration: underline 2px;
 }
 
 .site-footer {
+  position: relative;
   padding: 2rem 1.25rem;
-  background: var(--ink);
-  color: #fff;
+  background: var(--shadow);
+  color: var(--glow);
   font-size: var(--text-note);
 }
 
@@ -254,7 +249,8 @@ main > .actions {
   gap: 0.5rem;
   min-height: 3rem;
   padding: 0.5rem 1.25rem;
-  border: 3px solid var(--ink);
+  border: 1.5px solid var(--pen);
+  border-radius: var(--soft);
   background: var(--pen);
   color: #fff;
   font: inherit;
@@ -263,40 +259,40 @@ main > .actions {
   text-align: center;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 0.15s, color 0.15s, rotate 0.2s cubic-bezier(0.2, 0.9, 0.2, 1);
+  transition: background-color 0.25s, border-color 0.25s, color 0.25s;
 }
 
 .button:hover {
+  border-color: var(--ink);
   background: var(--ink);
-  rotate: -1.5deg;
 }
 
 .button:active {
-  rotate: 0deg;
-  translate: 0 2px;
+  translate: 0 1px;
 }
 
 .button.secondary {
-  background: #fff;
+  border-color: var(--mid);
+  background: var(--paper);
   color: var(--ink);
 }
 
 .button.secondary:hover {
-  background: var(--marigold);
+  border-color: var(--ink);
+  background: var(--glow);
 }
 
 .button:disabled,
 .button[data-disabled] {
   border-color: var(--muted);
   border-style: dashed;
-  background: #fff;
+  background: transparent;
   color: var(--muted);
   cursor: not-allowed;
-  rotate: none;
 }
 
 label.button:focus-within {
-  outline: 4px solid var(--pen);
+  outline: 3px solid var(--pen);
   outline-offset: 3px;
 }
 

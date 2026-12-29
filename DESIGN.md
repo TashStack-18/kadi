@@ -1,34 +1,40 @@
 # How Kadi looks
 
-**Idea:** in Hindi, one line along the top joins separate letters into a word. Kadi (कड़ी, "link") finds the line that joins separate papers into one person. That line is a ballpoint pen line, and it runs through the whole site.
+**Idea:** a quiet shadow-puppet tale. Dark jointed figures stand against a lit cloth, after the leather puppets of South India (*tholu bommalata*), with small holes that let the lamp through. The art is our own.
 
-**Feeling:** the home page starts loud and crooked, like the worst day, and straightens as the papers join up. It mixes maximalism, anti-design, brutalism and doodles. The working pages use the same parts, but stay square and calm.
+**Feeling:** gentle and warm, for someone who is grieving. Pictures carry the story and words are few. Nothing shouts, nothing flashes, and we never draw Death, a body or a funeral.
 
-## The story on the home page
-1. Four names shout at once. 2. His empty chair, in silence. 3. The pile of papers. 4. The counter, and one wrong letter. 5. The line straightens: what still matches. 6. What *kadi* means. 7. The steps in order. 8. Questions. 9. She walks home with the papers tied.
+**One colour:** the thread. It is the top line of the logo, which joins letters into a word. In the tale it is the wire along the road, the thread through the papers, and the string that ties them.
 
-## Meaning of each element
-| Element | Means | Never use it for |
-|---|---|---|
-| Ballpoint blue `#1b27d1` | A tie between papers, the pen, something to press | Text highlights |
-| Orange `#ff5a2b` | Where a name breaks | Buttons |
-| Marigold `#ffb800` | The top of every page | Body text |
-| Sky `#c4e4ff` | A quiet field, the PAN card | |
-| Pale yellow `#fff0b8` | A notice to read | |
+## The tale on the home page
+1. A man in his chair, his four names hanging from the top line. 2. The same room. He fades and the chair stays. 3. The long road from office to office. 4. The clerk, larger than she is, and one wrong letter. 5. At night, one thread runs through every paper. No diya in this scene. 6. What ties the papers (press a link). 7. What *kadi* means. 8. The offices in order. 9. Questions. 10. Home, with the papers tied.
 
-A strong link is a whole line. Weak is dashed. Not proven is open in the middle. A conflict is open, orange and crooked. The words always say it too. On the home page, never draw the wrong letter fixing itself: Kadi does not do that.
+## Colours
+| Token | Means |
+|---|---|
+| `--ground` cream, `--glow` | The lit cloth |
+| `--shadow` | The puppets and the ground |
+| `--lit` | Light through their holes |
+| `--far`, `--mid` | Things further from the lamp |
+| `--pen` indigo | The thread, the logo, and things to press |
+| `--break` red-brown | Where a name differs. Never for buttons |
+
+A strong link is a whole line. Weak is dashed. Not proven is open in the middle. A conflict is open, red-brown and tilted. The words always say it too. Never draw the wrong letter fixing itself: Kadi does not do that.
+
+## Drawing
+- `components/Puppet.tsx` is every person: pose them with joint angles, so she is the same woman in each scene.
+- `components/Tale.tsx` holds the scenes. The middle 520 units of a scene always show, because a phone crops the sides.
+- Solid shapes with punched dots and slits. No outlines, no gradients on figures. Lamplight is the only gradient.
+- Motion is slow: a nod, steam, a few steps. With reduced motion, or in a browser without scroll animation, each scene stands still and complete.
 
 ## Logo
 `components/Logo.tsx`: the English letters KADI hang from the Hindi top line. The I carries the curl of ी and the D carries the dot of ड़. Always one colour. `app/icon.svg` is the small version.
 
 ## Type
-- **Anek Devanagari:** everything. Wide and heavy for headings, condensed for the PF record.
-- **Kalam:** handwriting. Only for the counter's words, the quiet line and names written by hand.
-- **Courier Prime:** only the name on the passbook.
-- Sizes are the `--text-*` variables and gaps the `--space-*` variables in `app/globals.css`. Do not add new ones. Big pieces also follow the height of the screen, so each scene fits a laptop.
-
-## Doodles
-`Doodle` draws strokes as they scroll into view, with CSS only. Browsers without that feature, and people who ask for less motion, see the finished drawing. The line leaves each scene at the bottom centre and enters the next at the top centre.
+- **Laila** for headings: soft, and made for Hindi and English together.
+- **Anek Devanagari** for everything else.
+- **Kalam** and **Courier Prime** only for names as they look on a paper.
+- Sizes are the `--text-*` variables and gaps the `--space-*` variables in `app/globals.css`. Do not add new ones.
 
 ## Papers
 `PaperSheet` draws each paper and `PaperIcon` is its small version. Never add a national emblem, a real bank's logo or an exact copy of an official form.

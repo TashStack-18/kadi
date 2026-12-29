@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { labelInSentence } from "@/lib/labels";
 import { PAPER_LABELS, type ChainLink, type Difference, type FamilyAnswer } from "@/lib/types";
 import { PersonName } from "./PersonName";
+import { TwoPapers } from "./Tale";
 import styles from "./flow.module.css";
 
 const ANSWERS: [FamilyAnswer, string][] = [
@@ -74,6 +75,7 @@ export function FamilyQuestion({ difference, chain, note, onAnswer, onEdit }: Pr
           </button>
         )}
         {note && <p className={styles.small}>{note}</p>}
+        <TwoPapers />
       </div>
     </>
   );

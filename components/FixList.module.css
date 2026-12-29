@@ -18,11 +18,11 @@
 
 .step {
   position: relative;
-  border-top: 3px solid var(--ink);
+  border-top: 1.5px solid var(--rule);
 }
 
 .step:last-child {
-  border-bottom: 3px solid var(--ink);
+  border-bottom: 1.5px solid var(--rule);
 }
 
 /* The line between steps is open until a step is done, then it is whole. */
@@ -32,7 +32,7 @@
   top: 3rem;
   bottom: -1.5rem;
   left: 1.125rem;
-  width: 0.5rem;
+  width: 0.25rem;
   background: repeating-linear-gradient(var(--pen) 0 0.5rem, transparent 0.5rem 1rem);
   pointer-events: none;
 }
@@ -56,7 +56,7 @@
 }
 
 .step > details > summary:hover {
-  background: linear-gradient(90deg, transparent 2.75rem, var(--sky) 2.75rem);
+  background: linear-gradient(90deg, transparent 2.75rem, var(--glow) 2.75rem);
 }
 
 .order {
@@ -66,8 +66,9 @@
   height: 2.5rem;
   position: relative;
   z-index: 1;
-  border: 3px solid var(--pen);
-  background: #fff;
+  border: 2px solid var(--pen);
+  border-radius: 50%;
+  background: var(--paper);
   color: var(--pen);
   font-size: 1.375rem;
   font-weight: 700;
@@ -126,7 +127,8 @@
 .unconfirmed {
   margin-top: 1.25rem;
   padding: 0.5rem 1.25rem;
-  border: 3px solid var(--ink);
+  border: 1.5px solid var(--mid);
+  border-radius: var(--soft);
   background: var(--notice);
 }
 

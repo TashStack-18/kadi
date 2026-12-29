@@ -12,7 +12,7 @@
 
 .link {
   --down: 180deg;
-  --line-width: 0.625rem;
+  --line-width: 0.25rem;
   --line-height: 100%;
   display: grid;
   grid-template-columns: 2.5rem minmax(0, 1fr);
@@ -48,7 +48,7 @@
 }
 
 .link:hover > :last-child {
-  background: #fff;
+  background: var(--paper);
 }
 
 .link[aria-pressed="true"] > :last-child {
@@ -66,14 +66,13 @@
   }
 
   .chain > div[class] {
-    border-top: 0.625rem solid var(--pen);
-    border-radius: 0;
-  }
+    border-top: 0.25rem solid var(--pen);
+    }
 
   .link {
     --down: 90deg;
     --line-width: 100%;
-    --line-height: 0.625rem;
+    --line-height: 0.25rem;
     grid-template-columns: 1fr;
     align-items: start;
     gap: 0.5rem;

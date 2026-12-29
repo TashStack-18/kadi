@@ -1,8 +1,7 @@
 /* Two papers, and a gap where the line should be */
 .top {
   padding: var(--space-l) 0;
-  border-bottom: 3px solid var(--ink);
-  background: var(--marigold);
+  background: radial-gradient(50% 50% at 50% 50%, var(--glow), transparent);
 }
 
 .question {
@@ -17,8 +16,9 @@
 
 .names > div {
   padding: 0.75rem 1rem;
-  border: 3px solid var(--ink);
-  background: #fff;
+  border: 1.5px solid var(--mid);
+  border-radius: var(--soft);
+  background: var(--paper);
 }
 
 .names > div {
@@ -33,10 +33,10 @@
 .names > div + div::before {
   content: "";
   position: absolute;
-  bottom: calc(100% + 3px);
+  bottom: calc(100% + 1px);
   left: 1.5rem;
-  width: 0.625rem;
-  height: calc(var(--gap) - 6px);
+  width: 0.25rem;
+  height: calc(var(--gap) - 2px);
   background: linear-gradient(var(--pen) 32%, transparent 32% 68%, var(--pen) 68%);
 }
 
@@ -52,12 +52,12 @@
   }
 
   .names > div + div::before {
-    top: calc(50% - 0.3125rem);
-    right: calc(100% + 3px);
+    top: calc(50% - 0.125rem);
+    right: calc(100% + 1px);
     bottom: auto;
     left: auto;
-    width: calc(var(--gap) - 6px);
-    height: 0.625rem;
+    width: calc(var(--gap) - 2px);
+    height: 0.25rem;
     background: linear-gradient(90deg, var(--pen) 32%, transparent 32% 68%, var(--pen) 68%);
   }
 }
@@ -69,13 +69,33 @@
 .names dd {
   margin: 0;
   font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.375rem);
-  font-weight: 800;
-  letter-spacing: -0.03em;
+  font-weight: 700;
+  letter-spacing: -0.015em;
   line-height: 1.25;
 }
 
 .question p {
   max-width: 42rem;
+}
+
+/* She sits with the two papers while the family decides. */
+.question > svg {
+  display: none;
+}
+
+@media (min-width: 60rem) {
+  .question {
+    position: relative;
+  }
+
+  .question > svg {
+    position: absolute;
+    right: 1.25rem;
+    bottom: 1rem;
+    display: block;
+    width: 21rem;
+    height: auto;
+  }
 }
 
 .actions {
@@ -106,7 +126,8 @@
 .alert {
   flex-basis: 100%;
   padding: 0.75rem 1rem;
-  border: 3px solid var(--ink);
+  border: 1.5px solid var(--mid);
+  border-radius: var(--soft);
   background: var(--notice);
 }
 
@@ -114,7 +135,8 @@
   min-width: 0;
   margin: 2.5rem 0;
   padding: 1.25rem;
-  border: 3px solid var(--ink);
+  border: 1.5px solid var(--mid);
+  border-radius: var(--soft);
 }
 
 .paper legend {
@@ -140,16 +162,16 @@
   width: 100%;
   min-height: 3.25rem;
   padding: 0.5rem 0.75rem;
-  border: 3px solid var(--ink);
-  border-radius: 0;
-  background: #fff;
+  border: 1.5px solid var(--mid);
+  border-radius: var(--soft);
+  background: var(--paper);
   color: inherit;
   font: inherit;
 }
 
 .field input[data-unclear] {
   border-color: var(--break);
-  border-bottom-width: 8px;
+  border-bottom-width: 5px;
   background: var(--notice);
 }
 

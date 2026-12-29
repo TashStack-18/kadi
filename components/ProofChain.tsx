@@ -43,7 +43,7 @@ export function ProofChain({ papers, chain, reference }: Props) {
         {reference && against && (
           <>
             {" "}
-            An <mark>orange line</mark> marks what differs from the {PAPER_LABELS[reference]}.
+            A <mark>red-brown line</mark> marks what differs from the {PAPER_LABELS[reference]}.
           </>
         )}
       </p>
