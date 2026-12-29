@@ -1,0 +1,228 @@
+.scene {
+  display: block;
+  width: 100%;
+  height: var(--stage, 30rem);
+}
+
+.scene path,
+.scene circle,
+.scene rect {
+  fill: var(--shadow);
+}
+
+.scene .hole {
+  fill: var(--lit);
+}
+
+.scene .cut,
+.scene .dots,
+.scene .leaves {
+  fill: none;
+  stroke: var(--lit);
+  stroke-linecap: round;
+}
+
+.scene .cut {
+  stroke-width: 1.6;
+}
+
+/* Rows of punched holes */
+.scene .dots {
+  stroke-width: 3.4;
+  stroke-dasharray: 0 7.5;
+}
+
+.scene .leaves {
+  stroke-width: 3;
+  stroke-dasharray: 9 9;
+}
+
+/* The arm in front would vanish against the body without a rim of light. */
+.near > path,
+.near > g > path:not([class]) {
+  stroke: var(--lit);
+  stroke-width: 1.4;
+  paint-order: stroke;
+}
+
+.scene .far {
+  fill: var(--far);
+}
+
+.scene .mid {
+  fill: var(--mid);
+}
+
+.scene .paper {
+  fill: var(--paper);
+  stroke: var(--shadow);
+  stroke-width: 2.5;
+}
+
+.scene .thread {
+  fill: none;
+  stroke: var(--pen);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.scene .words {
+  fill: none;
+  stroke: var(--shadow);
+  stroke-width: 2.5;
+}
+
+.scene .rod {
+  fill: none;
+  stroke: var(--mid);
+  stroke-width: 2.5;
+}
+
+.nod {
+  animation: nod 7s ease-in-out infinite alternate;
+}
+
+@keyframes nod {
+  from {
+    transform: rotate(-1.5deg);
+  }
+  to {
+    transform: rotate(2.5deg);
+  }
+}
+
+.scene .pane {
+  fill: var(--glow);
+}
+
+.scene .grille,
+.scene .shelf,
+.scene .pole {
+  fill: none;
+  stroke: var(--far);
+  stroke-width: 7;
+}
+
+.scene .shelf,
+.scene .pole {
+  stroke: var(--mid);
+}
+
+.town path {
+  fill: var(--mid);
+}
+
+.scene .steam {
+  fill: none;
+  stroke: var(--mid);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.scene .glow {
+  fill: url("#lamplight");
+}
+
+.scene .lace {
+  fill: none;
+  stroke: var(--glow);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-dasharray: 0 13;
+}
+
+.scene .root {
+  fill: none;
+  stroke: var(--mid);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+
+.scene .window,
+.scene .flame {
+  fill: var(--flame);
+}
+
+.leaving {
+  opacity: 0;
+}
+
+.office {
+  display: block;
+  width: 7rem;
+  fill: var(--shadow);
+}
+
+@supports (animation-timeline: view()) {
+  /* He is there as the room comes into view, and then he is not. */
+  .scene:has(.leaving) {
+    view-timeline: --room;
+  }
+
+  .leaving {
+    animation: leave linear both;
+    animation-timeline: --room;
+    animation-range: cover 28% cover 50%;
+  }
+
+  .scene:has(.walk) {
+    view-timeline: --road;
+  }
+
+  .walk {
+    animation: walk linear both;
+    animation-timeline: --road;
+    animation-range: cover 10% cover 60%;
+  }
+}
+
+@keyframes leave {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes walk {
+  from {
+    transform: translateX(-70px);
+  }
+}
+
+.steam {
+  animation: breathe 5s ease-in-out infinite alternate;
+}
+
+.flame {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: flicker 3.4s ease-in-out infinite alternate;
+}
+
+.drift > * {
+  animation: drift 6s ease-in-out infinite alternate;
+}
+
+@keyframes breathe {
+  from {
+    opacity: 0.35;
+  }
+}
+
+@keyframes flicker {
+  from {
+    transform: scale(0.92, 0.9);
+  }
+  60% {
+    transform: scale(1, 1.06);
+  }
+}
+
+@keyframes drift {
+  from {
+    translate: -8px 7px;
+  }
+}
