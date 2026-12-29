@@ -28,6 +28,21 @@ The first run showed that one name in two scripts (राजेश वर्म�
 - **Different people given `initials` or `added_word`:** counted separately and not failed by the test. The names do fit each other, so the design needs a shared number, or the family's answer, before treating them as one person.
 - **Same person given `different`:** 2 of 50 (1 tuning, 1 holdout), worked out from the output below and the labels. Both are married surnames that replaced the old one (Anita Sharma and Anita Verma, Divya Kulkarni and Divya Joglekar). Their expected verdict was `different`, so they are not listed as disagreements. Under the design, such a paper is excluded if no strong link joins it, even if the family says it is the same person.
 
+## Larger check on collected names
+
+Run on 29 Dec 2026 with `tests/name-lists.test.ts`. These are lists of names, not people. The answers come from the sources, not from Claude.
+
+| Check | Result |
+|---|---|
+| Pairs of names spelt differently in both English and Hindi (over 45,000) | 0 called `same` or `spelling_variant` |
+| 303 names in English on one paper and Hindi on the other | All 303 go to the family |
+| 94 pairs of spellings of one name | First run: 2 called `different`. After the fix: 0 |
+
+- **What it found:** Chaudri and Choudhuri were called different from Chowdhury, so a real paper could be ruled out. More spellings of that surname are now accepted. The list was used to make this fix, so 0 is not a clean test result.
+- **What it does not show:** most of the 45,000 pairs are easy, because the names look nothing alike. Every name was tested with the same surname, Rao. Most true spelling pairs get `unsure`, so the family is asked: that is the safe choice, not a failure.
+- **Sources, collected with TinyFish:** `names-hindi.csv` and most of `name-variants.csv` are from [Wikidata](https://www.wikidata.org/) (CC0); the `source` column is the item number. Rows marked `wiktionary` are from [Appendix:Indian given names](https://en.wiktionary.org/wiki/Appendix:Indian_given_names) (CC BY-SA 4.0).
+- **Removed by Claude:** translations, regional forms, longer formal surnames and one entry that looked like a person's full name.
+
 ## Output
 
 ```text
@@ -82,6 +97,6 @@ Different people given initials or added_word (need a shared number before they 
 ## Versions
 
 - Labels: `shasum -a 256 tests/data/name-pairs.csv` gives `2104048cfc56f8144a07a073d8af18fe537cc39153b45e5acfd97916c15e1f4e`
-- Matcher: `cat lib/match/*.ts | shasum -a 256` gives `aebb7dd70bb6813dc4d1d4ddcdf556e48390e658aa36389c7d74a0dd78c86a60` (first run: `1f8fed07c751ec7c7f899a206b9f076e8af8c0c484ed92c5a3352d8ba9f3667e`)
+- Matcher: `cat lib/match/*.ts | shasum -a 256` gives `19624d70a45cbd121b6f8f721419feff15c8380f25a24dae43726004918a6028` (first run: `1f8fed07c751ec7c7f899a206b9f076e8af8c0c484ed92c5a3352d8ba9f3667e`)
 
 If the matcher changes, run the command again and replace the output.
