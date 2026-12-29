@@ -1,4 +1,3 @@
-import { Hinglish } from "@/components/Hinglish";
 import { language, pageMetadata } from "@/lib/i18n/server";
 import { ISSUES } from "@/lib/site";
 
@@ -13,9 +12,7 @@ export default async function PrivacyPage() {
   const { t } = await language();
   return (
     <main id="main" className="prose">
-      <h1>
-        <Hinglish>{t("Your *kaagaz* stay with you.")}</Hinglish>
-      </h1>
+      <h1>{t("Your papers stay with you.")}</h1>
       <p>
         {t(
           "Kadi reads your photos, compares the names and makes the draft affidavit on your own phone or computer. No photo, name or number is sent to us or to anyone else.",

@@ -27,10 +27,10 @@ describe("ResultView", () => {
 
   it("says what is still unanswered", () => {
     const html = render({}, { questions: ["death_certificate"], fixes: [] });
-    expect(text(html)).toContain("We need your help with a naam");
+    expect(text(html)).toContain("We need your help with a name");
     expect(html).toContain("Still to answer:");
-    expect(text(html)).not.toContain("what to do, in order");
-    expect(text(render())).toContain("what to do, in order");
+    expect(text(html)).not.toContain("What to do, in order");
+    expect(text(render())).toContain("What to do, in order");
   });
 
   it("explains a paper that was left out", () => {
@@ -54,9 +54,9 @@ describe("ResultView", () => {
   it("copes with an unreadable name and an empty case", () => {
     const nameless = { ...raoPapers[1], fields: { ...raoPapers[1].fields, name: null } };
     expect(render({ papers: [nameless] })).toContain("Name not readable");
-    expect(
-      render({ papers: [] }, { reference: null, differences: [], chain: [], fixes: [] }),
-    ).toContain("We found no name differences");
+    expect(render({ papers: [] }, { reference: null, differences: [], chain: [], fixes: [] })).toContain(
+      "We found no name differences",
+    );
   });
 
   it("keeps the unconfirmed EPF form warning in plain sight", () => {

@@ -1,5 +1,4 @@
 import { PAPER_LABELS, type Difference, type NameVerdict } from "@/lib/types";
-import { Hinglish } from "./Hinglish";
 import { useT } from "./Language";
 import { PersonName } from "./PersonName";
 import styles from "./result.module.css";
@@ -18,9 +17,7 @@ export function DifferenceList({ differences }: { differences: Difference[] }) {
   if (differences.length === 0) return null;
   return (
     <section aria-labelledby="differences-heading" className={styles.section}>
-      <h2 id="differences-heading">
-        <Hinglish>{t("Look closely at each *naam*")}</Hinglish>
-      </h2>
+      <h2 id="differences-heading">{t("Look closely at the names")}</h2>
       <ul className={styles.differences}>
         {differences.map((d) => (
           <li key={d.paper}>

@@ -5,7 +5,6 @@ import { openPhoto } from "@/lib/blackout/image";
 import { labelInSentence } from "@/lib/labels";
 import { PAPER_KINDS, PAPER_LABELS, type PaperKind } from "@/lib/types";
 import { BlackoutEditor } from "./BlackoutEditor";
-import { Hinglish } from "./Hinglish";
 import { useT } from "./Language";
 import { PaperIcon } from "./PaperSheet";
 import styles from "./photos.module.css";
@@ -71,9 +70,7 @@ export function PaperPhotos({ reading, onPhotos, onType }: Props) {
   if (!started) {
     return (
       <>
-        <h1>
-          <Hinglish>{t("Use your own *kaagaz*")}</Hinglish>
-        </h1>
+        <h1>{t("Use your own papers")}</h1>
         <p>{t("Before you add photos, please read this.")}</p>
         <ul className={styles.terms}>
           <li>
@@ -122,7 +119,7 @@ export function PaperPhotos({ reading, onPhotos, onType }: Props) {
   return (
     <>
       <h1 ref={heading} tabIndex={-1}>
-        <Hinglish>{t("Add the *kaagaz* you have")}</Hinglish>
+        {t("Add the papers you have")}
       </h1>
       <p>{t("One clear, straight photo of each paper, in good light. It is fine if some are missing.")}</p>
       <ul className={styles.papers}>

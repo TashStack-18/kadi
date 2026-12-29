@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { Hinglish } from "@/components/Hinglish";
 import { Logo } from "@/components/Logo";
 import { PersonName } from "@/components/PersonName";
 import { ProofChain } from "@/components/ProofChain";
@@ -53,9 +52,7 @@ export default async function Home() {
           ))}
         </ul>
         <div className={styles.told}>
-          <h1>
-            <Hinglish>{t("There was a man whose *naam* was written four ways.")}</Hinglish>
-          </h1>
+          <h1>{t("There was a man whose name was written four ways.")}</h1>
           <p>
             {t(
               "After someone dies, one wrong letter can hold up the family’s bank or PF claim. Kadi shows what to fix first, where to go and what to take.",
@@ -78,7 +75,7 @@ export default async function Home() {
           <h2>
             {t("On 4 October, he died.")}
             <br />
-            <Hinglish>{t("His *chai* was still warm.")}</Hinglish>
+            {t("His tea was still warm.")}
           </h2>
           <p>{t("Rajesh Kumar Rao and his family are made up. What happens next is not rare.")}</p>
         </div>
@@ -87,9 +84,7 @@ export default async function Home() {
 
       <section className={styles.act} data-text="sky">
         <div className={styles.told}>
-          <h2>
-            <Hinglish>{t("She took his *kaagaz* from *daftar* to *daftar*.")}</Hinglish>
-          </h2>
+          <h2>{t("She took his papers from office to office.")}</h2>
           <p>{t("Each one wanted to see the same name. No two of his papers had it.")}</p>
         </div>
         <LongRoad />
@@ -97,9 +92,7 @@ export default async function Home() {
 
       <section className={styles.act} data-text="left">
         <div className={styles.told}>
-          <h2>
-            <Hinglish>{t("“This one says Rajash. *Rajesh nahi.*”")}</Hinglish>
-          </h2>
+          <h2>{t("“This one says Rajash. Not Rajesh.”")}</h2>
           <p>{t("She had the right man. She had the wrong letter. The claim can stop here.")}</p>
         </div>
         <TheCounter />
@@ -107,9 +100,7 @@ export default async function Home() {
 
       <section className={styles.act} data-text="low">
         <div className={styles.told}>
-          <h2>
-            <Hinglish>{t("That *raat*, she looked under the *naam*.")}</Hinglish>
-          </h2>
+          <h2>{t("That night, she looked under the name.")}</h2>
           <p>{t("Other details on the same papers still matched.")}</p>
         </div>
         <TheLamp />
@@ -140,9 +131,7 @@ export default async function Home() {
       </section>
 
       <section className={`inner ${styles.part}`}>
-        <h2>
-          <Hinglish>{t("Then, one *daftar* at a time.")}</Hinglish>
-        </h2>
+        <h2>{t("Then, one office at a time.")}</h2>
         <ol className={styles.offices}>
           {raoResult.fixes.map((fix, index) => (
             <li key={fix.order}>
@@ -158,9 +147,7 @@ export default async function Home() {
       </section>
 
       <section className={`inner ${styles.part} ${styles.questions}`}>
-        <h2>
-          <Hinglish>{t("Some *sawaal* before you start")}</Hinglish>
-        </h2>
+        <h2>{t("Before you start")}</h2>
         <div>
           {QUESTIONS.map(([question, answer]) => (
             <details key={question}>
@@ -173,9 +160,7 @@ export default async function Home() {
 
       <section className={styles.close}>
         <div className={styles.told}>
-          <h2>
-            <Hinglish>{t("He was *ek hi insaan*. Let’s help you show it.")}</Hinglish>
-          </h2>
+          <h2>{t("He was one person. Let’s help you show it.")}</h2>
           <Link href={pathIn(lang, "/start")} className="button">
             {t("Start with the papers you have")}
           </Link>

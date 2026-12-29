@@ -3,7 +3,6 @@
 import { useEffect, useRef } from "react";
 import { labelInSentence } from "@/lib/labels";
 import { PAPER_LABELS, type ChainLink, type Difference, type FamilyAnswer } from "@/lib/types";
-import { Hinglish } from "./Hinglish";
 import { useT } from "./Language";
 import { PersonName } from "./PersonName";
 import { TwoPapers } from "./Tale";
@@ -37,7 +36,7 @@ export function FamilyQuestion({ difference, chain, note, onAnswer, onEdit }: Pr
       <div className={styles.top}>
         <div className="inner">
           <h1 ref={heading} tabIndex={-1}>
-            <Hinglish>{t("Is this the same *insaan*?")}</Hinglish>
+            {t("Is this the same person?")}
           </h1>
           <dl className={styles.names}>
             {[

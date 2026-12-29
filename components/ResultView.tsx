@@ -4,7 +4,6 @@ import type { T } from "@/lib/i18n/translate";
 import { PAPER_LABELS, type CaseInput, type CaseResult, type PaperKind } from "@/lib/types";
 import { DifferenceList } from "./DifferenceList";
 import { FixList } from "./FixList";
-import { Hinglish } from "./Hinglish";
 import { useT } from "./Language";
 import { ProofChain } from "./ProofChain";
 import styles from "./result.module.css";
@@ -14,12 +13,12 @@ const COUNT = ["No", "One", "Two", "Three", "Four"];
 const names = (kinds: PaperKind[], t: T) => kinds.map((k) => t(PAPER_LABELS[k])).join(", ");
 
 function summary({ differences, fixes, questions }: CaseResult, t: T): string {
-  if (questions.length > 0) return t("We need your help with a *naam* before we can give the full list.");
+  if (questions.length > 0) return t("We need your help with a name before we can give the full list.");
   if (differences.length === 0) return t("We found no name differences between these papers.");
   const count =
     differences.length === 1
-      ? t("One paper spells the *naam* differently.")
-      : t("{0} papers spell the *naam* differently.", t(COUNT[differences.length] ?? String(differences.length)));
+      ? t("One paper spells the name differently.")
+      : t("{0} papers spell the name differently.", t(COUNT[differences.length] ?? String(differences.length)));
   const first = fixes[0]?.paper;
   return first ? `${count} ${t("Start with the {0}.", t(labelInSentence(first)))}` : count;
 }
@@ -41,9 +40,7 @@ export function ResultView({ input, result, note, children }: Props) {
     <>
       <div className={styles.top}>
         <div className="inner">
-          <h1>
-            <Hinglish>{summary(result, t)}</Hinglish>
-          </h1>
+          <h1>{summary(result, t)}</h1>
           {note && <p className={styles.fictional}>{note}</p>}
 
           {result.questions.length > 0 && (

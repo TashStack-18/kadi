@@ -104,11 +104,10 @@ describe("Hindi", () => {
     expect(translator("en")("{0} of {1} done", 1, 4)).toBe("1 of 4 done");
   });
 
-  it("keeps the same blanks and has no headline marks", () => {
+  it("keeps the same blanks", () => {
     const blanks = (text: string) => [...new Set(text.match(/\{\d\}/g))].sort();
     for (const [english, hindi] of Object.entries(hi)) {
       expect(blanks(hindi), english).toEqual(blanks(english));
-      expect(hindi, english).not.toContain("*");
     }
   });
 
