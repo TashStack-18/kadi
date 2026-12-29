@@ -2,13 +2,15 @@
 
 **Many papers. One person.**
 
+**Live site:** https://kadi-sigma.vercel.app
+
 When someone dies, their name is often spelt differently across their papers, and that can stall the family's claim. Kadi (Hindi for "link") is a website that compares the papers, shows what differs and which claim it can hold up, and lists what to correct first, at which office, with what proof.
 
 Built for CodeSolstice 2026, theme "Worst Day Ever", by team Claude's Clan: Tashvi Adhlakha and Bhavesh Lakhmani.
 
 ## Status
 
-In development. The project base, sample data and rule notes are in place. No features are built yet.
+In development. The start page and result screen are live with a fictional family and a result we prepared by hand. The name matching, proof chain logic and photo reading are not built yet.
 
 ## Run it
 
