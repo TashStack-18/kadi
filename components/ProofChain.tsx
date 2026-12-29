@@ -2,8 +2,8 @@
 
 import { Fragment, useState } from "react";
 import { PAPER_LABELS, type ChainLink, type LinkStrength, type Paper, type PaperFields, type PaperKind } from "@/lib/types";
+import { Line } from "./Line";
 import { PaperSheet } from "./PaperSheet";
-import { Thread } from "./Thread";
 import styles from "./ProofChain.module.css";
 
 const STRENGTH: Record<LinkStrength, string> = {
@@ -43,7 +43,7 @@ export function ProofChain({ papers, chain, reference }: Props) {
         {reference && against && (
           <>
             {" "}
-            <mark>Yellow</mark> marks what differs from the {PAPER_LABELS[reference]}.
+            An <mark>orange line</mark> marks what differs from the {PAPER_LABELS[reference]}.
           </>
         )}
       </p>
@@ -57,7 +57,7 @@ export function ProofChain({ papers, chain, reference }: Props) {
               aria-pressed={active === index}
               onClick={() => setActive(active === index ? null : index)}
             >
-              <Thread strength={item.strength} />
+              <Line strength={item.strength} />
               <span>
                 <strong>{STRENGTH[item.strength]}</strong>
                 <span>{item.basis}</span>

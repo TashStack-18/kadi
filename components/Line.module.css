@@ -1,28 +1,22 @@
-.thread {
+/* Runs across, or down when a parent sets --down. */
+.line {
+  --along: var(--down, 90deg);
   display: block;
-  overflow: visible;
-  fill: none;
-  stroke: var(--thread);
-  stroke-linecap: round;
-  stroke-width: 6;
+  width: var(--line-width, 100%);
+  height: var(--line-height, 0.625rem);
+  background: var(--pen);
 }
 
-.twist {
-  stroke: #f08db3;
-  stroke-dasharray: 2 9;
-  stroke-width: 3;
+.line[data-strength="weak"] {
+  background: repeating-linear-gradient(var(--along), var(--pen) 0 0.75rem, transparent 0.75rem 1.125rem);
 }
 
-.thread[data-strength="weak"] {
-  stroke-dasharray: 5 9;
-  stroke-width: 4;
+.line[data-strength="unproven"],
+.line[data-strength="conflict"] {
+  background: linear-gradient(var(--along), var(--pen) 32%, transparent 32% 68%, var(--pen) 68%);
 }
 
-.thread[data-strength="unproven"] {
-  stroke: var(--muted);
-  stroke-width: 4;
-}
-
-.thread[data-strength="conflict"] {
-  stroke: var(--ink);
+.line[data-strength="conflict"] {
+  --pen: var(--break);
+  rotate: 6deg;
 }
