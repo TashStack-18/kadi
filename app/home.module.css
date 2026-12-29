@@ -122,8 +122,8 @@
   position: absolute;
   z-index: -1;
   top: 50%;
-  left: 0.42em;
-  width: 2.6em;
+  left: 0.68em;
+  width: 1.9em;
   translate: 0 -50%;
 }
 
@@ -151,7 +151,7 @@
 .pitch {
   display: grid;
   gap: var(--space-m);
-  margin-top: var(--space-m);
+  margin-top: clamp(var(--space-m), 4vw, 3.25rem);
 }
 
 .pitch p {
