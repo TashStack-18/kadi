@@ -232,6 +232,13 @@ export const hi: Record<string, string> = {
 
   // The question
   "Is this the same person?": "क्या ये दोनों एक ही इंसान हैं?",
+  "Kadi's advice": "कड़ी की सलाह",
+  "This may be a spelling mistake": "यह वर्तनी की गलती हो सकती है",
+  "Only one vowel is different, and another detail on the papers agrees. Brothers and sisters can share that detail, so check before you answer.":
+    "सिर्फ़ एक स्वर अलग है, और कागज़ों की एक और जानकारी मिलती है। भाई-बहनों में यह जानकारी एक जैसी हो सकती है, इसलिए जवाब देने से पहले जाँच लें।",
+  "We cannot tell from these papers": "इन कागज़ों से हम नहीं बता सकते",
+  "This difference could mean another person. Look at both papers before you answer.":
+    "यह अंतर किसी दूसरे व्यक्ति का भी हो सकता है। जवाब देने से पहले दोनों कागज़ देख लें।",
   "What may help:": "एक सुराग:",
   "{0}.": "{0}।",
   "Same person": "एक ही इंसान",

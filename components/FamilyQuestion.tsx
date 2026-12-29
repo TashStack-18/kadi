@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { nameAdvice } from "@/lib/case/advice";
 import { labelInSentence } from "@/lib/labels";
 import { PAPER_LABELS, type ChainLink, type Difference, type FamilyAnswer } from "@/lib/types";
 import { useT } from "./Language";
@@ -31,6 +32,8 @@ export function FamilyQuestion({ difference, chain, note, onAnswer, onEdit }: Pr
     (link) => (link.from === paper || link.to === paper) && (link.strength === "strong" || link.strength === "weak"),
   );
 
+  const advice = nameAdvice(difference, chain);
+
   return (
     <>
       <div className={styles.top}>
@@ -59,6 +62,13 @@ export function FamilyQuestion({ difference, chain, note, onAnswer, onEdit }: Pr
           <p>
             <strong>{t("What may help:")}</strong> {clues.map((c) => t("{0}.", t(c.basis))).join(" ")}
           </p>
+        )}
+        {advice && (
+          <div className={styles.advice} data-kind={advice.kind}>
+            <p className={styles.small}>{t("Kadi's advice")}</p>
+            <h2>{t(advice.title)}</h2>
+            <p>{t(advice.text)}</p>
+          </div>
         )}
         <div className={styles.actions}>
           {ANSWERS.map(([answer, text]) => (
