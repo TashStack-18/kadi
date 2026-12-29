@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Counter, EmptyChair, Rays, Run, WalkHome } from "@/components/Doodle";
 import { Logo } from "@/components/Logo";
@@ -8,6 +9,8 @@ import { raoPapers } from "@/lib/sample/rao";
 import { raoResult } from "@/lib/sample/rao-result";
 import { PAPER_LABELS, type PaperFields, type PaperKind } from "@/lib/types";
 import styles from "./home.module.css";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 /** In this order every shared detail sits on neighbouring papers. */
 const ORDER: PaperKind[] = ["passbook", "pf", "pan", "death_certificate"];
@@ -45,7 +48,7 @@ const QUESTIONS = [
 
 export default function Home() {
   return (
-    <main className="wide">
+    <main id="main" className="wide">
       <section className={styles.hero}>
         <div className="inner">
           <h1>

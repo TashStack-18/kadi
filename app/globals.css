@@ -142,7 +142,25 @@ main.wide {
   padding-inline: 1.25rem;
 }
 
+.skip {
+  position: absolute;
+  z-index: 10;
+  top: 0.5rem;
+  left: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: #fff;
+  translate: 0 -200%;
+}
+
+.skip:focus {
+  translate: none;
+}
+
 .site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
   overflow: clip;
   border-bottom: 3px solid var(--ink);
   background: var(--marigold);
@@ -172,6 +190,26 @@ main.wide {
   background: currentcolor;
 }
 
+.site-header nav {
+  display: flex;
+  gap: clamp(0.75rem, 2vw, 1.75rem);
+  margin-right: max(1.25rem, calc((100vw - var(--page)) / 2 + 1.25rem));
+}
+
+.site-header nav a {
+  display: grid;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--ink);
+  font-size: var(--text-note);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.site-header nav a:hover {
+  text-decoration: underline 3px;
+}
+
 .site-footer {
   padding: 2rem 1.25rem;
   background: var(--ink);
@@ -182,6 +220,31 @@ main.wide {
 .site-footer p {
   max-width: calc(var(--page) - 2.5rem);
   margin: 0 auto;
+}
+
+.site-footer a {
+  display: inline-block;
+  padding: 0.625rem 1.5rem 0.625rem 0;
+  color: inherit;
+}
+
+.prose h2 {
+  margin-top: var(--space-l);
+}
+
+.prose ul {
+  padding-left: 1.25rem;
+}
+
+.prose li {
+  margin-bottom: var(--space-s);
+}
+
+main > .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-s);
+  margin-top: var(--space-m);
 }
 
 .button {

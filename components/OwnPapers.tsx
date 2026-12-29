@@ -41,7 +41,7 @@ export function OwnPapers() {
   if (stage.name === "result") {
     const { input } = stage;
     return (
-      <main className="wide">
+      <main id="main" className="wide">
         <CaseView
           input={input}
           onEdit={() =>
@@ -53,7 +53,7 @@ export function OwnPapers() {
   }
 
   return (
-    <main>
+    <main id="main">
       {stage.name === "photos" ? (
         <PaperPhotos
           reading={reading}
