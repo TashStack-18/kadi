@@ -78,3 +78,56 @@ a {
   color: var(--muted);
   font-size: 0.9375rem;
 }
+
+.site-header {
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: 1rem 1.25rem 0;
+}
+
+.site-header + main {
+  padding-top: 2rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding: 0.25rem 0;
+  font-family: var(--font-heading), system-ui, sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.brand span {
+  font-family: var(--font-hindi), system-ui, sans-serif;
+  font-weight: 600;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0.625rem 1.25rem;
+  border: 2px solid var(--indigo);
+  border-radius: 0.5rem;
+  background: var(--indigo);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.button:hover {
+  background: var(--ink);
+}
+
+.button.secondary {
+  background: transparent;
+  color: var(--indigo);
+}
+
+.button.secondary:hover {
+  background: var(--indigo-tint);
+}
