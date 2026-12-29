@@ -43,3 +43,10 @@ A strong link is a whole line. Weak is dashed. Not proven is open in the middle.
 - One step open at a time, with "Where to go" and "What to take".
 - "Listen" reads a step aloud using only voices on the device.
 - Body text is 18 px. Things you press are at least 44 px tall.
+
+## Two languages
+
+- **English comes first, with a touch of Hindi.** One or two everyday words in a headline (naam, kaagaz, daftar), written `*naam*` in the text. They are indigo and hang from a line, like the logo. Never in body text, rules or buttons.
+- **Hindi is the whole site, at `/hi`.** Plain spoken Hindi, keeping the words people hear at the counter: PAN, PF, क्लेम, नॉमिनी. Names stay as printed on the paper, and rule sources stay in English.
+- The English sentence is the key in `lib/i18n/hi.ts`. Change one without the other and `tests/hindi.test.ts` fails.
+- The draft affidavit is in English only, and the Hindi page says so.
