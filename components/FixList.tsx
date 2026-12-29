@@ -4,7 +4,6 @@ import { useRef, useState } from "react";
 import { getRule } from "@/lib/rules/rules";
 import type { T } from "@/lib/i18n/translate";
 import type { ClaimKind, Fix } from "@/lib/types";
-import { Hinglish } from "./Hinglish";
 import { useT } from "./Language";
 import { ListenButton } from "./ListenButton";
 import { PaperIcon } from "./PaperSheet";
@@ -126,9 +125,7 @@ export function FixList({ fixes }: { fixes: Fix[] }) {
 
   return (
     <section aria-labelledby="fixes-heading">
-      <h2 id="fixes-heading">
-        <Hinglish>{t("*Ab kya karein:* what to do, in order")}</Hinglish>
-      </h2>
+      <h2 id="fixes-heading">{t("What to do, in order")}</h2>
       <p className={styles.intro}>
         {t(
           "Every claim relies on the death certificate, so we suggest starting there. It is not a legal rule. If a deadline is close or you need money urgently, ask the bank or EPFO if they will take the claim while a correction is under way.",

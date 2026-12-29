@@ -61,7 +61,7 @@
 
 .scene .thread {
   fill: none;
-  stroke: var(--pen);
+  stroke: var(--thread);
   stroke-width: 4;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -173,6 +173,30 @@
     animation: walk linear both;
     animation-timeline: --road;
     animation-range: cover 10% cover 60%;
+  }
+}
+
+/* In the story, a scene moves when its turn comes, whatever the page scroll does. */
+[data-story] :is(.leaving, .walk, .horizon) {
+  animation: none;
+}
+
+[data-here] .leaving {
+  animation: leave 2.6s 1.4s ease-in-out both;
+}
+
+[data-here] .walk {
+  animation: walk 6s ease-out both;
+}
+
+/* Far hills move less than near people. */
+[data-here] .horizon {
+  animation: horizon 8s ease-out both;
+}
+
+@keyframes horizon {
+  from {
+    transform: translateX(24px);
   }
 }
 

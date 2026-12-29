@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { FIELDS, blankFields } from "@/lib/read/schema";
 import { PAPER_KINDS, PAPER_LABELS, type CaseInput, type Paper, type PaperFields, type PaperKind } from "@/lib/types";
-import { Hinglish } from "./Hinglish";
 import { useT } from "./Language";
 import { PaperIcon } from "./PaperSheet";
 import styles from "./flow.module.css";
@@ -57,7 +56,7 @@ export function PaperForm({ papers, problems, bankHasNominee, onDone }: Props) {
   return (
     <form onSubmit={submit} autoComplete="off">
       <h1 ref={heading} tabIndex={-1}>
-        <Hinglish>{t("Check the details, *dhyaan se*")}</Hinglish>
+        {t("Check the details")}
       </h1>
       <p>
         {t(

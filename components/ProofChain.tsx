@@ -9,7 +9,6 @@ import {
   type PaperFields,
   type PaperKind,
 } from "@/lib/types";
-import { Hinglish } from "./Hinglish";
 import { useT } from "./Language";
 import { Line } from "./Line";
 import { PaperSheet } from "./PaperSheet";
@@ -47,9 +46,7 @@ export function ProofChain({ papers, chain, reference }: Props) {
 
   return (
     <section aria-labelledby="chain-heading">
-      <h2 id="chain-heading">
-        <Hinglish>{t("What ties the *kaagaz* together")}</Hinglish>
-      </h2>
+      <h2 id="chain-heading">{t("What ties the papers together")}</h2>
       <p className={styles.intro}>
         {t("Shared details help show that these papers belong to one person. Tap a link to see what matches.")}
         {reference && against && (

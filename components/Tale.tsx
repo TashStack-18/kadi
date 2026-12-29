@@ -2,10 +2,14 @@ import type { ReactNode } from "react";
 import { Puppet } from "./Puppet";
 import styles from "./Tale.module.css";
 
-/** One lit stage. The middle 520 units always show, so a phone can crop the sides. */
-function Scene({ children }: { children: ReactNode }) {
+/**
+ * One lit stage. The middle 520 units always show, so a phone can crop the sides.
+ * A `joined` scene has room for words on its left, and its ground and thread
+ * meet its neighbours at the edges (y = 497 and 478), so the story is one world.
+ */
+function Scene({ children, joined = false }: { children: ReactNode; joined?: boolean }) {
   return (
-    <svg className={styles.scene} viewBox="0 0 1200 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <svg className={styles.scene} viewBox={joined ? "-200 0 1500 560" : "0 0 1200 560"} preserveAspectRatio="xMidYMax slice" aria-hidden="true">
       <radialGradient id="lamplight" cx="50%" cy="50%" r="50%">
         <stop offset="0" stopColor="var(--flame-soft)" />
         <stop offset="0.45" stopColor="var(--glow)" />
@@ -16,7 +20,13 @@ function Scene({ children }: { children: ReactNode }) {
         <path d="M-600-600H1800V500H-600Z" />
       </clipPath>
       {children}
-      <path d="M-400 500C-100 494 200 499 520 496C820 493 1200 501 1600 495L1600 512C1200 548 800 536 560 542C300 548 0 530-400 514Z" />
+      <path
+        d={
+          joined
+            ? "M-201 497C100 492 300 500 560 496C860 492 1080 500 1301 497V570H-201Z"
+            : "M-400 500C-100 494 200 499 520 496C820 493 1200 501 1600 495L1600 512C1200 548 800 536 560 542C300 548 0 530-400 514Z"
+        }
+      />
     </svg>
   );
 }
@@ -71,7 +81,7 @@ const Room = () => (
 );
 
 export const HisEvening = () => (
-  <Scene>
+  <Scene joined>
     <Room />
     <g transform="translate(560 388) scale(1.25)">
       <Chair />
@@ -80,13 +90,16 @@ export const HisEvening = () => (
     <g transform="translate(745 384) scale(1.25)">
       <Table />
     </g>
+    <path d="M902 452H936V460H930V484H936V492H902V484H908V460H902Z" />
+    <path className={styles.thread} d="M910 465H928M910 472H928M910 479H928C1040 500 1160 478 1301 478" />
   </Scene>
 );
 
 /** The same room. He fades from the chair as it scrolls into view, and the chair stays. */
 export const EmptyChair = () => (
-  <Scene>
+  <Scene joined>
     <Room />
+    <path className={styles.thread} d="M-201 478C60 478 240 490 420 484C640 476 900 494 1040 486C1140 480 1220 478 1301 478" />
     <g transform="translate(560 388) scale(1.25)">
       <Chair />
     </g>
@@ -125,19 +138,21 @@ export function Office({ step }: { step: number }) {
 }
 
 export const LongRoad = () => (
-  <Scene>
-    <path className={styles.far} d="M-400 500V400C-200 340-40 330 120 372C280 300 430 290 590 350C760 270 940 280 1080 344C1240 310 1420 330 1600 390V500Z" />
+  <Scene joined>
+    <g className={styles.horizon}>
+      <path className={styles.far} d="M-150 500C-90 420 0 350 120 372C280 300 430 290 590 350C760 270 940 280 1080 344C1160 330 1230 420 1270 500Z" />
+    </g>
     <g className={styles.town}>
       <g transform="translate(120 376)"><Registry /></g>
       <g transform="translate(690 376)"><Block /></g>
       <g transform="translate(930 376)"><Bank /></g>
     </g>
-    <path className={styles.pole} d="M330 498V244M306 262H354M640 498V244M616 262H664M900 498V244M876 262H924M40 498V244M16 262H64" />
-    <path className={styles.thread} d="M-400 244C-200 292-60 292 40 262C140 298 240 298 330 262C430 300 540 300 640 262C730 296 810 296 900 262C1060 306 1300 306 1600 252" />
+    <path className={styles.pole} d="M330 498V244M306 262H354M640 498V244M616 262H664M900 498V244M876 262H924" />
+    <path className={styles.thread} d="M-201 478C0 478 200 420 330 262C430 300 540 300 640 262C730 296 810 296 900 262C1000 420 1140 478 1301 478" />
     <g className={styles.drift}>
-      <Paper x={236} y={150} turn={-24} size={0.9} />
-      <Paper x={300} y={320} turn={38} size={0.8} />
-      <Paper x={380} y={112} turn={16} size={0.7} />
+      <Paper x={770} y={176} turn={-24} size={0.9} />
+      <Paper x={860} y={96} turn={38} size={0.8} />
+      <Paper x={985} y={186} turn={16} size={0.7} />
     </g>
     <g className={styles.walk}>
       <Puppet who="child" x={476} y={396} scale={0.66} near={[-20, 10]} far={[70, 20]} />
@@ -147,7 +162,9 @@ export const LongRoad = () => (
 );
 
 export const TheCounter = () => (
-  <Scene>
+  <Scene joined>
+    {/* The thread stops short of the counter. */}
+    <path className={styles.thread} d="M-201 478C0 478 160 486 250 470C300 460 322 436 306 424C292 414 276 430 290 444" />
     <path className={styles.far} d="M560 500V40H1600V500Z" />
     <path className={styles.shelf} d="M590 122H1600M590 214H1600M590 306H1600" />
     <path className={styles.mid} d="M620 120V66H650V120ZM656 120V58H676V120ZM682 120V72H722V120ZM884 120V60H910V120ZM918 120V70H960V120ZM966 120V56H984V120ZM1010 120V74H1060V120ZM940 212V150H966V212ZM972 212V160H1010V212ZM1016 212V146H1036V212ZM612 212V156H632V212ZM638 212V164H664V212ZM1080 212V152H1110V212Z" />
@@ -167,8 +184,10 @@ export const TheCounter = () => (
 
 /** One thread runs from her hand through every paper. */
 export const TheLamp = () => (
-  <Scene>
+  <Scene joined>
     <circle className={styles.glow} clipPath="url(#above)" cx="640" cy="322" r="258" />
+    {/* She has picked the thread up again. */}
+    <path className={styles.thread} d="M-201 478C60 478 220 492 420 486" />
     <path className={styles.thread} d="M540 392C470 350 380 300 412 196C452 120 540 96 596 104C680 84 720 96 762 128C806 150 838 190 858 222C930 300 1240 170 1600 140" />
     <g>
       <Paper x={412} y={200} turn={-14} size={1.15} />

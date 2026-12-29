@@ -4,7 +4,7 @@
 
 .progress {
   margin: 1.5rem 0 0.75rem;
-  color: var(--pen);
+  color: var(--thread-text);
   font-weight: 700;
 }
 
@@ -33,12 +33,12 @@
   bottom: -1.5rem;
   left: 1.125rem;
   width: 0.25rem;
-  background: repeating-linear-gradient(var(--pen) 0 0.5rem, transparent 0.5rem 1rem);
+  background: repeating-linear-gradient(var(--thread) 0 0.5rem, transparent 0.5rem 1rem);
   pointer-events: none;
 }
 
 .step[data-done]:not(:last-child)::after {
-  background: var(--pen);
+  background: var(--thread);
 }
 
 .step > details > summary {
@@ -66,17 +66,18 @@
   height: 2.5rem;
   position: relative;
   z-index: 1;
-  border: 2px solid var(--pen);
+  border: 2px solid var(--thread);
   border-radius: 50%;
   background: var(--paper);
-  color: var(--pen);
+  color: var(--thread-text);
   font-size: 1.375rem;
   font-weight: 700;
   line-height: 1;
 }
 
 .step[data-done] .order {
-  background: var(--pen);
+  border-color: var(--ink);
+  background: var(--ink);
   color: #fff;
 }
 
@@ -142,7 +143,7 @@
 .rules summary {
   width: fit-content;
   padding: 0.625rem 0;
-  color: var(--pen);
+  color: var(--thread-text);
   font-weight: 700;
   text-decoration: underline;
   text-decoration-thickness: 2px;

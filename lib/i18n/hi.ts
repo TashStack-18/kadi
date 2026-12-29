@@ -14,64 +14,85 @@ export const hi: Record<string, string> = {
   "Your papers": "आपके कागज़",
   Privacy: "गोपनीयता",
   "Kadi gives guidance, not legal advice. Steps vary by state and institution.":
-    "कड़ी जानकारी देती है, कानूनी सलाह नहीं। हर राज्य और दफ़्तर का तरीका अलग हो सकता है।",
+    "कड़ी राह दिखाती है, कानूनी सलाह नहीं देती। हर राज्य और दफ़्तर का तरीका अलग हो सकता है।",
   "Privacy and security": "गोपनीयता और सुरक्षा",
   "Source code": "सोर्स कोड",
   "Made by Tashvi Adhlakha and Bhavesh Lakhmani for CodeSolstice 2026.":
     "CodeSolstice 2026 के लिए Tashvi Adhlakha और Bhavesh Lakhmani ने बनाया।",
-  "Something went wrong on this page.": "इस पेज पर कुछ गड़बड़ हो गई।",
+  "Something went wrong on this page.": "माफ़ कीजिए, यह पेज अटक गया।",
   "It is not your fault. Your details were not sent anywhere. You may need to add them again.":
-    "इसमें आपकी कोई गलती नहीं है। आपकी जानकारी कहीं नहीं भेजी गई। हो सकता है आपको वह फिर से भरनी पड़े।",
+    "गलती आपकी नहीं है। आपकी जानकारी कहीं नहीं गई, पर शायद उसे फिर से भरना पड़े।",
   "Try again": "फिर कोशिश करें",
   "Page not found": "पेज नहीं मिला",
   "This page is not here.": "यह पेज यहाँ नहीं है।",
   "The link may be old or mistyped. Kadi never saves your papers, so none of them are at risk.":
-    "हो सकता है लिंक पुराना हो या गलत लिखा गया हो। कड़ी आपके कागज़ कभी सेव नहीं करती, इसलिए उन्हें कोई खतरा नहीं है।",
+    "शायद लिंक पुराना है या लिखने में गलती हुई है। चिंता न करें, कड़ी आपके कागज़ सेव नहीं करती, इसलिए उन्हें कोई खतरा नहीं है।",
   "Go to the start": "शुरुआत पर जाएँ",
 
   // The story
   "His name on four papers": "चार कागज़ों पर उनका नाम",
-  "There was a man whose *naam* was written four ways.": "एक आदमी था, जिसका नाम चार तरह से लिखा था।",
+  "There was a man whose name was written four ways.": "इंसान एक था, पर कागज़ों पर उसके नाम चार थे।",
   "After someone dies, one wrong letter can hold up the family’s bank or PF claim. Kadi shows what to fix first, where to go and what to take.":
-    "किसी के गुज़र जाने के बाद, एक गलत अक्षर भी परिवार का बैंक या PF का क्लेम रोक सकता है। कड़ी बताती है कि पहले क्या ठीक कराना है, कहाँ जाना है और क्या साथ ले जाना है।",
+    "घर का कोई चला जाए, तो एक गलत अक्षर भी बैंक या PF का पैसा अटका सकता है। पहले क्या ठीक कराएँ, कहाँ जाएँ और क्या साथ ले जाएँ, यह कड़ी बताती है।",
   "Use our own papers": "अपने कागज़ जाँचें",
-  "See an example family": "एक उदाहरण देखें",
-  "On 4 October, he died.": "4 अक्टूबर को वे चल बसे।",
-  "His *chai* was still warm.": "उनकी चाय अभी गरम थी।",
+  "See an example family": "उदाहरण देखें",
+  "On 4 October, he died.": "4 अक्टूबर को वे नहीं रहे।",
+  "His tea was still warm.": "चाय अभी गरम थी।",
   "Rajesh Kumar Rao and his family are made up. What happens next is not rare.":
-    "राजेश कुमार राव और उनका परिवार काल्पनिक है। पर आगे जो होता है, वह कई घरों में होता है।",
-  "She took his *kaagaz* from *daftar* to *daftar*.": "वह उनके कागज़ लेकर दफ़्तर-दफ़्तर गई।",
+    "राजेश कुमार राव और उनका परिवार काल्पनिक है, पर आगे जो हुआ, वह कई घरों की कहानी है।",
+  "She took his papers from office to office.": "फिर शुरू हुए दफ़्तरों के चक्कर।",
   "Each one wanted to see the same name. No two of his papers had it.":
-    "हर दफ़्तर को एक जैसा नाम चाहिए था। उनके किन्हीं दो कागज़ों पर नाम एक जैसा नहीं था।",
-  "“This one says Rajash. *Rajesh nahi.*”": "“इसमें तो राजाश लिखा है, राजेश नहीं।”",
+    "हर जगह एक ही बात सुनने को मिली: नाम एक जैसा चाहिए। और उनके कोई दो कागज़ भी आपस में नहीं मिलते थे।",
+  "“This one says Rajash. Not Rajesh.”": "“यहाँ तो राजाश लिखा है, राजेश नहीं।”",
   "She had the right man. She had the wrong letter. The claim can stop here.":
-    "आदमी सही था। बस एक अक्षर गलत था। क्लेम यहीं रुक सकता है।",
-  "That *raat*, she looked under the *naam*.": "उस रात, उसने नाम के नीचे देखा।",
-  "Other details on the same papers still matched.": "उन्हीं कागज़ों की बाकी जानकारी अब भी मिल रही थी।",
+    "इंसान वही था, बस एक अक्षर बदल गया था। इतने में ही क्लेम अटक सकता है।",
+  "That night, she looked under the name.": "उस रात, उसने नाम से आगे देखा।",
+  "Other details on the same papers still matched.": "नाम अलग थे, पर उन्हीं कागज़ों की बाकी जानकारी अब भी मेल खा रही थी।",
   "In Hindi, one line along the top joins separate letters into a word. Kadi looks for the line that joins separate papers into one person.":
-    "हिन्दी में ऊपर की एक रेखा अलग-अलग अक्षरों को जोड़कर शब्द बनाती है। कड़ी वह रेखा ढूँढती है जो अलग-अलग कागज़ों को एक ही इंसान से जोड़ दे।",
-  "Then, one *daftar* at a time.": "फिर, एक-एक करके हर दफ़्तर।",
-  "Walk through the Rao family’s papers": "राव परिवार के कागज़ देखें",
-  "Some *sawaal* before you start": "शुरू करने से पहले कुछ सवाल",
-  "Which papers do I need?": "मुझे कौन से कागज़ चाहिए?",
+    "जैसे ऊपर की रेखा अक्षरों को जोड़कर शब्द बनाती है, वैसे ही कड़ी वह धागा ढूँढती है जो बिखरे कागज़ों को एक इंसान से जोड़ दे।",
+  "Then, one office at a time.": "अब एक-एक दफ़्तर, सही क्रम से।",
+  "Walk through the Rao family’s papers": "राव परिवार का पूरा उदाहरण देखें",
+  "Before you start": "मन में कोई सवाल?",
+  "Which papers do I need?": "कौन-कौन से कागज़ चाहिए?",
   "A PAN card, bank passbook, PF record and death certificate. Use the ones you have. It is fine if some are missing.":
-    "PAN कार्ड, बैंक पासबुक, PF रिकॉर्ड और मृत्यु प्रमाण पत्र। जो आपके पास हैं, उन्हीं से शुरू करें। कुछ न हों तो भी चलेगा।",
-  "Which claims does it cover?": "यह किन क्लेम में मदद करती है?",
+    "PAN कार्ड, बैंक पासबुक, PF रिकॉर्ड और मृत्यु प्रमाण पत्र। सब न हों तो भी कोई बात नहीं, जो हैं उन्हीं से शुरू करें।",
+  "Which claims does it cover?": "किस क्लेम में मदद मिलेगी?",
   "Bank deposits and employees’ provident fund (PF). Its death certificate steps are for Karnataka only.":
-    "बैंक में जमा पैसे और कर्मचारी भविष्य निधि (PF) के क्लेम में। मृत्यु प्रमाण पत्र के कदम केवल कर्नाटक के लिए हैं।",
-  "Is my Aadhaar number safe?": "क्या मेरा आधार नंबर सुरक्षित है?",
+    "बैंक में जमा पैसे और PF (कर्मचारी भविष्य निधि) के क्लेम में। मृत्यु प्रमाण पत्र ठीक कराने का तरीका केवल कर्नाटक के लिए बताया गया है।",
+  "Is my Aadhaar number safe?": "मेरा आधार नंबर सुरक्षित रहेगा?",
   "Your photos stay on your phone or computer, and you can black the number out before Kadi reads them. Kadi never asks for an OTP, a password or money.":
-    "आपकी फ़ोटो आपके फ़ोन या कंप्यूटर पर ही रहती है, और कड़ी के पढ़ने से पहले आप नंबर को काला करके छिपा सकते हैं। कड़ी कभी OTP, पासवर्ड या पैसे नहीं माँगती।",
-  "Will my claim be approved?": "क्या मेरा क्लेम मंज़ूर हो जाएगा?",
+    "फ़ोटो आपके फ़ोन या कंप्यूटर से बाहर नहीं जाती, और कड़ी के पढ़ने से पहले आप नंबर को काला करके छिपा सकते हैं। कड़ी कभी OTP, पासवर्ड या पैसे नहीं माँगती।",
+  "Will my claim be approved?": "क्या क्लेम पक्का मिल जाएगा?",
   "We cannot promise that. We point out likely problems, and steps vary by state and institution. If there is a dispute, speak to a lawyer. This is guidance, not legal advice.":
-    "हम इसका वादा नहीं कर सकते। हम बताते हैं कि कहाँ दिक्कत आ सकती है, और हर राज्य और दफ़्तर का तरीका अलग हो सकता है। कोई विवाद हो तो वकील से बात करें। यह जानकारी है, कानूनी सलाह नहीं।",
-  "He was *ek hi insaan*. Let’s help you show it.": "वे एक ही इंसान थे। यह दिखाने में हम आपकी मदद करेंगे।",
-  "Start with the papers you have": "जो कागज़ हैं, उनसे शुरू करें",
+    "इसका वादा हम नहीं कर सकते। हम बताते हैं कि दिक्कत कहाँ आ सकती है, और हर राज्य और दफ़्तर का तरीका अलग हो सकता है। परिवार में कोई विवाद हो, तो वकील से बात करें। यह जानकारी है, कानूनी सलाह नहीं।",
+  "He was one person. Let’s help you show it.": "इंसान एक ही था। यह दिखाने में हम आपके साथ हैं।",
+  "Start with the papers you have": "जो कागज़ हैं, उन्हीं से शुरू करें",
+
+  "The story of one name": "एक नाम की कहानी",
+  "Five scenes": "पाँच दृश्य",
+  "His evening": "वह शाम",
+  "The empty chair": "खाली कुर्सी",
+  "The long road": "दफ़्तरों के चक्कर",
+  "One wrong letter": "एक गलत अक्षर",
+  "The thread": "जोड़ने वाला धागा",
+  Pause: "रोकें",
+  "Play the story": "कहानी चलाएँ",
+  "Play again": "फिर से देखें",
+  "See what matched": "देखें क्या मिला",
+
+  // Foot of the page
+  "Kadi helps families show that different names on different papers belong to one person.":
+    "कागज़ों पर नाम अलग-अलग हों, तो कड़ी परिवार को यह दिखाने में मदद करती है कि इंसान एक ही है।",
+  "Use Kadi": "कड़ी का इस्तेमाल",
+  "An example family": "एक परिवार का उदाहरण",
+  "Common questions": "आम सवाल",
+  About: "जानकारी",
+  "Report a problem": "गड़बड़ी बताएँ",
 
   // Privacy
   "Your papers stay on your own phone or computer. What Kadi does, and what it cannot protect you from.":
     "आपके कागज़ आपके ही फ़ोन या कंप्यूटर पर रहते हैं। कड़ी क्या करती है, और किससे आपको नहीं बचा सकती।",
-  "Your *kaagaz* stay with you.": "आपके कागज़ आपके पास ही रहते हैं।",
+  "Your papers stay with you.": "आपके कागज़, आपके ही पास।",
   "Kadi reads your photos, compares the names and makes the draft affidavit on your own phone or computer. No photo, name or number is sent to us or to anyone else.":
     "कड़ी आपके ही फ़ोन या कंप्यूटर पर फ़ोटो पढ़ती है, नाम मिलाती है और हलफ़नामे का मसौदा बनाती है। कोई फ़ोटो, नाम या नंबर हमें या किसी और को नहीं भेजा जाता।",
   "What we do not have": "हमारे पास क्या नहीं है",
@@ -80,7 +101,7 @@ export const hi: Record<string, string> = {
   "No adverts, trackers or cookies.": "कोई विज्ञापन, ट्रैकर या कुकी नहीं।",
   "No AI service. A free text reader runs inside your browser.":
     "कोई AI सेवा नहीं। अक्षर पढ़ने वाला एक मुफ़्त प्रोग्राम आपके ब्राउज़र के अंदर ही चलता है।",
-  "What does happen": "क्या होता है",
+  "What does happen": "फिर होता क्या है",
   "Vercel hosts this website. Like any host, it can see your internet address and which page you opened, but not your papers.":
     "यह वेबसाइट Vercel पर चलती है। हर होस्ट की तरह वह आपका इंटरनेट पता और खोला गया पेज देख सकता है, पर आपके कागज़ नहीं।",
   "Your browser keeps a copy of the text reader so it starts faster next time. It holds English letter shapes, not your papers.":
@@ -97,7 +118,7 @@ export const hi: Record<string, string> = {
     "कोई दूसरी वेबसाइट आपको धोखा देने के लिए कड़ी को अपने पेज के अंदर नहीं दिखा सकती।",
   "Account and PAN numbers are masked on the result, and you can black out an Aadhaar number first.":
     "नतीजे में खाता और PAN नंबर पूरे नहीं दिखते, और आप पहले ही आधार नंबर को काला करके छिपा सकते हैं।",
-  "What we cannot protect": "हम किससे नहीं बचा सकते",
+  "What we cannot protect": "जहाँ हम मदद नहीं कर सकते",
   "On a shared or cyber cafe computer, delete the photos and the affidavit when you finish, and close the browser. We cannot protect a phone or computer that already has a virus.":
     "साइबर कैफ़े या किसी और के कंप्यूटर पर काम पूरा होने के बाद फ़ोटो और हलफ़नामा मिटा दें और ब्राउज़र बंद कर दें। जिस फ़ोन या कंप्यूटर में पहले से वायरस है, उसे हम नहीं बचा सकते।",
   "Stay safe from fraud": "धोखे से बचें",
@@ -134,24 +155,23 @@ export const hi: Record<string, string> = {
 
   // Adding papers
   "Use your own papers": "अपने कागज़ जाँचें",
-  "Use your own *kaagaz*": "अपने कागज़ जाँचें",
   "Add photos or type the details. They are read on your own phone or computer, and never sent to us.":
     "फ़ोटो जोड़ें या जानकारी खुद लिखें। सब कुछ आपके ही फ़ोन या कंप्यूटर पर पढ़ा जाता है, हमें कभी नहीं भेजा जाता।",
-  "Before you add photos, please read this.": "फ़ोटो जोड़ने से पहले, कृपया इसे पढ़ लें।",
-  "Your photos stay on this phone or computer.": "आपकी फ़ोटो इसी फ़ोन या कंप्यूटर पर रहती है।",
+  "Before you add photos, please read this.": "फ़ोटो जोड़ने से पहले ये तीन बातें जान लें।",
+  "Your photos stay on this phone or computer.": "फ़ोटो इसी फ़ोन या कंप्यूटर पर रहती है।",
   "They are read here, not sent to us or anyone else, and not saved.":
-    "वह यहीं पढ़ी जाती है। न हमें भेजी जाती है, न किसी और को, और न ही सेव होती है।",
-  "You check every letter.": "हर अक्षर आप खुद जाँचें।",
+    "यहीं पढ़ी जाती है। न हमारे पास आती है, न किसी और के पास, और सेव भी नहीं होती।",
+  "You check every letter.": "हर अक्षर आप खुद मिलाएँ।",
   "Reading can get letters wrong, so compare each name with the paper.":
-    "पढ़ने में अक्षर गलत हो सकते हैं, इसलिए हर नाम को कागज़ से मिला लें।",
+    "फ़ोटो पढ़ने में गलती हो सकती है, इसलिए हर नाम को असली कागज़ से मिला लें।",
   "We never ask for an Aadhaar number, an OTP, a password or money.": "हम कभी आधार नंबर, OTP, पासवर्ड या पैसे नहीं माँगते।",
   "You can black out an Aadhaar number on the next screen.": "अगली स्क्रीन पर आप आधार नंबर को काला करके छिपा सकते हैं।",
-  "I understand, and I am allowed to use these papers.": "मैंने यह समझ लिया है, और मुझे ये कागज़ इस्तेमाल करने की अनुमति है।",
+  "I understand, and I am allowed to use these papers.": "मैंने यह समझ लिया है, और ये कागज़ इस्तेमाल करने का हक़ मुझे है।",
   "Add photos": "फ़ोटो जोड़ें",
   "Type the details instead": "जानकारी खुद लिखें",
-  "Add the *kaagaz* you have": "जो कागज़ आपके पास हैं, वे जोड़ें",
+  "Add the papers you have": "जो कागज़ आपके पास हैं, जोड़ें",
   "One clear, straight photo of each paper, in good light. It is fine if some are missing.":
-    "हर कागज़ की एक साफ़, सीधी फ़ोटो, अच्छी रोशनी में। कुछ कागज़ न हों तो भी चलेगा।",
+    "अच्छी रोशनी में हर कागज़ की एक सीधी, साफ़ फ़ोटो लें। कोई कागज़ न हो तो भी कोई बात नहीं।",
   "The income tax card": "आयकर विभाग का कार्ड",
   "The first page, with the name and account number": "पहला पन्ना, जिस पर नाम और खाता नंबर है",
   "From the employer or the EPFO website": "कंपनी से या EPFO की वेबसाइट से",
@@ -196,9 +216,9 @@ export const hi: Record<string, string> = {
   "Yes, hide more": "हाँ, और छिपाना है",
 
   // Checking the details
-  "Check the details, *dhyaan se*": "जानकारी ध्यान से जाँचें",
+  "Check the details": "एक बार सब मिला लें",
   "Copy each paper exactly, even if the spelling looks wrong. Leave a paper empty if you do not have it. These details stay on this device. They are not sent to us or saved.":
-    "जैसा कागज़ पर लिखा है, बिल्कुल वैसा ही लिखें, चाहे स्पेलिंग गलत लगे। जो कागज़ नहीं है, उसे खाली छोड़ दें। यह जानकारी इसी फ़ोन या कंप्यूटर पर रहती है। न हमें भेजी जाती है, न सेव होती है।",
+    "कागज़ पर जैसा लिखा है, हूबहू वैसा ही लिखें, चाहे स्पेलिंग गलत लगे। जो कागज़ नहीं है, उसे खाली छोड़ दें। यह जानकारी इसी फ़ोन या कंप्यूटर पर रहती है। न हमारे पास आती है, न सेव होती है।",
   "Some letters were hard to read in your photos. Check the marked boxes against the paper, letter by letter.":
     "आपकी फ़ोटो में कुछ अक्षर साफ़ नहीं थे। निशान वाले खानों को कागज़ से एक-एक अक्षर मिलाकर जाँचें।",
   "Name, exactly as written": "नाम, जैसा कागज़ पर लिखा है",
@@ -211,44 +231,44 @@ export const hi: Record<string, string> = {
   "Not sure": "पक्का नहीं पता",
   "Add the name from at least two papers, so there is something to compare.":
     "कम से कम दो कागज़ों से नाम लिखें, ताकि मिलान हो सके।",
-  "These are right, compare them": "सब सही है, मिलान करें",
+  "These are right, compare them": "सब ठीक है, अब मिलान करें",
 
   // The question
-  "Is this the same *insaan*?": "क्या यह एक ही इंसान है?",
-  "What may help:": "इससे मदद मिल सकती है:",
+  "Is this the same person?": "क्या ये दोनों एक ही इंसान हैं?",
+  "What may help:": "एक सुराग:",
   "{0}.": "{0}।",
   "Same person": "एक ही इंसान",
-  "Someone else": "कोई और है",
+  "Someone else": "कोई और",
   "Only say “same person” if you are certain. If you are not, we will not suggest changing the {0}.":
     "“एक ही इंसान” तभी चुनें जब आपको पक्का पता हो। पक्का न हो, तो हम {0} बदलवाने की सलाह नहीं देंगे।",
   "A name is typed wrong. Change the details": "नाम गलत लिखा गया है। जानकारी बदलें",
 
   // The result
-  "We need your help with a *naam* before we can give the full list.": "पूरी सूची देने से पहले एक नाम पर आपकी मदद चाहिए।",
+  "We need your help with a name before we can give the full list.": "पूरी सूची से पहले, एक नाम पर आपकी मदद चाहिए।",
   "We found no name differences between these papers.": "इन कागज़ों के नामों में हमें कोई फ़र्क़ नहीं मिला।",
-  "One paper spells the *naam* differently.": "एक कागज़ पर नाम अलग लिखा है।",
-  "{0} papers spell the *naam* differently.": "{0} कागज़ों पर नाम अलग लिखा है।",
+  "One paper spells the name differently.": "एक कागज़ पर नाम अलग है।",
+  "{0} papers spell the name differently.": "{0} कागज़ों पर नाम अलग है।",
   Two: "दो",
   Three: "तीन",
-  "Start with the {0}.": "{0} से शुरू करें।",
+  "Start with the {0}.": "शुरुआत {0} से करें।",
   "Still to answer:": "इनका जवाब बाकी है:",
   "We will not suggest a fix for these until you are sure.": "जब तक आपको पक्का न हो, हम इन्हें ठीक कराने की सलाह नहीं देंगे।",
   "Check the papers again, and ask the office that issued them.": "कागज़ फिर से देखें, और जिस दफ़्तर ने उन्हें बनाया है, वहाँ पूछें।",
   "Left out:": "शामिल नहीं किया:",
   "This may belong to someone else. If you think it is the same person, speak to a lawyer or the office that issued it.":
     "यह किसी और का हो सकता है। अगर आपको लगता है कि इंसान एक ही है, तो वकील से या कागज़ बनाने वाले दफ़्तर से बात करें।",
-  "What Kadi cannot do": "कड़ी क्या नहीं कर सकती",
+  "What Kadi cannot do": "जो कड़ी नहीं कर सकती",
   "Steps vary by state and institution. The death certificate steps here are for Karnataka only. We point out likely problems and cannot promise a claim will be approved. If there is a dispute, speak to a lawyer. This is guidance, not legal advice.":
     "हर राज्य और दफ़्तर का तरीका अलग हो सकता है। यहाँ मृत्यु प्रमाण पत्र के कदम केवल कर्नाटक के लिए हैं। हम बताते हैं कि कहाँ दिक्कत आ सकती है, पर क्लेम मंज़ूर होने का वादा नहीं कर सकते। कोई विवाद हो तो वकील से बात करें। यह जानकारी है, कानूनी सलाह नहीं।",
   "Change my answers": "अपने जवाब बदलें",
   "Change the details": "जानकारी बदलें",
 
   // The chain
-  "What ties the *kaagaz* together": "कागज़ों को क्या जोड़ता है",
+  "What ties the papers together": "इन कागज़ों को जोड़ने वाली कड़ियाँ",
   "Shared details help show that these papers belong to one person. Tap a link to see what matches.":
-    "एक जैसी जानकारी यह दिखाने में मदद करती है कि ये कागज़ एक ही इंसान के हैं। क्या मिलता है, यह देखने के लिए किसी कड़ी को छुएँ।",
-  "This line": "यह लाइन",
-  "marks what differs from the {0}.": "दिखाती है कि {0} से क्या अलग है।",
+    "दो कागज़ों पर एक ही जानकारी मिले, तो यह दिखाना आसान होता है कि वे एक ही इंसान के हैं। किसी कड़ी को छूकर देखें कि क्या मिला।",
+  "This line": "यह निशान",
+  "marks what differs from the {0}.": "बताता है कि {0} से क्या अलग है।",
   "Strong link": "मज़बूत कड़ी",
   "Weak link": "कमज़ोर कड़ी",
   "Not proven yet": "अभी साबित नहीं",
@@ -267,7 +287,7 @@ export const hi: Record<string, string> = {
   "The {0} are missing": "{0} नहीं हैं",
 
   // Names side by side
-  "Look closely at each *naam*": "हर नाम को ध्यान से देखें",
+  "Look closely at the names": "नामों में फ़र्क़ कहाँ है",
   "Same name": "एक ही नाम",
   "Initials used": "छोटे अक्षर (initials) लिखे हैं",
   "Extra word": "एक शब्द ज़्यादा है",
@@ -299,9 +319,9 @@ export const hi: Record<string, string> = {
   "The other words match.": "बाकी शब्द मिलते हैं।",
 
   // The steps
-  "*Ab kya karein:* what to do, in order": "अब क्या करें, एक-एक करके",
+  "What to do, in order": "अब क्या करना है",
   "Every claim relies on the death certificate, so we suggest starting there. It is not a legal rule. If a deadline is close or you need money urgently, ask the bank or EPFO if they will take the claim while a correction is under way.":
-    "हर क्लेम में मृत्यु प्रमाण पत्र लगता है, इसलिए हमारी सलाह है कि वहीं से शुरू करें। यह कोई कानूनी नियम नहीं है। अगर आख़िरी तारीख पास है या पैसों की तुरंत ज़रूरत है, तो बैंक या EPFO से पूछें कि सुधार चलते हुए भी क्या वे क्लेम ले लेंगे।",
+    "हर क्लेम में मृत्यु प्रमाण पत्र लगता है, इसलिए वहीं से शुरू करना अच्छा रहेगा। यह हमारी सलाह है, कोई कानूनी नियम नहीं। आख़िरी तारीख पास हो या पैसों की तुरंत ज़रूरत हो, तो बैंक या EPFO से पूछ लें कि सुधार चलते हुए भी क्या वे क्लेम ले लेंगे।",
   "{0} of {1} done": "{1} में से {0} पूरे",
   "Can hold up the bank and PF claims": "बैंक और PF के क्लेम रोक सकता है",
   "Can hold up the bank claim": "बैंक का क्लेम रोक सकता है",
@@ -320,7 +340,7 @@ export const hi: Record<string, string> = {
   "Step {0}. {1}. Where to go: {2}. What to take: {3}.": "कदम {0}। {1}। कहाँ जाना है: {2}। क्या साथ ले जाना है: {3}।",
   "Correct the name on the death certificate": "मृत्यु प्रमाण पत्र पर नाम ठीक कराएँ",
   "Correct the name on the PF record": "PF रिकॉर्ड में नाम ठीक कराएँ",
-  "Show the bank that the names are one person": "बैंक को दिखाएँ कि ये नाम एक ही इंसान के हैं",
+  "Show the bank that the names are one person": "बैंक को दिखाएँ कि सारे नाम एक ही इंसान के हैं",
   "File the claims": "क्लेम जमा करें",
   "File the claim": "क्लेम जमा करें",
   "The Registrar of Births and Deaths where the death was registered": "जन्म और मृत्यु रजिस्ट्रार का दफ़्तर, जहाँ मृत्यु दर्ज हुई थी",

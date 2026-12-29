@@ -4,19 +4,19 @@
   display: block;
   width: var(--line-width, 100%);
   height: var(--line-height, 0.25rem);
-  background: var(--pen);
+  background: var(--thread);
 }
 
 .line[data-strength="weak"] {
-  background: repeating-linear-gradient(var(--along), var(--pen) 0 0.75rem, transparent 0.75rem 1.125rem);
+  background: repeating-linear-gradient(var(--along), var(--thread) 0 0.75rem, transparent 0.75rem 1.125rem);
 }
 
 .line[data-strength="unproven"],
 .line[data-strength="conflict"] {
-  background: linear-gradient(var(--along), var(--pen) 32%, transparent 32% 68%, var(--pen) 68%);
+  background: linear-gradient(var(--along), var(--thread) 32%, transparent 32% 68%, var(--thread) 68%);
 }
 
 .line[data-strength="conflict"] {
-  --pen: var(--break);
+  --thread: var(--break);
   rotate: 3deg;
 }
