@@ -2,6 +2,7 @@
   "name": "kadi",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "engines": {
     "node": ">=22"
   },
@@ -11,6 +12,7 @@
     "prebuild": "node scripts/copy-reader.mjs",
     "build": "next build",
     "start": "next start",
+    "pretest": "node scripts/copy-reader.mjs",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "eval:names": "node scripts/evaluate-names.ts",
@@ -18,6 +20,7 @@
   },
   "dependencies": {
     "@tesseract.js-data/eng": "^1.0.0",
+    "@tesseract.js-data/hin": "^1.0.0",
     "next": "^16.5.3",
     "pdf-lib": "^1.17.1",
     "react": "^19.3.1",
@@ -28,6 +31,7 @@
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "sharp": "^0.35.6",
     "typescript": "^7.1.2",
     "vitest": "^5.1.2"
   }

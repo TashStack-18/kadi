@@ -5,7 +5,7 @@ export interface Word {
   text: string;
 }
 
-const TITLES = new Set(["shri", "sri", "shree", "smt", "mr", "mrs", "ms", "late", "dr"]);
+const TITLES = new Set(["shri", "sri", "shree", "smt", "mr", "mrs", "ms", "late", "dr", "श्री", "श्रीमती", "सुश्री", "स्व", "स्वर्गीय", "डॉ"]);
 
 const toKey = (text: string) =>
   text.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase();

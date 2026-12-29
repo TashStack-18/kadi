@@ -13,6 +13,8 @@ describe("nameTokens", () => {
     ["José D'Souza", ["jose", "dsouza"]],
     ["Rao, Rajesh-Kumar", ["rao", "rajesh", "kumar"]],
     ["Shri", []],
+    ["श्री राजेश राव", ["राजेश", "राव"]],
+    ["स्व. राजेश राव", ["राजेश", "राव"]],
     ["", []],
   ])("%s", (name, tokens) => expect(nameTokens(name)).toEqual(tokens));
 });
