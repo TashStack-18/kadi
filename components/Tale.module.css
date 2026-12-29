@@ -156,7 +156,7 @@
 @supports (animation-timeline: view()) {
   /* He is there as the room comes into view, and then he is not. */
   .scene:has(.leaving) {
-    view-timeline: --room var(--axis, block);
+    view-timeline: --room;
   }
 
   .leaving {
@@ -166,7 +166,7 @@
   }
 
   .scene:has(.walk) {
-    view-timeline: --road var(--axis, block);
+    view-timeline: --road;
   }
 
   .walk {
@@ -176,24 +176,27 @@
   }
 }
 
-@supports (animation-timeline: view()) {
-  .scene:has(.horizon) {
-    view-timeline: --road var(--axis, block);
-  }
+/* In the story, a scene moves when its turn comes, whatever the page scroll does. */
+[data-story] :is(.leaving, .walk, .horizon) {
+  animation: none;
+}
 
-  /* Far hills move less than near people. */
-  .horizon {
-    animation: horizon linear both;
-    animation-timeline: --road;
-  }
+[data-here] .leaving {
+  animation: leave 2.6s 1.4s ease-in-out both;
+}
+
+[data-here] .walk {
+  animation: walk 6s ease-out both;
+}
+
+/* Far hills move less than near people. */
+[data-here] .horizon {
+  animation: horizon 8s ease-out both;
 }
 
 @keyframes horizon {
   from {
-    transform: translateX(-90px);
-  }
-  to {
-    transform: translateX(90px);
+    transform: translateX(24px);
   }
 }
 

@@ -69,14 +69,15 @@ export const hi: Record<string, string> = {
   "Start with the papers you have": "जो कागज़ हैं, उन्हीं से शुरू करें",
 
   "The story of one name": "एक नाम की कहानी",
-  "Five scenes, side by side": "पाँच दृश्य, एक के बाद एक",
+  "Five scenes": "पाँच दृश्य",
   "His evening": "वह शाम",
   "The empty chair": "खाली कुर्सी",
   "The long road": "दफ़्तरों के चक्कर",
   "One wrong letter": "एक गलत अक्षर",
   "The thread": "जोड़ने वाला धागा",
-  Back: "पीछे",
-  Next: "आगे",
+  Pause: "रोकें",
+  "Play the story": "कहानी चलाएँ",
+  "Play again": "फिर से देखें",
   "See what matched": "देखें क्या मिला",
 
   // Foot of the page
