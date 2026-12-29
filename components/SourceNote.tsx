@@ -1,5 +1,5 @@
 import type { Rule, SourceLevel } from "@/lib/types";
-import styles from "./result.module.css";
+import styles from "./SourceNote.module.css";
 
 const LEVEL: Record<SourceLevel, string> = {
   official: "Official document.",

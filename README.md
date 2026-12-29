@@ -10,7 +10,9 @@ Built for CodeSolstice 2026, theme "Worst Day Ever", by team Claude's Clan: Tash
 
 ## Status
 
-In development. The start page and result screen are live with a fictional family and a result we prepared by hand. The name matching, proof chain logic and photo reading are not built yet.
+Working: comparing names, linking papers by shared numbers, asking the family when unsure, ordering the fixes, and a draft affidavit PDF. Families can type the details.
+
+Photo reading is built but needs an `ANTHROPIC_API_KEY`. It has been tested with stand-in replies, not yet with the real AI. The matcher has not yet been measured on hand-labelled name pairs.
 
 ## Run it
 

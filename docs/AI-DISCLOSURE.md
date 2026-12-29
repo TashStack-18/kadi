@@ -11,6 +11,8 @@ Update this as work lands. It must be true on the day we submit.
 
 The shared base (project setup, data contract, sample papers, rule notes, design and plan) was written with Claude Code on 29 Dec 2026 and pushed from Tashvi's account.
 
+The name matcher, proof chain, decision logic, affidavit, photo reading route and screens were also written with Claude Code on 29 Dec 2026 and committed from Tashvi's account.
+
 ## Who did what
 | Person | Role | Work done |
 |---|---|---|

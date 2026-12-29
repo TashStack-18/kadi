@@ -18,7 +18,7 @@ describe("ResultView", () => {
   it("shows all four spellings and no full numbers", () => {
     const html = render();
     for (const { fields } of raoPapers) {
-      expect(html).toContain(fields.name);
+      expect(html.replace(/<[^>]*>/g, "")).toContain(fields.name);
       for (const n of [fields.pan, fields.accountNumber, fields.uan]) if (n) expect(html).not.toContain(n);
     }
   });
@@ -60,6 +60,6 @@ describe("ResultView", () => {
     const html = render();
     const warning = html.indexOf("we could not confirm the current form");
     expect(warning).toBeGreaterThan(-1);
-    expect(warning).toBeLessThan(html.lastIndexOf("<details>"));
+    expect(warning).toBeLessThan(html.lastIndexOf("Why? See the rules"));
   });
 });

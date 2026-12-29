@@ -12,11 +12,10 @@ git config user.name "Bhavesh Lakhmani"
 git config user.email "313246163+bhaveshlakhmani25-ui@users.noreply.github.com"
 npm install
 npm test
-git switch -c logic
-git push -u origin logic
+git switch logic
 ```
 
-Open that folder in Claude Code and say: *"Read CLAUDE.md. I am Bhavesh. Start track B of the plan."*
+Open that folder in Claude Code and say: *"Read CLAUDE.md. I am Bhavesh. Start with task B2 of the plan."*
 
 Clone on your own computer. Working through remote control on Tashvi's computer would push with Tashvi's account.
 

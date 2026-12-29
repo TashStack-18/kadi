@@ -1,7 +1,10 @@
-import { Fragment } from "react";
-import { mask } from "@/lib/mask";
-import { PAPER_LABELS, type ChainLink, type LinkStrength, type Paper, type PaperKind } from "@/lib/types";
-import styles from "./result.module.css";
+"use client";
+
+import { Fragment, useState } from "react";
+import { PAPER_LABELS, type ChainLink, type LinkStrength, type Paper, type PaperFields, type PaperKind } from "@/lib/types";
+import { PaperSheet } from "./PaperSheet";
+import { Thread } from "./Thread";
+import styles from "./ProofChain.module.css";
 
 const STRENGTH: Record<LinkStrength, string> = {
   strong: "Strong link",
@@ -10,59 +13,57 @@ const STRENGTH: Record<LinkStrength, string> = {
   conflict: "These do not agree",
 };
 
-const NUMBERS = [
-  ["accountNumber", "Account"],
-  ["pan", "PAN"],
-  ["uan", "UAN"],
-] as const;
-
-/** Two interlocked rings. The second ring changes with the strength; the words beside it say the same thing. */
-function Rings({ strength }: { strength: LinkStrength }) {
-  return (
-    <svg className={styles.rings} data-strength={strength} viewBox="0 0 28 60" aria-hidden="true">
-      <rect x="5" y="3" width="18" height="32" rx="9" />
-      <rect x="5" y={strength === "conflict" ? 40 : 25} width="18" height={strength === "conflict" ? 17 : 32} rx="8.5" />
-    </svg>
-  );
+/** The detail that can tie each pair of papers. */
+function sharedField({ from, to }: ChainLink): keyof PaperFields {
+  const pair = [from, to];
+  if (pair.includes("death_certificate")) return "fatherName";
+  return pair.includes("passbook") ? "accountNumber" : "pan";
 }
 
-function PaperCard({ kind, paper }: { kind: PaperKind; paper: Paper | undefined }) {
-  return (
-    <div className={styles.paper} data-missing={!paper || undefined}>
-      <p className={styles.paperKind}>{PAPER_LABELS[kind]}</p>
-      <p className={styles.paperName}>{paper ? (paper.fields.name ?? "Name not readable") : "Not added"}</p>
-      {paper && (
-        <p className={styles.numbers}>
-          {NUMBERS.filter(([field]) => paper.fields[field]).map(([field, label]) => (
-            <span key={field}>
-              {label} {mask(paper.fields[field])}
-            </span>
-          ))}
-        </p>
-      )}
-    </div>
-  );
+interface Props {
+  papers: Paper[];
+  chain: ChainLink[];
+  reference: PaperKind | null;
 }
 
-export function ProofChain({ papers, chain }: { papers: Paper[]; chain: ChainLink[] }) {
+export function ProofChain({ papers, chain, reference }: Props) {
+  const [active, setActive] = useState<number | null>(null);
   if (chain.length === 0) return null;
+
   const find = (kind: PaperKind) => papers.find((p) => p.kind === kind);
+  const against = papers.find((p) => p.kind === reference)?.fields.name ?? null;
+  const link = active === null ? null : chain[active];
+  const tied = (kind: PaperKind) => (link && (link.from === kind || link.to === kind) ? [sharedField(link)] : []);
 
   return (
     <section aria-labelledby="chain-heading">
-      <h2 id="chain-heading">How the papers connect</h2>
+      <h2 id="chain-heading">What ties the papers together</h2>
+      <p className={styles.intro}>
+        Shared details help show that these papers belong to one person. Tap a link to see what matches.
+        {reference && against && (
+          <>
+            {" "}
+            <mark>Yellow</mark> marks what differs from the {PAPER_LABELS[reference]}.
+          </>
+        )}
+      </p>
       <div className={styles.chain}>
-        <PaperCard kind={chain[0].from} paper={find(chain[0].from)} />
-        {chain.map((link) => (
-          <Fragment key={`${link.from}-${link.to}`}>
-            <div className={styles.link}>
-              <Rings strength={link.strength} />
-              <p>
-                <strong>{STRENGTH[link.strength]}</strong>
-                <span>{link.basis}</span>
-              </p>
-            </div>
-            <PaperCard kind={link.to} paper={find(link.to)} />
+        <PaperSheet kind={chain[0].from} paper={find(chain[0].from)} against={against} tied={tied(chain[0].from)} />
+        {chain.map((item, index) => (
+          <Fragment key={`${item.from}-${item.to}`}>
+            <button
+              type="button"
+              className={styles.link}
+              aria-pressed={active === index}
+              onClick={() => setActive(active === index ? null : index)}
+            >
+              <Thread strength={item.strength} />
+              <span>
+                <strong>{STRENGTH[item.strength]}</strong>
+                <span>{item.basis}</span>
+              </span>
+            </button>
+            <PaperSheet kind={item.to} paper={find(item.to)} against={against} tied={tied(item.to)} />
           </Fragment>
         ))}
       </div>

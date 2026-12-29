@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
-import { ResultView } from "@/components/ResultView";
-import { raoAnsweredCase, raoResult } from "@/lib/sample/rao-result";
+import { CaseView } from "@/components/CaseView";
+import { raoCase } from "@/lib/sample/rao";
 
 export const metadata: Metadata = { title: "The Rao family's papers | Kadi" };
 
 export default function SamplePage() {
   return (
     <main className="wide">
-      <p className="tag">The Rao family and their papers are fictional. This early version shows a result we prepared by hand.</p>
-      <ResultView input={raoAnsweredCase} result={raoResult} />
+      <CaseView input={raoCase} note="This is an example. The Rao family and their papers are fictional." />
     </main>
   );
 }

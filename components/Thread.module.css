@@ -1,0 +1,28 @@
+.thread {
+  display: block;
+  overflow: visible;
+  fill: none;
+  stroke: var(--thread);
+  stroke-linecap: round;
+  stroke-width: 6;
+}
+
+.twist {
+  stroke: #f08db3;
+  stroke-dasharray: 2 9;
+  stroke-width: 3;
+}
+
+.thread[data-strength="weak"] {
+  stroke-dasharray: 5 9;
+  stroke-width: 4;
+}
+
+.thread[data-strength="unproven"] {
+  stroke: var(--muted);
+  stroke-width: 4;
+}
+
+.thread[data-strength="conflict"] {
+  stroke: var(--ink);
+}

@@ -1,133 +1,242 @@
 :root {
-  --bg: #f7f4ec;
-  --ink: #1b2336;
-  --indigo: #22305c;
-  --saffron: #e8912d;
-  --muted: #55596b;
-  --indigo-tint: #dde3f0;
-  --saffron-tint: #f6dfbb;
-  --card: #ece6d6;
-  --line: #cfc7b0;
+  --ground: #fbfdfb;
+  --table: #cfe3d9; /* the table the papers lie on */
+  --ink: #10302a;
+  --green: #0e4a3d;
+  --muted: #4c635c;
+  --line: #c3d5cc;
+  --wash: #edf5f0;
+  --thread: #c2185b; /* what ties papers together */
+  --thread-soft: #fce6ee;
+  --marker: #ffe14d; /* highlighter pen: what differs */
+
+  --heading: var(--font-heading), "Noto Serif Devanagari", Georgia, serif;
+  --typed: var(--font-typed), "Courier New", monospace;
+
+  /* One size per job. */
+  --text-note: 1rem;
+  --text-body: 1.1875rem;
+  --text-lead: clamp(1.3125rem, 1.2rem + 0.5vw, 1.5rem);
+  --text-item: 1.5rem;
+  --text-section: clamp(2rem, 1.7rem + 1.4vw, 2.875rem);
+  --text-title: clamp(2.25rem, 1.75rem + 2.4vw, 3.75rem);
+  --text-display: clamp(2.625rem, 1.8rem + 3.4vw, 4.5rem);
+
+  --page: 74rem;
 }
 
 * {
   box-sizing: border-box;
 }
 
+::selection {
+  background: var(--marker);
+  color: var(--ink);
+}
+
+html {
+  accent-color: var(--green);
+  scrollbar-color: var(--green) var(--wash);
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
   margin: 0;
-  background: var(--bg);
+  background: var(--ground);
   color: var(--ink);
   font-family: var(--font-body), system-ui, sans-serif;
-  font-size: 1.0625rem;
-  line-height: 1.6;
+  font-size: var(--text-body);
+  line-height: 1.55;
 }
 
 h1,
-h2,
-h3 {
-  color: var(--indigo);
-  font-family: var(--font-heading), system-ui, sans-serif;
-  line-height: 1.15;
-}
-
-main {
-  max-width: 44rem;
-  margin: 0 auto;
-  padding: 3rem 1.25rem;
-}
-
-main.wide {
-  max-width: 68rem;
-}
-
-h1 {
-  margin: 0 0 1.5rem;
-  font-size: clamp(2rem, 1.4rem + 2.6vw, 3.25rem);
-  font-weight: 700;
-  letter-spacing: -0.02em;
+h2 {
+  font-family: var(--heading);
+  font-weight: 400;
+  letter-spacing: -0.015em;
   text-wrap: balance;
 }
 
+h1 {
+  margin: 0 0 1.25rem;
+  font-size: var(--text-title);
+  line-height: 1.08;
+}
+
 h2 {
-  margin: 0 0 0.75rem;
-  font-size: 1.625rem;
-  font-weight: 650;
+  margin: 0 0 1rem;
+  font-size: var(--text-section);
+  line-height: 1.12;
 }
 
 h3 {
   margin: 0 0 0.25rem;
-  font-size: 1.25rem;
-  font-weight: 650;
+  font-size: var(--text-item);
+  font-weight: 700;
+  line-height: 1.25;
+  text-wrap: balance;
 }
 
 p {
-  margin: 0 0 0.75rem;
+  margin: 0 0 0.875rem;
+  text-wrap: pretty;
+}
+
+li {
+  text-wrap: pretty;
+}
+
+li::marker {
+  color: var(--thread);
 }
 
 a {
-  color: var(--indigo);
+  color: var(--green);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* Highlighter pen over the part of a name that differs */
+mark {
+  padding: 0.02em 0;
+  border-radius: 0.12em 0.25em 0.1em 0.2em;
+  background: var(--marker);
+  color: inherit;
 }
 
 :focus-visible {
-  outline: 3px solid var(--saffron);
+  outline: 3px solid var(--thread);
   outline-offset: 3px;
 }
 
-.tag {
-  color: var(--muted);
-  font-size: 0.9375rem;
+[tabindex="-1"]:focus {
+  outline: none;
+}
+
+main {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 5rem;
+}
+
+main.wide {
+  max-width: none;
+  padding: 0 0 5rem;
+}
+
+.inner {
+  max-width: var(--page);
+  margin-inline: auto;
+  padding-inline: 1.25rem;
 }
 
 .site-header {
-  max-width: 68rem;
-  margin: 0 auto;
-  padding: 1rem 1.25rem 0;
+  background: var(--table);
 }
 
-.site-header + main {
-  padding-top: 2rem;
+.site-header a {
+  margin-left: max(1.25rem, calc((100vw - var(--page)) / 2 + 1.25rem));
 }
 
 .brand {
   display: inline-flex;
-  align-items: baseline;
-  gap: 0.5rem;
-  padding: 0.25rem 0;
-  font-family: var(--font-heading), system-ui, sans-serif;
-  font-size: 1.5rem;
-  font-weight: 700;
+  align-items: center;
+  gap: 0.4em;
+  min-height: 4rem;
+  color: var(--ink);
+  font-family: var(--heading);
+  font-size: 1.625rem;
   text-decoration: none;
 }
 
-.brand span {
-  font-family: var(--font-hindi), system-ui, sans-serif;
-  font-weight: 600;
+.brand svg {
+  width: 2.5rem;
+  fill: none;
+  stroke: var(--thread);
+  stroke-width: 4;
+}
+
+.site-footer {
+  padding: 2rem 1.25rem;
+  background: var(--ink);
+  color: #dcebe4;
+  font-size: var(--text-note);
+}
+
+.site-footer p {
+  max-width: calc(var(--page) - 2.5rem);
+  margin: 0 auto;
 }
 
 .button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 3rem;
-  padding: 0.625rem 1.25rem;
-  border: 2px solid var(--indigo);
-  border-radius: 0.5rem;
-  background: var(--indigo);
+  gap: 0.5rem;
+  min-height: 3.25rem;
+  padding: 0.625rem 1.5rem;
+  border: 2px solid var(--green);
+  border-radius: 2rem;
+  background: var(--green);
   color: #fff;
+  font: inherit;
   font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
   text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s, transform 0.15s;
 }
 
 .button:hover {
   background: var(--ink);
 }
 
+.button:active {
+  transform: translateY(1px);
+}
+
 .button.secondary {
   background: transparent;
-  color: var(--indigo);
+  color: var(--green);
 }
 
 .button.secondary:hover {
-  background: var(--indigo-tint);
+  background: rgb(255 255 255 / 0.65);
+}
+
+.button:disabled,
+.button[data-disabled] {
+  border-color: var(--muted);
+  background: transparent;
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+label.button:focus-within {
+  outline: 3px solid var(--thread);
+  outline-offset: 3px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
