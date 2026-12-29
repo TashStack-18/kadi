@@ -4,20 +4,30 @@ import { FixList } from "./FixList";
 import { ProofChain } from "./ProofChain";
 import styles from "./result.module.css";
 
+const COUNT = ["No", "One", "Two", "Three", "Four"];
+
 const names = (kinds: PaperKind[]) => kinds.map((k) => PAPER_LABELS[k]).join(", ");
 
 function summary({ differences, fixes, questions }: CaseResult): string {
   if (questions.length > 0) return "We need your help with a name before we can give the full list.";
   if (differences.length === 0) return "We found no name differences between these papers.";
-  const count = differences.length === 1 ? "One paper spells" : `${differences.length} papers spell`;
+  const count = differences.length === 1 ? "One paper spells" : `${COUNT[differences.length] ?? differences.length} papers spell`;
   const first = fixes[0]?.paper;
   return `${count} the name differently.${first ? ` Start with the ${PAPER_LABELS[first].replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase())}.` : ""}`;
 }
 
-export function ResultView({ input, result }: { input: CaseInput; result: CaseResult }) {
+interface Props {
+  input: CaseInput;
+  result: CaseResult;
+  /** Shown under the heading, for example to say the papers are fictional. */
+  note?: string;
+}
+
+export function ResultView({ input, result, note }: Props) {
   return (
     <div className={styles.result}>
       <h1>{summary(result)}</h1>
+      {note && <p className={styles.fictional}>{note}</p>}
 
       {result.questions.length > 0 && (
         <p className={styles.notice}>
@@ -33,12 +43,12 @@ export function ResultView({ input, result }: { input: CaseInput; result: CaseRe
       )}
 
       <div className={styles.columns}>
-        <ProofChain papers={input.papers} chain={result.chain} />
+        <ProofChain papers={input.papers} chain={result.chain} reference={result.reference} />
         <FixList fixes={result.fixes} />
       </div>
       <DifferenceList differences={result.differences} />
 
-      <section aria-labelledby="limits-heading" className={styles.limits}>
+      <section aria-labelledby="limits-heading" className={styles.section}>
         <h2 id="limits-heading">What Kadi cannot do</h2>
         <p>
           Steps vary by state and institution. The death certificate steps here are for Karnataka only. We point out

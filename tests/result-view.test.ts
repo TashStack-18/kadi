@@ -18,7 +18,7 @@ describe("ResultView", () => {
   it("shows all four spellings and no full numbers", () => {
     const html = render();
     for (const { fields } of raoPapers) {
-      expect(html).toContain(fields.name);
+      expect(html.replace(/<[^>]*>/g, "")).toContain(fields.name);
       for (const n of [fields.pan, fields.accountNumber, fields.uan]) if (n) expect(html).not.toContain(n);
     }
   });

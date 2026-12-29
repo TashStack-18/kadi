@@ -1,6 +1,7 @@
 import { Fragment } from "react";
 import { mask } from "@/lib/mask";
 import { PAPER_LABELS, type ChainLink, type LinkStrength, type Paper, type PaperKind } from "@/lib/types";
+import { PersonName } from "./PersonName";
 import styles from "./result.module.css";
 
 const STRENGTH: Record<LinkStrength, string> = {
@@ -26,11 +27,14 @@ function Rings({ strength }: { strength: LinkStrength }) {
   );
 }
 
-function PaperCard({ kind, paper }: { kind: PaperKind; paper: Paper | undefined }) {
+function PaperCard({ kind, paper, against }: { kind: PaperKind; paper: Paper | undefined; against: string | null }) {
   return (
     <div className={styles.paper} data-missing={!paper || undefined}>
       <p className={styles.paperKind}>{PAPER_LABELS[kind]}</p>
-      <p className={styles.paperName}>{paper ? (paper.fields.name ?? "Name not readable") : "Not added"}</p>
+      <p className={styles.paperName}>
+        {!paper && "Not added"}
+        {paper && (paper.fields.name ? <PersonName name={paper.fields.name} reference={against} /> : "Name not readable")}
+      </p>
       {paper && (
         <p className={styles.numbers}>
           {NUMBERS.filter(([field]) => paper.fields[field]).map(([field, label]) => (
@@ -44,15 +48,26 @@ function PaperCard({ kind, paper }: { kind: PaperKind; paper: Paper | undefined 
   );
 }
 
-export function ProofChain({ papers, chain }: { papers: Paper[]; chain: ChainLink[] }) {
+interface Props {
+  papers: Paper[];
+  chain: ChainLink[];
+  reference: PaperKind | null;
+}
+
+export function ProofChain({ papers, chain, reference }: Props) {
   if (chain.length === 0) return null;
   const find = (kind: PaperKind) => papers.find((p) => p.kind === kind);
+  const against = papers.find((p) => p.kind === reference)?.fields.name ?? null;
 
   return (
     <section aria-labelledby="chain-heading">
-      <h2 id="chain-heading">How the papers connect</h2>
+      <h2 id="chain-heading">The proof chain</h2>
+      <p>
+        Shared details help show that these papers belong to one person.
+        {reference && against && ` Orange marks what differs from the ${PAPER_LABELS[reference]}.`}
+      </p>
       <div className={styles.chain}>
-        <PaperCard kind={chain[0].from} paper={find(chain[0].from)} />
+        <PaperCard kind={chain[0].from} paper={find(chain[0].from)} against={against} />
         {chain.map((link) => (
           <Fragment key={`${link.from}-${link.to}`}>
             <div className={styles.link}>
@@ -62,7 +77,7 @@ export function ProofChain({ papers, chain }: { papers: Paper[]; chain: ChainLin
                 <span>{link.basis}</span>
               </p>
             </div>
-            <PaperCard kind={link.to} paper={find(link.to)} />
+            <PaperCard kind={link.to} paper={find(link.to)} against={against} />
           </Fragment>
         ))}
       </div>

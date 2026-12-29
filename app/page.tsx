@@ -1,7 +1,10 @@
 import Link from "next/link";
+import { PersonName } from "@/components/PersonName";
 import { raoPapers } from "@/lib/sample/rao";
 import { PAPER_LABELS } from "@/lib/types";
 import styles from "./home.module.css";
+
+const reference = raoPapers.find((p) => p.kind === "pan")?.fields.name ?? null;
 
 const STEPS = [
   ["Compare", "See where the name differs, and which claim that can hold up."],
@@ -14,7 +17,10 @@ export default function Home() {
     <main className="wide">
       <div className={styles.hero}>
         <div>
-          <h1>Many papers. One person.</h1>
+          <h1>
+            <span>Many papers. </span>
+            <span>One person.</span>
+          </h1>
           <p className={styles.lead}>
             When someone dies, one spelling difference can hold up the family&rsquo;s claim. Kadi shows you what to
             correct, where to go and what to take.
@@ -34,11 +40,13 @@ export default function Home() {
             {raoPapers.map(({ kind, fields }) => (
               <div key={kind}>
                 <dt>{PAPER_LABELS[kind]}</dt>
-                <dd>{fields.name}</dd>
+                <dd>
+                  <PersonName name={fields.name ?? ""} reference={reference} />
+                </dd>
               </div>
             ))}
           </dl>
-          <figcaption>One man, four spellings. The Rao family is fictional.</figcaption>
+          <figcaption>One man, four spellings. Orange marks what differs from the PAN card. The Rao family is fictional.</figcaption>
         </figure>
       </div>
 

@@ -21,17 +21,18 @@ function FixItem({ fix }: { fix: Fix }) {
       <div>
         <h3>{fix.title}</h3>
         {fix.paper && fix.holdsUp.length > 0 && <p className={styles.waits}>Can hold up {claimText(fix.holdsUp)}</p>}
-        <p>
-          <strong>Where:</strong> {fix.office}
-        </p>
-        <p>
-          <strong>Take with you:</strong>
-        </p>
-        <ul>
-          {fix.proof.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
+        <dl className={styles.details}>
+          <dt>Where to go</dt>
+          <dd>{fix.office}</dd>
+          <dt>What to take</dt>
+          <dd>
+            <ul>
+              {fix.proof.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </dd>
+        </dl>
         {open.map((rule) => (
           <div key={rule.id} className={styles.unconfirmed}>
             <SourceNote rule={rule} />
@@ -39,7 +40,9 @@ function FixItem({ fix }: { fix: Fix }) {
         ))}
         {sourced.length > 0 && (
           <details>
-            <summary>The rules behind this step</summary>
+            <summary>
+              <span>The rules behind this step</span>
+            </summary>
             {sourced.map((rule) => (
               <SourceNote key={rule.id} rule={rule} />
             ))}
