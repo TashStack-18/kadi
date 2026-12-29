@@ -2,9 +2,12 @@
 
 import { useState } from "react";
 import type { CaseInput, CaseResult } from "@/lib/types";
+import { useLang, useT } from "./Language";
 import styles from "./flow.module.css";
 
 export function AffidavitButton({ input, result }: { input: CaseInput; result: CaseResult }) {
+  const lang = useLang();
+  const t = useT();
   const [state, setState] = useState<"ready" | "busy" | "failed">("ready");
 
   const download = async () => {
@@ -28,11 +31,12 @@ export function AffidavitButton({ input, result }: { input: CaseInput; result: C
   return (
     <>
       <button type="button" className="button" disabled={state === "busy"} onClick={download}>
-        {state === "busy" ? "Preparing the draft" : "Download the draft affidavit"}
+        {state === "busy" ? t("Preparing the draft") : t("Download the draft affidavit")}
       </button>
+      {lang === "hi" && <p className={styles.alert}>{t("The draft is in English.")}</p>}
       {state === "failed" && (
         <p role="alert" className={styles.alert}>
-          We could not prepare the draft. Reload the page and try again.
+          {t("We could not prepare the draft. Reload the page and try again.")}
         </p>
       )}
     </>

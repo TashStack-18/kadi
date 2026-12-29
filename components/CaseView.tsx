@@ -6,6 +6,7 @@ import { canDraftAffidavit } from "@/lib/case/included";
 import type { CaseInput, FamilyAnswer, PaperKind } from "@/lib/types";
 import { AffidavitButton } from "./AffidavitButton";
 import { FamilyQuestion } from "./FamilyQuestion";
+import { useT } from "./Language";
 import { ResultView } from "./ResultView";
 import styles from "./flow.module.css";
 
@@ -18,6 +19,7 @@ interface Props {
 
 /** Asks what the logic is unsure about, one name at a time, then shows the result. */
 export function CaseView({ input, note, onEdit }: Props) {
+  const t = useT();
   const [answers, setAnswers] = useState<Partial<Record<PaperKind, FamilyAnswer>>>(input.answers);
   const current = { ...input, answers };
   const result = analyseCase(current);
@@ -51,12 +53,12 @@ export function CaseView({ input, note, onEdit }: Props) {
         {canDraftAffidavit(current, result) && <AffidavitButton input={current} result={result} />}
         {Object.keys(answers).length > 0 && (
           <button type="button" className="button secondary" onClick={() => setAnswers({})}>
-            Change my answers
+            {t("Change my answers")}
           </button>
         )}
         {onEdit && (
           <button type="button" className="button secondary" onClick={onEdit}>
-            Change the details
+            {t("Change the details")}
           </button>
         )}
       </div>

@@ -1,7 +1,16 @@
 "use client";
 
 import { Fragment, useState } from "react";
-import { PAPER_LABELS, type ChainLink, type LinkStrength, type Paper, type PaperFields, type PaperKind } from "@/lib/types";
+import {
+  PAPER_LABELS,
+  type ChainLink,
+  type LinkStrength,
+  type Paper,
+  type PaperFields,
+  type PaperKind,
+} from "@/lib/types";
+import { Hinglish } from "./Hinglish";
+import { useT } from "./Language";
 import { Line } from "./Line";
 import { PaperSheet } from "./PaperSheet";
 import styles from "./ProofChain.module.css";
@@ -27,6 +36,7 @@ interface Props {
 }
 
 export function ProofChain({ papers, chain, reference }: Props) {
+  const t = useT();
   const [active, setActive] = useState<number | null>(null);
   if (chain.length === 0) return null;
 
@@ -37,13 +47,15 @@ export function ProofChain({ papers, chain, reference }: Props) {
 
   return (
     <section aria-labelledby="chain-heading">
-      <h2 id="chain-heading">What ties the papers together</h2>
+      <h2 id="chain-heading">
+        <Hinglish>{t("What ties the *kaagaz* together")}</Hinglish>
+      </h2>
       <p className={styles.intro}>
-        Shared details help show that these papers belong to one person. Tap a link to see what matches.
+        {t("Shared details help show that these papers belong to one person. Tap a link to see what matches.")}
         {reference && against && (
           <>
             {" "}
-            A <mark>red-brown line</mark> marks what differs from the {PAPER_LABELS[reference]}.
+            <mark>{t("This line")}</mark> {t("marks what differs from the {0}.", t(PAPER_LABELS[reference]))}
           </>
         )}
       </p>
@@ -59,8 +71,8 @@ export function ProofChain({ papers, chain, reference }: Props) {
             >
               <Line strength={item.strength} />
               <span>
-                <strong>{STRENGTH[item.strength]}</strong>
-                <span>{item.basis}</span>
+                <strong>{t(STRENGTH[item.strength])}</strong>
+                <span>{t(item.basis)}</span>
               </span>
             </button>
             <PaperSheet kind={item.to} paper={find(item.to)} against={against} tied={tied(item.to)} />

@@ -1,5 +1,6 @@
 import { mask } from "@/lib/mask";
 import { PAPER_LABELS, type Paper, type PaperFields, type PaperKind } from "@/lib/types";
+import { useT } from "./Language";
 import { PersonName } from "./PersonName";
 import styles from "./PaperSheet.module.css";
 
@@ -30,29 +31,30 @@ interface Props {
 
 /** A simple drawing of a paper. It deliberately carries no official emblem. */
 export function PaperSheet({ kind, paper, against = null, tied = [] }: Props) {
+  const t = useT();
   if (!paper) {
     return (
       <div className={styles.sheet} data-missing>
-        <p className={styles.head}>{PAPER_LABELS[kind]}</p>
-        <p className={styles.name}>Not added</p>
+        <p className={styles.head}>{t(PAPER_LABELS[kind])}</p>
+        <p className={styles.name}>{t("Not added")}</p>
       </div>
     );
   }
   const { fields } = paper;
   return (
     <div className={styles.sheet} data-kind={kind}>
-      <p className={styles.head}>{PAPER_LABELS[kind]}</p>
+      <p className={styles.head}>{t(PAPER_LABELS[kind])}</p>
       <div className={styles.body}>
         <p className={styles.name}>
-          {fields.name ? <PersonName name={fields.name} reference={against} /> : "Name not readable"}
+          {fields.name ? <PersonName name={fields.name} reference={against} /> : t("Name not readable")}
         </p>
         <dl>
           {ROWS[kind]
             .filter((field) => fields[field])
             .map((field) => (
               <div key={field} data-tied={tied.includes(field) || undefined}>
-                <dt>{LABELS[field]}</dt>
-                <dd>{isNumber(field) ? mask(fields[field]) : fields[field]}</dd>
+                <dt>{t(LABELS[field]!)}</dt>
+                <dd>{isNumber(field) ? t(mask(fields[field])) : fields[field]}</dd>
               </div>
             ))}
         </dl>
