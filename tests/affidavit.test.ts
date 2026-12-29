@@ -52,3 +52,29 @@ describe("affidavitPdf", () => {
     await expect(affidavitPdf(input, analyseCase(input))).resolves.toBeInstanceOf(Uint8Array);
   });
 });
+
+describe("the Hindi affidavit", () => {
+  const papers = raoPapers.map((p) => ({
+    ...p,
+    fields: {
+      ...p.fields,
+      name: { pan: "राजेश कुमार राव", passbook: "राजेश कुमार राव", pf: "राजेश कुमार राव", death_certificate: "राजश कुमार राव" }[p.kind],
+      fatherName: p.fields.fatherName && "वेंकटेश राव",
+    },
+  }));
+  const input: CaseInput = { ...raoAnsweredCase, papers };
+  const draft = affidavitText(input, analyseCase(input), "hi").join("\n");
+
+  it("is written in Hindi, with the names as they are on the papers", () => {
+    expect(draft).toContain("राजश कुमार राव");
+    expect(draft).toContain("एक ही PAN (आख़िर में 000Z)");
+    expect([...new Set(draft.match(/[A-Za-z]+/g))].sort()).toEqual(["EPFO", "PAN", "PF", "Z"]);
+  });
+
+  it("has the same parts as the English one, masks numbers and leaves the signer blank", () => {
+    expect(draft.split("\n")).toHaveLength(affidavitText(input, analyseCase(input)).length);
+    expect(draft).not.toMatch(/ZZZXR0000Z|000000004821|000000007719|Sunita/);
+    expect(draft).toMatch(/मैं, _+ \(आपका पूरा नाम\)/);
+    expect(draft).toContain("मसौदा");
+  });
+});
