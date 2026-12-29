@@ -184,10 +184,71 @@ main.wide {
   height: 2.75rem;
 }
 
+/* A Hindi word in an English headline hangs from the logo's line. */
+.hinglish {
+  display: inline-block;
+  border-top: 0.075em solid var(--pen);
+  line-height: 1;
+  color: var(--pen);
+  white-space: nowrap;
+}
+
+/* Hindi vowel signs sit above and below the line, so they need room and no squeezing. */
+:lang(hi) :is(h1, h2, h3) {
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+
+.languages {
+  display: flex;
+  flex: none;
+  margin-right: max(1.25rem, calc((100vw - var(--page)) / 2 + 1.25rem));
+}
+
+.languages a {
+  display: grid;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 0.75rem;
+  border: 1.5px solid var(--mid);
+  color: var(--ink);
+  font-size: var(--text-note);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.languages a:first-child {
+  border-right: 0;
+  border-radius: var(--soft) 0 0 var(--soft);
+}
+
+.languages a:last-child {
+  border-radius: 0 var(--soft) var(--soft) 0;
+}
+
+.languages a[aria-current] {
+  border-color: var(--pen);
+  background: var(--pen);
+  color: #fff;
+}
+
+/* On a phone, only the other language is offered. */
+@media (max-width: 47.99rem) {
+  .languages a[aria-current],
+  .site-header nav a:last-child {
+    display: none;
+  }
+
+  .languages a:is(:first-child, :last-child) {
+    border: 1.5px solid var(--mid);
+    border-radius: var(--soft);
+  }
+}
+
 .site-header nav {
   display: flex;
   gap: clamp(0.75rem, 2vw, 1.75rem);
-  margin-right: max(1.25rem, calc((100vw - var(--page)) / 2 + 1.25rem));
+  margin-left: auto;
 }
 
 .site-header nav a {
