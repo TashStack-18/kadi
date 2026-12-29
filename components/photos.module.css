@@ -7,8 +7,8 @@
 
 .notice {
   padding: 1rem 1.25rem;
-  border-radius: 0.75rem;
-  background: #fff6c9;
+  border: 3px solid var(--ink);
+  background: var(--notice);
 }
 
 .consent {
@@ -38,11 +38,11 @@
   align-items: center;
   gap: 0.75rem 1rem;
   padding: 1rem 0;
-  border-top: 1px solid var(--line);
+  border-top: 3px solid var(--ink);
 }
 
 .papers li:last-child {
-  border-bottom: 1px solid var(--line);
+  border-bottom: 3px solid var(--ink);
 }
 
 .papers h2 {
@@ -75,7 +75,7 @@
 .thumbnail {
   width: 2.75rem;
   height: 3.5rem;
-  border: 1px solid var(--line);
+  border: 3px solid var(--ink);
   object-fit: cover;
 }
 
@@ -84,7 +84,7 @@
   padding: 0 0.5rem;
   border: 0;
   background: none;
-  color: var(--green);
+  color: var(--pen);
   font: inherit;
   text-decoration: underline;
   cursor: pointer;
@@ -93,8 +93,8 @@
 .error {
   flex-basis: 100%;
   padding: 0.75rem 1rem;
-  border: 2px solid var(--ink);
-  background: #fff;
+  border: 3px solid var(--ink);
+  background: var(--notice);
 }
 
 .actions {
@@ -109,8 +109,7 @@
   display: flex;
   justify-content: center;
   padding: 0.75rem 1.5rem;
-  border-radius: 0.75rem;
-  background: var(--table);
+  background: var(--sky);
 }
 
 .photo {
@@ -138,5 +137,5 @@
   max-width: 100%;
   max-height: 65vh;
   margin: 0 auto;
-  border: 1px solid var(--line);
+  border: 3px solid var(--ink);
 }
