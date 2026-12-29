@@ -7,7 +7,8 @@ Update this as work lands. It must be true on the day we submit.
 |---|---|
 | Claude and Claude Code (Anthropic) | Research, planning, writing code, tests and documents, directed and reviewed by the team |
 | TinyFish | Collecting public lists of names from Wikidata and Wiktionary for tests, run through Claude Code |
-| Claude API (built, switched off) | Reading fields from photos of papers. The live site has no key, so it sends nothing to an AI service |
+| Tesseract (tesseract.js) | Reading printed text from photos, on the family's own device. Photos are not uploaded |
+| Claude API (built, not used) | An earlier way to read photos. The site does not call it, so it sends nothing to an AI service |
 
 The shared base (project setup, data contract, sample papers, rule notes, design and plan) was written with Claude Code on 29 Dec 2026 and pushed from Tashvi's account.
 
