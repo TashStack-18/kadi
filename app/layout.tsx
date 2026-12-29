@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Anek_Devanagari, Courier_Prime, Kalam } from "next/font/google";
+import { Anek_Devanagari, Courier_Prime, Kalam, Laila } from "next/font/google";
 import Link from "next/link";
 import { connection } from "next/server";
 import type { ReactNode } from "react";
@@ -8,6 +8,7 @@ import { SITE } from "@/lib/site";
 import "./globals.css";
 
 const anek = Anek_Devanagari({ subsets: ["latin", "devanagari"], axes: ["wdth"], variable: "--font-anek" });
+const laila = Laila({ subsets: ["latin", "devanagari"], weight: "600", variable: "--font-laila" });
 const pen = Kalam({ subsets: ["latin"], weight: "700", variable: "--font-pen" });
 const typed = Courier_Prime({ subsets: ["latin"], weight: "700", variable: "--font-typed" });
 
@@ -24,13 +25,13 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
 };
 
-export const viewport: Viewport = { themeColor: "#ffb800" };
+export const viewport: Viewport = { themeColor: "#f7ecd7" };
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
   // Each visit gets its own security code (proxy.ts), so pages are made when asked for.
   await connection();
   return (
-    <html lang="en" className={`${anek.variable} ${pen.variable} ${typed.variable}`}>
+    <html lang="en" className={`${anek.variable} ${laila.variable} ${pen.variable} ${typed.variable}`}>
       <body>
         <a href="#main" className="skip">
           Skip to the main part

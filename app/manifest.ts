@@ -6,8 +6,8 @@ export default function manifest(): MetadataRoute.Manifest {
     short_name: "Kadi",
     start_url: "/",
     display: "minimal-ui",
-    background_color: "#ffb800",
-    theme_color: "#ffb800",
+    background_color: "#f7ecd7",
+    theme_color: "#f7ecd7",
     icons: [{ src: "/icon.svg", sizes: "any", type: "image/svg+xml" }],
   };
 }
