@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { withoutLang } from "@/lib/i18n/translate";
 
 /**
  * The browser may only run scripts we sent with this page, and may only talk to this site.
@@ -26,7 +27,14 @@ export function proxy(request: NextRequest) {
   const policy = contentPolicy(btoa(crypto.randomUUID()), process.env.NODE_ENV === "development");
   const headers = new Headers(request.headers);
   headers.set("Content-Security-Policy", policy);
-  const response = NextResponse.next({ request: { headers } });
+  // /hi/start is the same page as /start, in Hindi.
+  const url = request.nextUrl.clone();
+  const hindi = /^\/hi(\/|$)/.test(url.pathname);
+  headers.set("x-lang", hindi ? "hi" : "en");
+  url.pathname = withoutLang(url.pathname);
+  const response = hindi
+    ? NextResponse.rewrite(url, { request: { headers } })
+    : NextResponse.next({ request: { headers } });
   response.headers.set("Content-Security-Policy", policy);
   return response;
 }

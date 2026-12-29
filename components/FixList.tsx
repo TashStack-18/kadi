@@ -2,19 +2,28 @@
 
 import { useRef, useState } from "react";
 import { getRule } from "@/lib/rules/rules";
+import type { T } from "@/lib/i18n/translate";
 import type { ClaimKind, Fix } from "@/lib/types";
+import { Hinglish } from "./Hinglish";
+import { useT } from "./Language";
 import { ListenButton } from "./ListenButton";
 import { PaperIcon } from "./PaperSheet";
 import { SourceNote } from "./SourceNote";
 import styles from "./FixList.module.css";
 
 function claimText(claims: ClaimKind[]): string {
-  if (claims.length > 1) return "the bank and PF claims";
-  return claims[0] === "bank" ? "the bank claim" : "the PF claim";
+  if (claims.length > 1) return "Can hold up the bank and PF claims";
+  return claims[0] === "bank" ? "Can hold up the bank claim" : "Can hold up the PF claim";
 }
 
-const spoken = (fix: Fix) =>
-  `Step ${fix.order}. ${fix.title}. Where to go: ${fix.office}. What to take: ${fix.proof.join(". ")}.`;
+const spoken = (fix: Fix, t: T) =>
+  t(
+    "Step {0}. {1}. Where to go: {2}. What to take: {3}.",
+    fix.order,
+    t(fix.title),
+    t(fix.office),
+    fix.proof.map((item) => t(item)).join(". "),
+  );
 
 interface StepProps {
   fix: Fix;
@@ -26,6 +35,7 @@ interface StepProps {
 }
 
 function Step({ fix, open, done, last, onOpen, onDone }: StepProps) {
+  const t = useT();
   const rules = fix.ruleIds.map(getRule);
   const unconfirmed = rules.filter((r) => r.level === "unconfirmed");
   const sourced = rules.filter((r) => r.level !== "unconfirmed");
@@ -36,7 +46,7 @@ function Step({ fix, open, done, last, onOpen, onDone }: StepProps) {
         <summary>
           <span className={styles.order}>
             {done ? (
-              <svg viewBox="0 0 24 24" role="img" aria-label="Done">
+              <svg viewBox="0 0 24 24" role="img" aria-label={t("Done")}>
                 <path d="M5 13l5 5L19 7" />
               </svg>
             ) : (
@@ -44,22 +54,22 @@ function Step({ fix, open, done, last, onOpen, onDone }: StepProps) {
             )}
           </span>
           <span className={styles.title}>
-            <h3>{fix.title}</h3>
-            {fix.paper && fix.holdsUp.length > 0 && <span>Can hold up {claimText(fix.holdsUp)}</span>}
+            <h3>{t(fix.title)}</h3>
+            {fix.paper && fix.holdsUp.length > 0 && <span>{t(claimText(fix.holdsUp))}</span>}
           </span>
           {fix.paper && <PaperIcon kind={fix.paper} />}
         </summary>
         <div className={styles.body}>
           <div className={styles.facts}>
             <div>
-              <h4>Where to go</h4>
-              <p>{fix.office}</p>
+              <h4>{t("Where to go")}</h4>
+              <p>{t(fix.office)}</p>
             </div>
             <div>
-              <h4>What to take</h4>
+              <h4>{t("What to take")}</h4>
               <ul>
                 {fix.proof.map((item) => (
-                  <li key={item}>{item}</li>
+                  <li key={item}>{t(item)}</li>
                 ))}
               </ul>
             </div>
@@ -71,13 +81,13 @@ function Step({ fix, open, done, last, onOpen, onDone }: StepProps) {
           ))}
           <div className={styles.actions}>
             <button type="button" className="button" aria-pressed={done} onClick={onDone}>
-              {done ? "Not done yet" : last ? "I have done this" : "I have done this, show the next"}
+              {done ? t("Not done yet") : last ? t("I have done this") : t("I have done this, show the next")}
             </button>
-            <ListenButton text={spoken(fix)} label={`to step ${fix.order}`} />
+            <ListenButton text={spoken(fix, t)} label={t("to step {0}", fix.order)} />
           </div>
           {sourced.length > 0 && (
             <details className={styles.rules}>
-              <summary>Why? See the rules</summary>
+              <summary>{t("Why? See the rules")}</summary>
               {sourced.map((rule) => (
                 <SourceNote key={rule.id} rule={rule} />
               ))}
@@ -90,6 +100,7 @@ function Step({ fix, open, done, last, onOpen, onDone }: StepProps) {
 }
 
 export function FixList({ fixes }: { fixes: Fix[] }) {
+  const t = useT();
   const list = useRef<HTMLOListElement>(null);
   const [open, setOpen] = useState<number[]>(fixes.length > 0 ? [fixes[0].order] : []);
   const [done, setDone] = useState<number[]>([]);
@@ -115,14 +126,16 @@ export function FixList({ fixes }: { fixes: Fix[] }) {
 
   return (
     <section aria-labelledby="fixes-heading">
-      <h2 id="fixes-heading">What to do, in order</h2>
+      <h2 id="fixes-heading">
+        <Hinglish>{t("*Ab kya karein:* what to do, in order")}</Hinglish>
+      </h2>
       <p className={styles.intro}>
-        Every claim relies on the death certificate, so we suggest starting there. It is not a legal rule. If a deadline
-        is close or you need money urgently, ask the bank or EPFO if they will take the claim while a correction is under
-        way.
+        {t(
+          "Every claim relies on the death certificate, so we suggest starting there. It is not a legal rule. If a deadline is close or you need money urgently, ask the bank or EPFO if they will take the claim while a correction is under way.",
+        )}
       </p>
       <p className={styles.progress} role="status">
-        {done.length} of {fixes.length} done
+        {t("{0} of {1} done", done.length, fixes.length)}
       </p>
       <ol className={styles.steps} ref={list}>
         {fixes.map((fix, index) => (
@@ -139,7 +152,7 @@ export function FixList({ fixes }: { fixes: Fix[] }) {
           />
         ))}
       </ol>
-      <p className={styles.forget}>Your ticks are not saved. They clear when you close this page.</p>
+      <p className={styles.forget}>{t("Your ticks are not saved. They clear when you close this page.")}</p>
     </section>
   );
 }

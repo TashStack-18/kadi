@@ -3,6 +3,8 @@
 import { useEffect, useRef } from "react";
 import { labelInSentence } from "@/lib/labels";
 import { PAPER_LABELS, type ChainLink, type Difference, type FamilyAnswer } from "@/lib/types";
+import { Hinglish } from "./Hinglish";
+import { useT } from "./Language";
 import { PersonName } from "./PersonName";
 import { TwoPapers } from "./Tale";
 import styles from "./flow.module.css";
@@ -22,6 +24,7 @@ interface Props {
 }
 
 export function FamilyQuestion({ difference, chain, note, onAnswer, onEdit }: Props) {
+  const t = useT();
   const { paper, reference, match } = difference;
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => heading.current?.focus({ preventScroll: true }), []);
@@ -34,7 +37,7 @@ export function FamilyQuestion({ difference, chain, note, onAnswer, onEdit }: Pr
       <div className={styles.top}>
         <div className="inner">
           <h1 ref={heading} tabIndex={-1}>
-            Is this the same person?
+            <Hinglish>{t("Is this the same *insaan*?")}</Hinglish>
           </h1>
           <dl className={styles.names}>
             {[
@@ -42,7 +45,7 @@ export function FamilyQuestion({ difference, chain, note, onAnswer, onEdit }: Pr
               { kind: paper, name: match.a, against: match.b },
             ].map(({ kind, name, against }) => (
               <div key={kind}>
-                <dt>{PAPER_LABELS[kind]}</dt>
+                <dt>{t(PAPER_LABELS[kind])}</dt>
                 <dd>
                   <PersonName name={name} reference={against} />
                 </dd>
@@ -52,26 +55,28 @@ export function FamilyQuestion({ difference, chain, note, onAnswer, onEdit }: Pr
         </div>
       </div>
       <div className={`inner ${styles.question}`}>
-        <p>{match.reason}</p>
+        <p>{t(match.reason)}</p>
         {clues.length > 0 && (
           <p>
-            <strong>What may help:</strong> {clues.map((c) => c.basis).join(". ")}.
+            <strong>{t("What may help:")}</strong> {clues.map((c) => t("{0}.", t(c.basis))).join(" ")}
           </p>
         )}
         <div className={styles.actions}>
           {ANSWERS.map(([answer, text]) => (
             <button key={answer} type="button" className="button secondary" onClick={() => onAnswer(answer)}>
-              {text}
+              {t(text)}
             </button>
           ))}
         </div>
         <p className={styles.small}>
-          Only say &ldquo;same person&rdquo; if you are certain. If you are not, we will not suggest changing the{" "}
-          {labelInSentence(paper)}.
+          {t(
+            "Only say “same person” if you are certain. If you are not, we will not suggest changing the {0}.",
+            t(labelInSentence(paper)),
+          )}
         </p>
         {onEdit && (
           <button type="button" className={styles.back} onClick={onEdit}>
-            A name is typed wrong. Change the details
+            {t("A name is typed wrong. Change the details")}
           </button>
         )}
         {note && <p className={styles.small}>{note}</p>}

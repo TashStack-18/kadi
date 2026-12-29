@@ -1,15 +1,17 @@
-import type { Metadata } from "next";
 import Link from "next/link";
+import { Hinglish } from "@/components/Hinglish";
 import { Logo } from "@/components/Logo";
 import { PersonName } from "@/components/PersonName";
 import { ProofChain } from "@/components/ProofChain";
 import { EmptyChair, GoingHome, HisEvening, LongRoad, Office, TheCounter, TheLamp } from "@/components/Tale";
+import { language, pageMetadata } from "@/lib/i18n/server";
+import { pathIn } from "@/lib/i18n/translate";
 import { raoPapers } from "@/lib/sample/rao";
 import { raoResult } from "@/lib/sample/rao-result";
 import { PAPER_LABELS, type PaperKind } from "@/lib/types";
 import styles from "./home.module.css";
 
-export const metadata: Metadata = { alternates: { canonical: "/" } };
+export const generateMetadata = () => pageMetadata("/");
 
 /** In this order every shared detail sits on neighbouring papers. */
 const ORDER: PaperKind[] = ["passbook", "pf", "pan", "death_certificate"];
@@ -35,32 +37,36 @@ const QUESTIONS = [
   ],
 ];
 
-export default function Home() {
+export default async function Home() {
+  const { lang, t } = await language();
   return (
     <main id="main" className={`wide ${styles.tale}`}>
       <section className={styles.hero}>
-        <ul className={styles.names} aria-label="His name on four papers">
+        <ul className={styles.names} aria-label={t("His name on four papers")}>
           {papers.map(({ kind, fields }) => (
             <li key={kind} data-kind={kind}>
               <b>
                 <PersonName name={fields.name!} reference={reference} />
               </b>
-              <small>{PAPER_LABELS[kind]}</small>
+              <small>{t(PAPER_LABELS[kind])}</small>
             </li>
           ))}
         </ul>
         <div className={styles.told}>
-          <h1>There was a man whose name was written four ways.</h1>
+          <h1>
+            <Hinglish>{t("There was a man whose *naam* was written four ways.")}</Hinglish>
+          </h1>
           <p>
-            After someone dies, one wrong letter can hold up the family&rsquo;s bank or PF claim. Kadi shows what to fix
-            first, where to go and what to take.
+            {t(
+              "After someone dies, one wrong letter can hold up the family’s bank or PF claim. Kadi shows what to fix first, where to go and what to take.",
+            )}
           </p>
           <div className={styles.actions}>
-            <Link href="/start" className="button">
-              Use our own papers
+            <Link href={pathIn(lang, "/start")} className="button">
+              {t("Use our own papers")}
             </Link>
-            <Link href="/sample" className="button secondary">
-              See an example family
+            <Link href={pathIn(lang, "/sample")} className="button secondary">
+              {t("See an example family")}
             </Link>
           </div>
         </div>
@@ -70,35 +76,41 @@ export default function Home() {
       <section className={styles.act} data-text="right">
         <div className={styles.told}>
           <h2>
-            On 4 October, he died.
+            {t("On 4 October, he died.")}
             <br />
-            His tea was still warm.
+            <Hinglish>{t("His *chai* was still warm.")}</Hinglish>
           </h2>
-          <p>Rajesh Kumar Rao and his family are made up. What happens next is not rare.</p>
+          <p>{t("Rajesh Kumar Rao and his family are made up. What happens next is not rare.")}</p>
         </div>
         <EmptyChair />
       </section>
 
       <section className={styles.act} data-text="sky">
         <div className={styles.told}>
-          <h2>She took his papers from office to office.</h2>
-          <p>Each one wanted to see the same name. No two of his papers had it.</p>
+          <h2>
+            <Hinglish>{t("She took his *kaagaz* from *daftar* to *daftar*.")}</Hinglish>
+          </h2>
+          <p>{t("Each one wanted to see the same name. No two of his papers had it.")}</p>
         </div>
         <LongRoad />
       </section>
 
       <section className={styles.act} data-text="left">
         <div className={styles.told}>
-          <h2>&ldquo;This one says Rajash. Not Rajesh.&rdquo;</h2>
-          <p>She had the right man. She had the wrong letter. The claim can stop here.</p>
+          <h2>
+            <Hinglish>{t("“This one says Rajash. *Rajesh nahi.*”")}</Hinglish>
+          </h2>
+          <p>{t("She had the right man. She had the wrong letter. The claim can stop here.")}</p>
         </div>
         <TheCounter />
       </section>
 
       <section className={styles.act} data-text="low">
         <div className={styles.told}>
-          <h2>That night, she looked under the name.</h2>
-          <p>Other details on the same papers still matched.</p>
+          <h2>
+            <Hinglish>{t("That *raat*, she looked under the *naam*.")}</Hinglish>
+          </h2>
+          <p>{t("Other details on the same papers still matched.")}</p>
         </div>
         <TheLamp />
       </section>
@@ -111,38 +123,49 @@ export default function Home() {
         <Logo />
         <div>
           <h2>
-            Kadi, <span lang="hi">कड़ी</span>, means link.
+            {lang === "hi" ? (
+              "कड़ी का मतलब है जोड़।"
+            ) : (
+              <>
+                Kadi, <span lang="hi">कड़ी</span>, means link.
+              </>
+            )}
           </h2>
           <p>
-            In Hindi, one line along the top joins separate letters into a word. Kadi looks for the line that joins
-            separate papers into one person.
+            {t(
+              "In Hindi, one line along the top joins separate letters into a word. Kadi looks for the line that joins separate papers into one person.",
+            )}
           </p>
         </div>
       </section>
 
       <section className={`inner ${styles.part}`}>
-        <h2>Then, one office at a time.</h2>
+        <h2>
+          <Hinglish>{t("Then, one *daftar* at a time.")}</Hinglish>
+        </h2>
         <ol className={styles.offices}>
           {raoResult.fixes.map((fix, index) => (
             <li key={fix.order}>
               <Office step={index} />
-              <h3>{fix.title}</h3>
-              <p>{fix.office}</p>
+              <h3>{t(fix.title)}</h3>
+              <p>{t(fix.office)}</p>
             </li>
           ))}
         </ol>
-        <Link href="/sample" className="button secondary">
-          Walk through the Rao family&rsquo;s papers
+        <Link href={pathIn(lang, "/sample")} className="button secondary">
+          {t("Walk through the Rao family’s papers")}
         </Link>
       </section>
 
       <section className={`inner ${styles.part} ${styles.questions}`}>
-        <h2>Before you start</h2>
+        <h2>
+          <Hinglish>{t("Some *sawaal* before you start")}</Hinglish>
+        </h2>
         <div>
           {QUESTIONS.map(([question, answer]) => (
             <details key={question}>
-              <summary>{question}</summary>
-              <p>{answer}</p>
+              <summary>{t(question)}</summary>
+              <p>{t(answer)}</p>
             </details>
           ))}
         </div>
@@ -150,9 +173,11 @@ export default function Home() {
 
       <section className={styles.close}>
         <div className={styles.told}>
-          <h2>He was one person. Let&rsquo;s help you show it.</h2>
-          <Link href="/start" className="button">
-            Start with the papers you have
+          <h2>
+            <Hinglish>{t("He was *ek hi insaan*. Let’s help you show it.")}</Hinglish>
+          </h2>
+          <Link href={pathIn(lang, "/start")} className="button">
+            {t("Start with the papers you have")}
           </Link>
         </div>
         <GoingHome />
