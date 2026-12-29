@@ -14,20 +14,23 @@ const render = (input: Partial<CaseInput> = {}, result: Partial<CaseResult> = {}
     }),
   );
 
+const text = (html: string) => html.replace(/<[^>]*>/g, "");
+
 describe("ResultView", () => {
   it("shows all four spellings and no full numbers", () => {
     const html = render();
     for (const { fields } of raoPapers) {
-      expect(html.replace(/<[^>]*>/g, "")).toContain(fields.name);
+      expect(text(html)).toContain(fields.name);
       for (const n of [fields.pan, fields.accountNumber, fields.uan]) if (n) expect(html).not.toContain(n);
     }
   });
 
   it("says what is still unanswered", () => {
     const html = render({}, { questions: ["death_certificate"], fixes: [] });
-    expect(html).toContain("We need your help with a name");
+    expect(text(html)).toContain("We need your help with a naam");
     expect(html).toContain("Still to answer:");
-    expect(html).not.toContain("What to do, in order");
+    expect(text(html)).not.toContain("what to do, in order");
+    expect(text(render())).toContain("what to do, in order");
   });
 
   it("explains a paper that was left out", () => {
