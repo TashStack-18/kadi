@@ -1,0 +1,47 @@
+.doodle {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  view-timeline: --drawing;
+}
+
+.doodle g path {
+  fill: none;
+  stroke: var(--doodle-ink, var(--pen));
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 5;
+}
+
+.run {
+  max-width: min(28rem, 60svh);
+  margin-inline: auto;
+}
+
+.sky {
+  fill: var(--sky);
+}
+
+.marigold {
+  fill: var(--marigold);
+}
+
+.white {
+  fill: #fff;
+}
+
+/* Drawn by scrolling. Browsers without this show the finished drawing. */
+@supports (animation-timeline: view()) {
+  .doodle g path {
+    stroke-dasharray: 1 1.02;
+    animation: draw linear both;
+    animation-timeline: --drawing;
+    animation-range: cover var(--from) cover var(--to);
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1.01;
+  }
+}

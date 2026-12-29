@@ -1,372 +1,634 @@
-.hero {
-  overflow: hidden;
-  background: var(--table);
+/* The page starts loud and crooked, and straightens as the papers join up. */
+.hero,
+.chair,
+.pile,
+.stuck,
+.close {
+  overflow: clip;
 }
 
-.heroInner {
-  display: grid;
-  gap: 2.5rem;
-  padding-block: 1.5rem 3.5rem;
+.drawing {
+  max-width: min(34rem, 78svh);
+  margin-inline: auto;
+}
+
+/* 1. Four names shouting at once */
+.hero {
+  background: var(--marigold);
+}
+
+.hero > div {
+  padding-top: var(--space-m);
 }
 
 .hero h1 {
-  font-size: var(--text-display);
-  line-height: 1.02;
-  letter-spacing: -0.025em;
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  font-size: clamp(2.5rem, 1.5rem + 3vw, 4.25rem);
+  line-height: 0.95;
 }
 
-.lead {
-  max-width: 33rem;
+.names {
+  display: grid;
+  margin: var(--space-s) calc(50% - min(50vw, 44rem)) 0;
+  padding: 0;
+  list-style: none;
+}
+
+.names li {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  width: max-content;
+  gap: 0.75rem;
+  padding: 0.04em 0.5rem 0;
+  border: 3px solid var(--ink);
+  background: #fff;
+  line-height: 1;
+  animation: slap 0.45s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.names b {
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+
+.names small {
+  font-family: var(--loud);
+  font-size: clamp(0.8125rem, 0.75rem + 0.25vw, 0.9375rem);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.names [data-kind="passbook"] {
+  z-index: 1;
+  justify-self: end;
+  margin-right: 1.25rem;
+  background: var(--sky);
+  font-family: var(--typed);
+  font-size: max(2rem, min(7.6vw, 10.5svh, 6rem));
+  rotate: 3deg;
+}
+
+.names [data-kind="pf"] {
+  z-index: 2;
+  margin: 0 0 0 -0.75rem;
+  background: #fff;
+  font-size: max(3rem, min(10.5vw, 14svh, 8rem));
+  font-stretch: 75%;
+  font-weight: 800;
+  text-transform: uppercase;
+  rotate: -2deg;
+  animation-delay: 0.12s;
+}
+
+.names [data-kind="pan"] {
+  justify-self: center;
+  margin-top: -0.03em;
+  padding-top: 0.12em;
+  background: var(--pen);
+  color: #fff;
+  font-size: max(1.875rem, min(7vw, 9.5svh, 5.5rem));
+  font-weight: 700;
+  rotate: 1deg;
+  animation-delay: 0.24s;
+}
+
+.names [data-kind="death_certificate"] {
+  z-index: 3;
+  justify-self: end;
+  margin: 0 1rem 0 0;
+  padding-top: 0.16em;
+  background: var(--break);
+  font-family: var(--hand);
+  font-size: clamp(1.625rem, min(7.6vw, 10.5svh), 6rem);
+  rotate: -3deg;
+  animation-delay: 0.36s;
+}
+
+.names [data-kind="death_certificate"] mark {
+  display: inline-block;
+  margin: -0.1em 0;
+  padding: 0.06em 0.08em 0;
+  border: 0.05em solid var(--pen);
+  border-radius: 58% 42% 55% 45% / 45% 58% 42% 55%;
+  background: #fff;
+  line-height: 0.72;
+  text-decoration: none;
+}
+
+.names .rays {
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  left: 0.42em;
+  width: 2.6em;
+  translate: 0 -50%;
+}
+
+.names .rays path {
+  stroke: var(--ink);
+  stroke-width: 8;
+  stroke-dasharray: 1 1.02;
+  animation: ray 0.5s 0.8s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  animation-timeline: auto;
+}
+
+@keyframes ray {
+  from {
+    stroke-dashoffset: 1.01;
+  }
+}
+
+@keyframes slap {
+  from {
+    opacity: 0;
+    scale: 1.35;
+  }
+}
+
+.pitch {
+  display: grid;
+  gap: var(--space-m);
+  margin-top: var(--space-m);
+}
+
+.pitch p {
+  max-width: 34rem;
+  margin: 0;
   font-size: var(--text-lead);
-  line-height: 1.45;
+  font-weight: 600;
+  line-height: 1.3;
 }
 
 .actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
-  margin-top: 1.75rem;
 }
 
-/* The papers lie on the table, tied by one thread */
-.table {
-  container-type: inline-size;
-  max-width: 40rem;
-  margin: 0;
+/* 2. Silence */
+.chair {
+  padding-inline: 1.25rem;
+  text-align: center;
+}
+
+.chair h2 {
+  margin: var(--space-m) auto var(--space-s);
+  font-family: var(--hand);
+  font-size: var(--text-section);
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.chair > p {
+  max-width: 28rem;
+  margin: 0 auto 1.5rem;
+  color: var(--muted);
+}
+
+/* 3. The pile */
+.pile {
+  padding: var(--space-section) 0;
+  background: var(--pen);
+  color: #fff;
+}
+
+.pile h2 {
+  max-width: var(--page);
+  margin: 0 auto;
+  padding-inline: 1.25rem;
+  font-size: var(--text-shout);
+  line-height: 0.9;
 }
 
 .papers {
   position: relative;
-  aspect-ratio: 100 / 82;
-  font-size: 2.95cqw;
+  z-index: 1;
+  margin-top: var(--space-m);
+  color: var(--ink);
+  font-size: 1.0625rem;
 }
 
 .papers > div {
-  position: absolute;
-  animation: settle 0.7s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  width: min(18rem, 80vw);
+  view-timeline: --sheet;
 }
 
-.passbook {
-  top: 5.6%;
-  left: 0;
-  width: 48%;
-  rotate: -4deg;
+.papers > div > * {
+  rotate: var(--turn);
 }
 
-.pf {
-  top: 1.1%;
-  right: 0;
-  width: 49%;
-  rotate: 3deg;
-  animation-delay: 0.08s !important;
+.papers [data-kind="passbook"] { --turn: -6deg; margin-left: 4vw; }
+.papers [data-kind="pf"] { --turn: 5deg; margin: -2.5rem 0 0 14vw; }
+.papers [data-kind="pan"] { --turn: -3deg; margin: -2.5rem 0 0 2vw; }
+.papers [data-kind="death_certificate"] { --turn: 7deg; margin: -2rem 0 0 15vw; }
+
+.pile > p {
+  max-width: 38rem;
+  margin: var(--space-l) auto 0;
+  padding-inline: 1.25rem;
+  text-align: center;
+  font-size: var(--text-lead);
+  font-weight: 600;
 }
 
-.pan {
-  top: 62.8%;
-  left: 1%;
-  width: 48%;
-  rotate: 2.5deg;
-  animation-delay: 0.16s !important;
+/* 4. One letter */
+.stuck {
+  background: var(--break);
 }
 
-.death_certificate {
-  top: 60.6%;
-  right: 0;
-  width: 47%;
-  rotate: -3deg;
-  animation-delay: 0.24s !important;
+.stuck h2 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding-top: 0.3em;
+  font-size: max(6.5rem, min(14vw, 26svh, 11rem));
+  font-stretch: 75%;
+  letter-spacing: -0.05em;
+  line-height: 0.9;
 }
 
-.thread {
+.swap {
+  display: grid;
+  margin-inline: 0.04em;
+  line-height: 0.62;
+}
+
+.swap i {
+  padding: 0 0.04em 0.13em;
+  font-style: normal;
+}
+
+.swap i:last-child {
+  background: #fff;
+  color: var(--pen);
+  font-family: var(--hand);
+  rotate: -6deg;
+}
+
+.counter {
+  display: grid;
+  gap: var(--space-m);
+  max-width: var(--page);
+  margin: var(--space-m) auto 0;
+  padding-inline: 1.25rem;
+}
+
+.scene {
+  position: relative;
+}
+
+.scene ul {
   position: absolute;
   inset: 0;
-  overflow: visible;
-  fill: none;
-  stroke: var(--thread);
-  stroke-linecap: round;
-  stroke-width: 1.1;
-}
-
-.thread path {
-  stroke-dasharray: 1;
-  animation: draw 0.6s 0.7s cubic-bezier(0.65, 0, 0.35, 1) backwards;
-}
-
-.thread path:nth-child(2) {
-  animation-duration: 0.9s;
-  animation-delay: 1.2s;
-}
-
-.thread .loose {
-  stroke-dasharray: 0.09 0.1;
-  animation: show 0.4s 2s backwards;
-}
-
-.table figcaption {
-  margin-top: 0.75rem;
-  font-size: var(--text-note);
-}
-
-.tall {
-  display: none;
-}
-
-/* On a phone the papers are stacked, so the names stay easy to read */
-@media (max-width: 39.99rem) {
-  .papers {
-    aspect-ratio: 100 / 184;
-    font-size: 4.6cqw;
-  }
-
-  .papers > div {
-    width: 80%;
-  }
-
-  .passbook {
-    top: 1%;
-    rotate: -1.5deg;
-  }
-
-  .pf {
-    top: 26%;
-    rotate: 1.5deg;
-  }
-
-  .pan {
-    top: 54%;
-    left: 0;
-    rotate: -1deg;
-  }
-
-  .death_certificate {
-    top: 79%;
-    rotate: 1.5deg;
-  }
-
-  .tall {
-    display: block;
-    stroke-width: 1.8;
-  }
-
-  .square {
-    display: none;
-  }
-}
-
-@keyframes settle {
-  from {
-    opacity: 0;
-    translate: 0 -1.5rem;
-  }
-}
-
-@keyframes draw {
-  from {
-    stroke-dashoffset: 1;
-  }
-}
-
-@keyframes show {
-  from {
-    opacity: 0;
-  }
-}
-
-/* How it works */
-.how {
-  padding-block: 5rem;
-}
-
-.how ol {
-  display: grid;
-  gap: 3rem;
-  margin: 2.5rem 0 0;
+  margin: 0;
   padding: 0;
   list-style: none;
+  font-family: var(--hand);
+  font-size: clamp(1.125rem, 0.9rem + 0.8vw, 1.625rem);
+  line-height: 1.05;
 }
 
-.how ol > li > p {
-  max-width: 24rem;
-  margin: 0;
-}
-
-.picture {
-  display: grid;
-  place-items: center;
-  height: 11rem;
-  margin-bottom: 1.25rem;
-  border-radius: 1.25rem;
-  background: var(--wash);
-}
-
-.picture > svg {
-  display: none;
-}
-
-.photo {
-  display: grid;
-  align-content: center;
-  gap: 0.625rem;
-  width: 10.5rem;
-  height: 7rem;
-  padding: 1.125rem;
-  border-radius: 0.375rem;
+.scene li {
+  position: absolute;
+  width: max-content;
+  max-width: 9em;
+  padding: 0.3em 0.45em 0.15em;
+  border: 3px solid var(--ink);
   background: #fff;
-  box-shadow: 0 0.75rem 1.5rem -0.5rem rgb(16 48 42 / 0.35);
-  rotate: -4deg;
 }
 
-.photo i {
-  height: 0.375rem;
-  border-radius: 1rem;
-  background: #b7c7bf;
-}
+.scene li:nth-child(1) { top: 2%; right: 0; rotate: 4deg; }
+.scene li:nth-child(2) { top: 20%; right: 6%; background: var(--marigold); rotate: -5deg; }
+.scene li:nth-child(3) { top: 34%; left: 0; background: var(--sky); rotate: -8deg; }
 
-.photo i:last-child {
-  width: 55%;
-}
-
-.photo b {
-  width: 80%;
-  height: 1.125rem;
-  background: #000;
-}
-
-.compare {
-  display: grid;
-  gap: 0.25rem;
+.counter p {
   margin: 0;
-  font-family: var(--typed);
-  font-size: 2.5rem;
-  font-weight: 700;
-  letter-spacing: -0.03em;
+  font-size: var(--text-section);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.02;
+}
+
+/* 5. The line straightens */
+.holds {
+  padding-block: var(--space-section);
+}
+
+.holds h2,
+.steps h2 {
+  font-size: var(--text-title);
+}
+
+.lead {
+  max-width: 38rem;
+  font-size: var(--text-lead);
+  line-height: 1.35;
+}
+
+.holds table {
+  width: 100%;
+  margin-top: var(--space-l);
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.holds thead th {
+  padding: 0 0.5rem 0.5rem 0;
+  font-size: var(--text-note);
+  line-height: 1.15;
+  text-align: left;
+  vertical-align: bottom;
+}
+
+.holds tbody th {
+  padding: 1rem 0;
+  border-top: 2px solid var(--ink);
+  font-size: var(--text-note);
+  font-weight: 400;
+  text-align: left;
+}
+
+.holds tbody th strong {
+  display: block;
+  font-size: var(--text-item);
   line-height: 1.2;
 }
 
-.checks {
-  display: flex;
-  gap: 0.75rem;
-  margin: 0;
+.holds td {
+  position: relative;
+  padding: 1rem 0.5rem var(--space-m) 0;
+  font-size: clamp(1rem, 0.9rem + 0.4vw, 1.25rem);
+  font-weight: 700;
+  line-height: 1.2;
+  vertical-align: top;
+}
+
+.holds td::before,
+.holds td::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  height: 0.5rem;
+  background: var(--pen);
+}
+
+.holds td::before {
+  left: 0;
+  width: 58%;
+}
+
+.holds td::after {
+  left: 58%;
+  right: 0;
+  display: none;
+}
+
+.holds td[data-after]::after {
+  display: block;
+}
+
+.holds td:is([data-before="weak"], [data-after="weak"])::before,
+.holds td[data-after="weak"]::after {
+  background: repeating-linear-gradient(90deg, var(--pen) 0 0.75rem, transparent 0.75rem 1.125rem);
+}
+
+.holds td[data-empty]::before {
+  display: none;
+}
+
+.holds tbody:first-of-type td::before {
+  height: 0.5rem;
+  background: var(--break);
+  rotate: var(--tilt, -7deg);
+}
+
+.holds tbody:first-of-type td:nth-child(even) {
+  --tilt: 6deg;
+}
+
+/* 6. The word */
+.word {
+  overflow: clip;
+  padding-block: var(--space-section);
+  background: var(--marigold);
+}
+
+.logo {
+  --tall: max(9rem, min(20vw, 38svh, 15rem));
+  position: relative;
+  width: max-content;
+  margin-bottom: var(--space-m);
+  color: var(--pen);
+}
+
+.logo svg {
+  display: block;
+  height: var(--tall);
+}
+
+/* The logo's own top line, carried across the whole page */
+.logo::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--tall) * 47 / 184);
+  left: -100vw;
+  width: 300vw;
+  height: calc(var(--tall) * 22 / 184);
+  background: currentcolor;
+}
+
+@supports (animation-timeline: view()) {
+  .word {
+    view-timeline: --word;
+  }
+
+  .logo::before {
+    transform-origin: 100vw;
+    animation: string linear both;
+    animation-timeline: --word;
+    animation-range: cover 25% cover 55%;
+  }
+}
+
+@keyframes string {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* 7. Steps, square and in order */
+.steps {
+  padding-block: var(--space-section);
+}
+
+.steps ol {
+  margin: var(--space-l) 0;
   padding: 0;
   list-style: none;
+  counter-reset: step;
 }
 
-.checks li {
+.steps li {
+  position: relative;
+  padding: 0 0 var(--space-m) 3.75rem;
+  counter-increment: step;
+}
+
+.steps li::before {
+  content: counter(step);
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
   display: grid;
   place-items: center;
-  width: 3.75rem;
-  height: 3.75rem;
-  border: 3px solid var(--green);
-  border-radius: 50%;
-  background: #fff;
-  color: var(--green);
-  font-size: 1.75rem;
-  font-weight: 700;
-}
-
-.checks li[data-done] {
-  background: var(--green);
+  width: 2.5rem;
+  height: 2.5rem;
+  background: var(--pen);
   color: #fff;
+  font-size: 1.375rem;
+  font-weight: 800;
 }
 
-/* Questions */
-.questions h2 {
-  margin-bottom: 1.5rem;
+.steps li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 1rem;
+  width: 0.5rem;
+  background: var(--pen);
+}
+
+.steps h3 {
+  padding-top: 0.35rem;
+  font-size: var(--text-item);
+  line-height: 1.1;
+}
+
+.steps li p {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* 8. Questions */
+.questions {
+  padding-block: var(--space-section);
+  background: var(--sky);
 }
 
 .questions details {
-  border-top: 1px solid var(--line);
-}
-
-.questions details:last-child {
-  border-bottom: 1px solid var(--line);
+  border-top: 3px solid var(--ink);
 }
 
 .questions summary {
-  min-height: 3.5rem;
-  padding: 0.875rem 0;
-  font-size: 1.3125rem;
-  font-weight: 600;
+  padding: 1rem 0;
+  font-size: var(--text-item);
+  font-weight: 700;
+  line-height: 1.2;
   cursor: pointer;
 }
 
 .questions summary::marker {
-  color: var(--thread);
+  color: var(--pen);
 }
 
 .questions details p {
   max-width: 42rem;
-  padding: 0 0 0.75rem 1.375rem;
+  padding: 0 0 1rem 1.5rem;
 }
 
-/* One table, one thread through all three */
-@media (min-width: 48rem) {
-  .how ol {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0;
-  }
-
-  .picture {
-    position: relative;
-    height: 13rem;
-    border-radius: 0;
-  }
-
-  .how ol > li:first-child .picture {
-    border-radius: 1.25rem 0 0 1.25rem;
-  }
-
-  .how ol > li:last-child .picture {
-    border-radius: 0 1.25rem 1.25rem 0;
-  }
-
-  .checks li {
-    width: 3rem;
-    height: 3rem;
-    font-size: 1.375rem;
-  }
-
-  .checks {
-    gap: 0.375rem;
-  }
-
-  .picture > svg {
-    display: block;
-    position: absolute;
-    z-index: 1;
-    top: 50%;
-    left: 100%;
-    width: clamp(3.25rem, 11vw, 9rem);
-    translate: -50% -50%;
-  }
-
-  .how h3,
-  .how ol > li > p {
-    padding-right: 1.5rem;
-  }
+/* 9. Home */
+.close {
+  --doodle-ink: #fff;
+  padding: 0 1.25rem var(--space-section);
+  background: var(--pen);
+  color: #fff;
+  text-align: center;
 }
 
-@media (min-width: 64rem) {
-  .checks li {
-    width: 3.75rem;
-    height: 3.75rem;
-    font-size: 1.75rem;
-  }
+.close h2 {
+  max-width: 16ch;
+  margin: var(--space-m) auto;
+  font-size: var(--text-title);
+}
 
-  .checks {
-    gap: 0.75rem;
-  }
+main:has(.close) {
+  padding-bottom: 0;
+}
 
-  .heroInner {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
-    gap: 4rem;
+@media (min-width: 60rem) {
+  .pitch {
+    grid-template-columns: 1fr auto;
     align-items: center;
-    padding-block: 2rem 4rem;
+    gap: 3rem;
   }
 
+  .papers {
+    display: flex;
+    justify-content: center;
+    font-size: 1.125rem;
+  }
+
+  .papers > div {
+    flex: 0 0 min(19.5rem, 27vw);
+  }
+
+  .papers [data-kind="passbook"] { margin: 2.5rem 0 0; }
+  .papers [data-kind="pf"] { margin: 0 0 0 -1.25rem; }
+  .papers [data-kind="pan"] { margin: 4rem 0 0 -1.25rem; }
+  .papers [data-kind="death_certificate"] { margin: 1rem 0 0 -1.25rem; }
+
+  .counter {
+    grid-template-columns: 1.2fr 1fr;
+    gap: 0 4rem;
+  }
+
+  .counter .scene {
+    grid-row: 1 / 3;
+    grid-column: 1;
+  }
+
+  .counter h2 {
+    align-self: end;
+    justify-content: start;
+  }
+
+  .counter p {
+    padding-top: var(--space-l);
+  }
+
+  .word > div {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 4rem;
+  }
+
+  .word > div > div:last-child {
+    padding-top: 4rem;
+  }
+
+  .steps > div,
   .questions > div {
     display: grid;
-    grid-template-columns: 1fr 2fr;
-    gap: 4rem;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 2rem 4rem;
+  }
+
+  .steps h2 {
+    grid-row: span 2;
+  }
+
+  .steps ol {
+    margin: 0;
+  }
+
+  .steps :global(.button) {
+    justify-self: start;
   }
 }

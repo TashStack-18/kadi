@@ -1,11 +1,28 @@
 import Link from "next/link";
+import { Counter, EmptyChair, Rays, Run, WalkHome } from "@/components/Doodle";
+import { Logo } from "@/components/Logo";
 import { PaperSheet } from "@/components/PaperSheet";
 import { PersonName } from "@/components/PersonName";
-import { Thread } from "@/components/Thread";
+import { mask } from "@/lib/mask";
 import { raoPapers } from "@/lib/sample/rao";
+import { raoResult } from "@/lib/sample/rao-result";
+import { PAPER_LABELS, type PaperFields, type PaperKind } from "@/lib/types";
 import styles from "./home.module.css";
 
-const reference = raoPapers.find((p) => p.kind === "pan")?.fields.name ?? null;
+/** In this order every shared detail sits on neighbouring papers. */
+const ORDER: PaperKind[] = ["passbook", "pf", "pan", "death_certificate"];
+const papers = ORDER.map((kind) => raoPapers.find((p) => p.kind === kind)!);
+const reference = raoPapers.find((p) => p.kind === "pan")!.fields.name;
+
+const DETAILS: [keyof PaperFields, string, string][] = [
+  ["name", "His name", "Four papers, four spellings. The line breaks."],
+  ["accountNumber", "His account", "The same on the passbook and the PF record. A strong link."],
+  ["pan", "His PAN", "The same on the PF record and the PAN card. A strong link."],
+  ["fatherName", "His father", "The same on three papers. A weaker link, because other men can share it."],
+];
+
+const shown = (field: keyof PaperFields, value: string | null) =>
+  value && (field === "accountNumber" || field === "pan") ? mask(value) : value;
 
 const QUESTIONS = [
   [
@@ -18,7 +35,7 @@ const QUESTIONS = [
   ],
   [
     "Is my Aadhaar number safe?",
-    "You black it out on your own phone or computer, before anything leaves it. Kadi never asks for an OTP, a password or money.",
+    "Your photos stay on your phone or computer, and you can black the number out before Kadi reads them. Kadi never asks for an OTP, a password or money.",
   ],
   [
     "Will my claim be approved?",
@@ -29,96 +46,172 @@ const QUESTIONS = [
 export default function Home() {
   return (
     <main className="wide">
-      <div className={styles.hero}>
-        <div className={`inner ${styles.heroInner}`}>
-          <div>
-            <h1>When the names don&rsquo;t match, start here.</h1>
-            <p className={styles.lead}>
-              After someone dies, one small spelling difference can hold up the family&rsquo;s bank or PF claim. Kadi
-              shows you what to fix first, where to go and what to take.
+      <section className={styles.hero}>
+        <div className="inner">
+          <h1>
+            One man. <span>Four spellings.</span>
+          </h1>
+          <ul className={styles.names} aria-label="His name on four papers">
+            {papers.map(({ kind, fields }) => (
+              <li key={kind} data-kind={kind}>
+                <b>
+                  <PersonName name={fields.name!} reference={reference} />
+                </b>
+                <small>{PAPER_LABELS[kind]}</small>
+                {kind === "death_certificate" && <Rays className={styles.rays} />}
+              </li>
+            ))}
+          </ul>
+          <div className={styles.pitch}>
+            <p>
+              After someone dies, one wrong letter can hold up the family&rsquo;s bank or PF claim. Kadi shows what to
+              fix first, where to go and what to take.
             </p>
             <div className={styles.actions}>
-              <Link href="/sample" className="button">
-                See an example family
-              </Link>
-              <Link href="/start" className="button secondary">
+              <Link href="/start" className="button">
                 Use our own papers
+              </Link>
+              <Link href="/sample" className="button secondary">
+                See an example family
               </Link>
             </div>
           </div>
-
-          <figure className={styles.table}>
-            <div className={styles.papers}>
-              {raoPapers.map((paper) => (
-                <div key={paper.kind} className={styles[paper.kind]}>
-                  <PaperSheet kind={paper.kind} paper={paper} against={reference} />
-                </div>
-              ))}
-              <svg className={`${styles.thread} ${styles.tall}`} viewBox="0 0 100 184" aria-hidden="true">
-                <path pathLength="1" d="M78 27.5 C97 28 104 55 97.6 73.5" />
-                <path pathLength="1" d="M22 80 C2 80 -4 106 1.8 124.5" />
-                <path pathLength="1" className={styles.loose} d="M78 131 C99 131 104 155 97.6 173" />
-              </svg>
-              <svg className={`${styles.thread} ${styles.square}`} viewBox="0 0 100 82" aria-hidden="true">
-                <path pathLength="1" d="M46 20.5 C50.5 22.5 48.5 14 52.5 17" />
-                <path pathLength="1" d="M97 23.5 C104 30 99 40 84 41 C66 42 51 40 50.8 53 C50.5 61 51 68 47 68.5" />
-                <path pathLength="1" className={styles.loose} d="M46.5 73 C51 76 52 66.5 56.5 67.3" />
-              </svg>
-            </div>
-            <figcaption>
-              One man, four spellings. <mark>Yellow</mark> marks what differs from the PAN card. This family is
-              fictional.
-            </figcaption>
-          </figure>
         </div>
-      </div>
-
-      <section aria-labelledby="how-heading" className={`inner ${styles.how}`}>
-        <h2 id="how-heading">Three steps, one clear answer</h2>
-        <ol>
-          <li>
-            <div className={styles.picture} aria-hidden="true">
-              <div className={styles.photo}>
-                <i />
-                <i />
-                <b />
-                <i />
-              </div>
-              <Thread strength="strong" />
-            </div>
-            <h3>Add photos of the papers</h3>
-            <p>Cover any Aadhaar number in black first. You do it on your own screen.</p>
-          </li>
-          <li>
-            <div className={styles.picture} aria-hidden="true">
-              <p className={styles.compare}>
-                <span>Rajesh</span>
-                <span>
-                  <PersonName name="Rajash" reference="Rajesh" />
-                </span>
-              </p>
-              <Thread strength="strong" />
-            </div>
-            <h3>See what differs, and what matches</h3>
-            <p>A shared account or PAN number helps show that it is one person.</p>
-          </li>
-          <li>
-            <div className={styles.picture} aria-hidden="true">
-              <ul className={styles.checks}>
-                <li data-done>1</li>
-                <li>2</li>
-                <li>3</li>
-              </ul>
-            </div>
-            <h3>Follow the steps in order</h3>
-            <p>Which office, what to take, and the rule behind it. Tick each one off.</p>
-          </li>
-        </ol>
+        <Run />
       </section>
 
-      <section aria-labelledby="questions-heading" className={styles.questions}>
+      <section className={styles.chair}>
+        <EmptyChair className={styles.drawing} />
+        <h2>
+          On 4 October, he died.
+          <br />
+          His tea was still warm.
+        </h2>
+        <p>Rajesh Kumar Rao and his family are made up. What happens next is not rare.</p>
+        <Run flip />
+      </section>
+
+      <section className={styles.pile}>
+        <h2>Then came the papers.</h2>
+        <div className={styles.papers}>
+          {papers.map((paper) => (
+            <div key={paper.kind} data-kind={paper.kind}>
+              <PaperSheet kind={paper.kind} paper={paper} against={reference} />
+            </div>
+          ))}
+        </div>
+        <p>Every office wants to see the same name. No two of his papers have it.</p>
+      </section>
+
+      <section className={styles.stuck}>
+        <div className={styles.counter}>
+          <h2 aria-label="Rajesh or Rajash?">
+            <span aria-hidden="true">Raj</span>
+            <span aria-hidden="true" className={styles.swap}>
+              <i>e</i>
+              <i>a</i>
+            </span>
+            <span aria-hidden="true">sh</span>
+          </h2>
+          <div className={styles.scene}>
+            <Counter className={styles.drawing} />
+            <ul aria-label="What the counter says">
+              <li>Name does not match.</li>
+              <li>Get it corrected first.</li>
+              <li>Come tomorrow.</li>
+            </ul>
+          </div>
+          <p>She has the right man. She has the wrong letter. The claim can stop here.</p>
+        </div>
+        <Run />
+      </section>
+
+      <section className={styles.holds}>
         <div className="inner">
-          <h2 id="questions-heading">Good to know before you start</h2>
+          <h2>But look under the name.</h2>
+          <p className={styles.lead}>Other details on the same papers still join up.</p>
+          <table>
+            <thead>
+              <tr>
+                {ORDER.map((kind) => (
+                  <th key={kind} scope="col">
+                    {PAPER_LABELS[kind]}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            {DETAILS.map(([field, title, meaning]) => (
+              <tbody key={field}>
+                <tr>
+                  <th colSpan={4} scope="rowgroup">
+                    <strong>{title}</strong> {meaning}
+                  </th>
+                </tr>
+                <tr>
+                  {papers.map(({ kind, fields }, index) => {
+                    const value = fields[field];
+                    const same = (other: number) => Boolean(value) && papers[other]?.fields[field] === value;
+                    const strength = (link: number) =>
+                      field === "fatherName" ? "weak" : raoResult.chain[link]?.strength;
+                    return (
+                      <td
+                        key={kind}
+                        data-empty={!value || undefined}
+                        data-before={same(index - 1) ? strength(index - 1) : undefined}
+                        data-after={same(index + 1) ? strength(index) : undefined}
+                      >
+                        {field === "name" ? (
+                          <PersonName name={value!} reference={reference} />
+                        ) : (
+                          (shown(field, value) ?? <span className="visually-hidden">Not on this paper</span>)
+                        )}
+                      </td>
+                    );
+                  })}
+                </tr>
+              </tbody>
+            ))}
+          </table>
+        </div>
+      </section>
+
+      <section className={styles.word}>
+        <div className="inner">
+          <div className={styles.logo}>
+            <Logo />
+          </div>
+          <div>
+            <h2>
+              Kadi, <span lang="hi">कड़ी</span>, means link.
+            </h2>
+            <p className={styles.lead}>
+              In Hindi, one line along the top joins separate letters into a word. Kadi looks for the line that joins
+              separate papers into one person.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className={styles.steps}>
+        <div className="inner">
+          <h2>Then, one office at a time.</h2>
+          <ol>
+            {raoResult.fixes.map((fix) => (
+              <li key={fix.order}>
+                <h3>{fix.title}</h3>
+                <p>{fix.office}</p>
+              </li>
+            ))}
+          </ol>
+          <Link href="/sample" className="button secondary">
+            Walk through the Rao family&rsquo;s papers
+          </Link>
+        </div>
+      </section>
+
+      <section className={styles.questions}>
+        <div className="inner">
+          <h2>Before you start</h2>
           <div>
             {QUESTIONS.map(([question, answer]) => (
               <details key={question}>
@@ -128,6 +221,15 @@ export default function Home() {
             ))}
           </div>
         </div>
+      </section>
+
+      <section className={styles.close}>
+        <Run flip />
+        <WalkHome className={styles.drawing} />
+        <h2>He was one person. Let&rsquo;s help you show it.</h2>
+        <Link href="/start" className="button secondary">
+          Start with the papers you have
+        </Link>
       </section>
     </main>
   );
