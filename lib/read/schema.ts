@@ -22,8 +22,11 @@ export const blankFields: PaperFields = {
 
 export type Reading = Partial<Record<keyof PaperFields, string | null>> & { unclear: string[] };
 
+/** Hindi digits (०-९) as 0-9. */
+export const plainDigits = (text: string) => text.replace(/[०-९]/g, (d) => String(d.charCodeAt(0) - 0x966));
+
 /** Twelve digits in a name can only be an Aadhaar number that was not covered. */
-const hasLongNumber = (value: string) => value.replace(/[\s-]/g, "").search(/\d{12}/) !== -1;
+const hasLongNumber = (value: string) => plainDigits(value).replace(/[\s-]/g, "").search(/\d{12}/) !== -1;
 
 export function toPaper(kind: PaperKind, reading: Reading): Paper {
   const wanted: readonly (keyof PaperFields)[] = FIELDS[kind];

@@ -1,5 +1,5 @@
 import type { PaperFields, PaperKind } from "@/lib/types";
-import { FIELDS, type Reading } from "./schema";
+import { FIELDS, plainDigits, type Reading } from "./schema";
 
 /** One word the text reader found, with its place on the photo. */
 export interface Word {
@@ -27,6 +27,22 @@ const NAME: Record<PaperKind, RegExp[]> = {
   pf: [/(member|employee)'?s?\s+name/i, /name\s+of\s+(the\s+)?(member|employee)/i, BARE_NAME],
   death_certificate: [/name\s+of\s+(the\s+)?deceased(\s+person)?/i, /deceased'?s?\s+name/i, BARE_NAME],
 };
+/** Where a Hindi word ends. \b only knows English letters. */
+const END = "(?![\\p{L}\\p{M}])";
+const hindi = (words: string) => new RegExp(words + END, "u");
+const FATHER_HINDI = hindi("पिता(\\s*[/|।]?\\s*पति)?\\s+का\\s+नाम");
+const ACCOUNT_HINDI = new RegExp(`खाता\\s*(संख्या|सं|क्रमांक|क्र|नंबर|नम्बर)${END}\\.?`, "u");
+const BARE_NAME_HINDI = hindi("^[^\\p{L}]*नाम");
+const NAME_HINDI: Record<PaperKind, RegExp[]> = {
+  pan: [BARE_NAME_HINDI],
+  passbook: [hindi("(खाता\\s*धारक|खातेदार|ग्राहक|जमाकर्ता)(\\s+का)?\\s+नाम"), BARE_NAME_HINDI],
+  pf: [hindi("(सदस्य|कर्मचारी)(\\s+का)?\\s+नाम"), BARE_NAME_HINDI],
+  death_certificate: [hindi("(मृतका?|मृत\\s+व्यक्ति|दिवंगत)(\\s+(का|की|के))?\\s+नाम"), BARE_NAME_HINDI],
+};
+const SOMEONE_ELSE_HINDI = hindi("(पिता|माता|पति|पत्नी|नामिती|नामित|नामांकित|नॉमिनी|अभिभावक|संरक्षक|बैंक|शाखा|नियोक्ता|सूचनादाता)");
+const LABEL_HINDI = hindi(
+  "(^|[^\\p{L}\\p{M}])(नाम|पिता|माता|पति|पत्नी|नामिती|नॉमिनी|मृतक|मृतका|सदस्य|ग्राहक|खाताधारक|खाता|संख्या|शाखा|बैंक|जन्म|मृत्यु|तारीख|तिथि|दिनांक|स्थान|पता|लिंग|पुरुष|महिला|मोबाइल|पैन|यूएएन|भारत|सरकार|विभाग|हस्ताक्षर)",
+);
 const SOMEONE_ELSE = /father|mother|husband|wife|spouse|nominee|guardian|bank|branch|employer|establishment|informant/i;
 const LABEL = /\b(name|date|sex|gender|place|address|number|no|nominee|branch|ifsc|cif|uan|pan|mobile|birth|account|department|govt|government|india|signature|deceased|father|mother|husband|member|customer|holder)\b/i;
 
@@ -68,20 +84,40 @@ function beside(label: Cell, cells: Cell[]): Cell[] {
 
 type Found = { value: string; sure: boolean };
 
+const LATIN = /\p{Script=Latin}/u;
+const DEVANAGARI = /\p{Script=Devanagari}/u;
+
+/**
+ * Some papers print a name in both scripts: "राजेश राव / RAJESH RAO". We keep the English one,
+ * which most other papers use. Mixed letters in one name are a misreading, so they are dropped.
+ */
+function oneScript<T extends { text: string }>(words: T[]): T[] {
+  const text = (part: T[]) => part.map((w) => w.text).join("");
+  if (!LATIN.test(text(words)) || !DEVANAGARI.test(text(words))) return words;
+  const parts: T[][] = [[]];
+  for (const word of words) {
+    if (/^[/|।]+$/.test(word.text)) parts.push([]);
+    else parts.at(-1)!.push(word);
+  }
+  const only = (script: RegExp, other: RegExp) => parts.find((p) => script.test(text(p)) && !other.test(text(p)));
+  return only(LATIN, DEVANAGARI) ?? only(DEVANAGARI, LATIN) ?? [];
+}
+
 function asName(words: { text: string; confidence: number }[]): Found | null {
-  const kept = words
-    .map((w) => ({ ...w, text: w.text.replace(/^[^\p{L}]+|[^\p{L}.]+$/gu, "") }))
+  const kept = oneScript(words)
+    .map((w) => ({ ...w, text: w.text.replace(/^[^\p{L}]+|[^\p{L}\p{M}.]+$/gu, "") }))
     .filter((w) => /\p{L}/u.test(w.text));
   const value = kept.map((w) => w.text).join(" ");
-  if (value.replace(/[^\p{L}]/gu, "").length < 3 || /\d/.test(value) || LABEL.test(value)) return null;
+  if (value.replace(/[^\p{L}\p{M}]/gu, "").length < 3 || /\p{Nd}/u.test(value)) return null;
+  if (LABEL.test(value) || LABEL_HINDI.test(value)) return null;
   return { value, sure: kept.every((w) => w.confidence >= SURE) };
 }
 
 function asAccount(words: { text: string; confidence: number }[]): Found | null {
-  const digits = words.filter((w) => /\d/.test(w.text));
+  const digits = words.map((w) => ({ ...w, text: plainDigits(w.text) })).filter((w) => /\d/.test(w.text));
   const value = digits.map((w) => w.text.replace(/\D/g, "")).join("");
   // Letters inside a number are misread digits, so do not offer a number with holes in it.
-  if (value.length < 6 || value.length > 18 || digits.some((w) => /\p{L}/u.test(w.text))) return null;
+  if (value.length < 6 || value.length > 18 || digits.some((w) => /[\p{L}\p{M}]/u.test(w.text))) return null;
   return { value, sure: digits.every((w) => w.confidence >= SURE) };
 }
 
@@ -130,9 +166,9 @@ function unlabelledPan(cells: Word[][]): (Found | null)[] {
 export function findDetails(kind: PaperKind, lines: Word[][]): Reading {
   const cells = lines.filter((l) => l.length > 0).flatMap(toCells);
   const found: Partial<Record<keyof PaperFields, Found | null>> = {
-    name: findLabelled(cells, NAME[kind], asName, SOMEONE_ELSE),
-    fatherName: findLabelled(cells, [FATHER], asName, /mother/i),
-    accountNumber: findLabelled(cells, [ACCOUNT], asAccount),
+    name: findLabelled(cells, NAME[kind], asName, SOMEONE_ELSE) ?? findLabelled(cells, NAME_HINDI[kind], asName, SOMEONE_ELSE_HINDI),
+    fatherName: findLabelled(cells, [FATHER, FATHER_HINDI], asName, /mother|माता/i),
+    accountNumber: findLabelled(cells, [ACCOUNT, ACCOUNT_HINDI], asAccount),
     pan: findPan(lines.flat()),
   };
   if (kind === "pan" && !found.name && !found.fatherName) [found.name, found.fatherName] = unlabelledPan(cells);
@@ -141,6 +177,22 @@ export function findDetails(kind: PaperKind, lines: Word[][]): Reading {
   for (const field of FIELDS[kind]) {
     reading[field] = found[field]?.value ?? null;
     if (found[field] && !found[field].sure) reading.unclear.push(field);
+  }
+  return reading;
+}
+
+/** True when a second look, this time for Hindi too, could help. Few papers print a PAN in Hindi. */
+export function needsHindi(kind: PaperKind, reading: Reading): boolean {
+  return FIELDS[kind].some((field) => field !== "pan" && (!reading[field] || reading.unclear.includes(field)));
+}
+
+/** Keeps what was read for certain in English, and takes the rest from the second look where it found something. */
+export function fillIn(kind: PaperKind, english: Reading, both: Reading): Reading {
+  const reading = agree(kind, both, english);
+  for (const field of FIELDS[kind]) {
+    if (!english[field] || english.unclear.includes(field)) continue;
+    reading[field] = english[field];
+    reading.unclear = reading.unclear.filter((name) => name !== field);
   }
   return reading;
 }
