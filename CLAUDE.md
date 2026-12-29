@@ -4,6 +4,7 @@ Hackathon project (CodeSolstice, theme "Worst Day Ever"), due **30 Dec 2026, 11:
 
 - Design: `docs/superpowers/specs/2026-12-29-kadi-design.md`
 - Plan, split into two tracks: `docs/superpowers/plans/2026-12-29-kadi-plan.md`
+- Look of the site: `DESIGN.md`
 - Rule research: `docs/research/`
 
 ## Who does what
