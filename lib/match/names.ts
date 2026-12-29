@@ -13,7 +13,11 @@ const SPELLINGS = [
   ["laxmi", "lakshmi"],
   ["mohammed", "mohammad", "muhammad", "mohamed"],
   ["agarwal", "aggarwal", "agrawal"],
-  ["chaudhary", "choudhary", "chowdhury", "choudhury", "chaudhari", "chaudhuri"],
+  [
+    "chaudhary", "chaudhari", "chaudhuri", "chaudhry", "chaudhri", "chaudri",
+    "choudhary", "choudhury", "choudhuri", "choudhry", "choudary",
+    "chowdhury", "chowdhary", "chowdhuri", "chowdhry", "chowdary",
+  ],
   ["banerjee", "banerji"],
   ["mukherjee", "mukherji"],
   ["srinivas", "shrinivas", "sreenivas"],
