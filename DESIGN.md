@@ -33,6 +33,7 @@ A strong link is a whole line. Weak is dashed. Not proven is open in the middle.
 ## Type
 - **Laila** for headings: soft, and made for Hindi and English together.
 - **Anek Devanagari** for everything else.
+- **Tiro Devanagari Hindi** (headings) and **Mukta** (text) on the Hindi pages, so Hindi has its own voice.
 - **Kalam** and **Courier Prime** only for names as they look on a paper.
 - Sizes are the `--text-*` variables and gaps the `--space-*` variables in `app/globals.css`. Do not add new ones.
 
@@ -46,7 +47,7 @@ A strong link is a whole line. Weak is dashed. Not proven is open in the middle.
 
 ## Two languages
 
-- **English comes first, with a touch of Hindi.** One or two everyday words in a headline (naam, kaagaz, daftar), written `*naam*` in the text. They are indigo and hang from a line, like the logo. Never in body text, rules or buttons.
+- **English comes first, in plain English.** No Hindi words mixed into the headlines.
 - **Hindi is the whole site, at `/hi`.** Plain spoken Hindi, keeping the words people hear at the counter: PAN, PF, क्लेम, नॉमिनी. Names stay as printed on the paper, and rule sources stay in English.
 - The English sentence is the key in `lib/i18n/hi.ts`. Change one without the other and `tests/hindi.test.ts` fails.
 - The draft affidavit is in English only, and the Hindi page says so.
