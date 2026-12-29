@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { openReader, readPhoto } from "@/lib/read/readPhoto";
 import { PAPER_KINDS, type CaseInput, type Paper, type PaperKind } from "@/lib/types";
 import { CaseView } from "./CaseView";
@@ -19,6 +19,15 @@ type Stage =
 export function OwnPapers() {
   const [stage, setStage] = useState<Stage>({ name: "photos" });
   const [reading, setReading] = useState(false);
+
+  // Changing the language or reloading would lose what was typed, so the browser asks first.
+  const started = stage.name !== "photos";
+  useEffect(() => {
+    if (!started) return;
+    const ask = (event: BeforeUnloadEvent) => event.preventDefault();
+    window.addEventListener("beforeunload", ask);
+    return () => window.removeEventListener("beforeunload", ask);
+  }, [started]);
 
   const readAll = async (photos: Photos) => {
     setReading(true);

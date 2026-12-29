@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { boxFromDrag, exportRedacted, type Box, type Point } from "@/lib/blackout/image";
+import { useT } from "./Language";
 import styles from "./photos.module.css";
 
 const STEPS: Record<string, Point> = {
@@ -19,6 +20,7 @@ interface Props {
 }
 
 export function BlackoutEditor({ image, label, onDone, onCancel }: Props) {
+  const t = useT();
   const canvas = useRef<HTMLCanvasElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const [boxes, setBoxes] = useState<Box[]>([]);
@@ -118,17 +120,17 @@ export function BlackoutEditor({ image, label, onDone, onCancel }: Props) {
     return (
       <section aria-labelledby="editor-heading">
         <h2 id="editor-heading" ref={heading} tabIndex={-1}>
-          Check your {label} photo
+          {t("Check your {0} photo", label)}
         </h2>
-        <p>This is the copy Kadi will read. Look closely. Can you still read an Aadhaar number anywhere?</p>
+        <p>{t("This is the copy Kadi will read. Look closely. Can you still read an Aadhaar number anywhere?")}</p>
         {/* A local blob, so next/image has nothing to optimise. */}
-        <img className={styles.preview} src={preview.url} alt={`Your ${label} with the hidden parts in black`} />
+        <img className={styles.preview} src={preview.url} alt={t("Your {0} with the hidden parts in black", label)} />
         <div className={styles.actions}>
           <button type="button" className="button" onClick={() => onDone(preview.photo)}>
-            No, keep this photo
+            {t("No, keep this photo")}
           </button>
           <button type="button" className="button secondary" onClick={() => setPreview(null)}>
-            Yes, hide more
+            {t("Yes, hide more")}
           </button>
         </div>
       </section>
@@ -140,9 +142,9 @@ export function BlackoutEditor({ image, label, onDone, onCancel }: Props) {
   return (
     <section aria-labelledby="editor-heading">
       <h2 id="editor-heading" ref={heading} tabIndex={-1}>
-        Hide any Aadhaar number
+        {t("Hide any Aadhaar number")}
       </h2>
-      <p>Drag across the number to cover it in black. If this {label} has no Aadhaar number, go on without a box.</p>
+      <p>{t("Drag across the number to cover it in black. If there is no Aadhaar number, go on without a box.")}</p>
       <div className={styles.stage}>
         <div className={styles.photo}>
           <canvas
@@ -150,7 +152,7 @@ export function BlackoutEditor({ image, label, onDone, onCancel }: Props) {
             width={image.width}
             height={image.height}
             role="img"
-            aria-label={`Your ${label} photo`}
+            aria-label={t("Your {0} photo", label)}
             onPointerDown={(event) => {
               if (event.button !== 0 || !event.isPrimary) return;
               event.currentTarget.setPointerCapture(event.pointerId);
@@ -169,7 +171,10 @@ export function BlackoutEditor({ image, label, onDone, onCancel }: Props) {
               type="button"
               className={styles.box}
               style={place(box)}
-              aria-label={`Black box ${index + 1}. Arrow keys move it, Shift and arrow keys resize it, Delete removes it.`}
+              aria-label={t(
+                "Black box {0}. Arrow keys move it, Shift and arrow keys resize it, Delete removes it.",
+                index + 1,
+              )}
               onKeyDown={(event) => moveBox(event, index)}
             />
           ))}
@@ -178,7 +183,7 @@ export function BlackoutEditor({ image, label, onDone, onCancel }: Props) {
       </div>
       <div className={styles.actions}>
         <button type="button" className="button secondary" onClick={addBox}>
-          Add a box
+          {t("Add a box")}
         </button>
         <button
           type="button"
@@ -186,20 +191,20 @@ export function BlackoutEditor({ image, label, onDone, onCancel }: Props) {
           disabled={boxes.length === 0}
           onClick={() => setBoxes((all) => all.slice(0, -1))}
         >
-          Undo last box
+          {t("Undo last box")}
         </button>
       </div>
       {error && (
         <p role="alert" className={styles.error}>
-          {error}
+          {t(error)}
         </p>
       )}
       <div className={styles.actions}>
         <button type="button" className="button" disabled={busy} onClick={showPreview}>
-          {busy ? "Preparing the photo" : "See the copy"}
+          {busy ? t("Preparing the photo") : t("See the copy")}
         </button>
         <button type="button" className="button secondary" onClick={onCancel}>
-          Cancel
+          {t("Cancel")}
         </button>
       </div>
     </section>

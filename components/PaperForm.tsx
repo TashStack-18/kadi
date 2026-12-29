@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { FIELDS, blankFields } from "@/lib/read/schema";
 import { PAPER_KINDS, PAPER_LABELS, type CaseInput, type Paper, type PaperFields, type PaperKind } from "@/lib/types";
+import { Hinglish } from "./Hinglish";
+import { useT } from "./Language";
 import { PaperIcon } from "./PaperSheet";
 import styles from "./flow.module.css";
 
@@ -30,6 +32,7 @@ interface Props {
 /** The family checks what was read from the photos, or types it in. Submitting confirms every detail. */
 export function PaperForm({ papers, problems, bankHasNominee, onDone }: Props) {
   const heading = useRef<HTMLHeadingElement>(null);
+  const t = useT();
   const [error, setError] = useState(false);
   useEffect(() => heading.current?.focus(), []);
 
@@ -54,15 +57,18 @@ export function PaperForm({ papers, problems, bankHasNominee, onDone }: Props) {
   return (
     <form onSubmit={submit} autoComplete="off">
       <h1 ref={heading} tabIndex={-1}>
-        Check the details
+        <Hinglish>{t("Check the details, *dhyaan se*")}</Hinglish>
       </h1>
       <p>
-        Copy each paper exactly, even if the spelling looks wrong. Leave a paper empty if you do not have it. These
-        details stay on this device. They are not sent to us or saved.
+        {t(
+          "Copy each paper exactly, even if the spelling looks wrong. Leave a paper empty if you do not have it. These details stay on this device. They are not sent to us or saved.",
+        )}
       </p>
       {papers.some((paper) => paper.unclear.length > 0) && (
         <p className={styles.alert}>
-          Some letters were hard to read in your photos. Check the marked boxes against the paper, letter by letter.
+          {t(
+            "Some letters were hard to read in your photos. Check the marked boxes against the paper, letter by letter.",
+          )}
         </p>
       )}
       {PAPER_KINDS.map((kind) => {
@@ -71,15 +77,15 @@ export function PaperForm({ papers, problems, bankHasNominee, onDone }: Props) {
           <fieldset key={kind} className={styles.paper}>
             <legend>
               <PaperIcon kind={kind} />
-              {PAPER_LABELS[kind]}
+              {t(PAPER_LABELS[kind])}
             </legend>
-            {problems[kind] && <p className={styles.alert}>{problems[kind]}</p>}
+            {problems[kind] && <p className={styles.alert}>{t(problems[kind])}</p>}
             {FIELDS[kind].map((field) => {
               const id = `${kind}.${field}`;
               const unclear = paper?.unclear.includes(field);
               return (
                 <div key={field} className={styles.field}>
-                  <label htmlFor={id}>{LABELS[field]}</label>
+                  <label htmlFor={id}>{t(LABELS[field]!)}</label>
                   <input
                     id={id}
                     name={id}
@@ -93,7 +99,7 @@ export function PaperForm({ papers, problems, bankHasNominee, onDone }: Props) {
                   />
                   {unclear && (
                     <p id={`${id}-check`} className={styles.check}>
-                      Please check this. It was hard to read.
+                      {t("Please check this. It was hard to read.")}
                     </p>
                   )}
                 </div>
@@ -103,7 +109,7 @@ export function PaperForm({ papers, problems, bankHasNominee, onDone }: Props) {
         );
       })}
       <fieldset className={styles.paper}>
-        <legend>Is there a nominee on the bank account?</legend>
+        <legend>{t("Is there a nominee on the bank account?")}</legend>
         <div className={styles.choices}>
           {NOMINEE.map(([value, label]) => (
             <label key={value}>
@@ -113,18 +119,18 @@ export function PaperForm({ papers, problems, bankHasNominee, onDone }: Props) {
                 value={value}
                 defaultChecked={value === (bankHasNominee === null ? "unknown" : bankHasNominee ? "yes" : "no")}
               />
-              {label}
+              {t(label)}
             </label>
           ))}
         </div>
       </fieldset>
       {error && (
         <p role="alert" className={styles.alert}>
-          Add the name from at least two papers, so there is something to compare.
+          {t("Add the name from at least two papers, so there is something to compare.")}
         </p>
       )}
       <button type="submit" className="button">
-        These are right, compare them
+        {t("These are right, compare them")}
       </button>
     </form>
   );
