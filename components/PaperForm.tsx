@@ -27,7 +27,7 @@ interface Props {
   onDone: (input: CaseInput) => void;
 }
 
-/** The family checks what the AI read, or types it in. Submitting confirms every detail. */
+/** The family checks what was read from the photos, or types it in. Submitting confirms every detail. */
 export function PaperForm({ papers, problems, bankHasNominee, onDone }: Props) {
   const heading = useRef<HTMLHeadingElement>(null);
   const [error, setError] = useState(false);
@@ -58,8 +58,13 @@ export function PaperForm({ papers, problems, bankHasNominee, onDone }: Props) {
       </h1>
       <p>
         Copy each paper exactly, even if the spelling looks wrong. Leave a paper empty if you do not have it. These
-        details stay on this page, unless you download the affidavit. Then they are sent to make it, and not saved.
+        details stay on this device. They are not sent to us or saved.
       </p>
+      {papers.some((paper) => paper.unclear.length > 0) && (
+        <p className={styles.alert}>
+          Some letters were hard to read in your photos. Check the marked boxes against the paper, letter by letter.
+        </p>
+      )}
       {PAPER_KINDS.map((kind) => {
         const paper = papers.find((p) => p.kind === kind);
         return (

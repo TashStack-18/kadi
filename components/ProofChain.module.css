@@ -1,79 +1,87 @@
 .intro {
-  max-width: 40rem;
+  max-width: 42rem;
 }
 
+/* The papers hang on one line. On a phone it runs down between them. */
 .chain {
   display: grid;
   max-width: 26rem;
   margin-top: 2rem;
-  font-size: 1.0625rem;
+  font-size: 1.125rem;
 }
 
 .link {
+  --down: 180deg;
+  --line-width: 0.625rem;
+  --line-height: 100%;
   display: grid;
-  grid-template-columns: 4rem minmax(0, 1fr);
+  grid-template-columns: 2.5rem minmax(0, 1fr);
   align-items: center;
-  gap: 1rem;
-  min-height: 7rem;
-  padding: 0 0.75rem;
+  min-height: 6.5rem;
+  padding: 0 0 0 1rem;
   border: 0;
   background: none;
   color: inherit;
   font: inherit;
-  line-height: 1.35;
+  line-height: 1.25;
   text-align: left;
   cursor: pointer;
 }
 
-.link svg {
-  width: 7rem;
-  margin: 0 -1.5rem;
-  rotate: 90deg;
-  transition: scale 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+.link > :first-child {
+  align-self: stretch;
 }
 
-.link:hover svg,
-.link[aria-pressed="true"] svg {
-  scale: 1 1.35;
+.link > :last-child {
+  padding: 0.5rem 0.625rem;
 }
 
-.link span {
+.link > :last-child span {
   display: block;
 }
 
 .link strong {
+  display: block;
   font-size: 1.125em;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
+  text-decoration: underline 2px;
   text-underline-offset: 0.2em;
 }
 
-.link[aria-pressed="true"] strong {
-  color: #a3124b;
-  text-decoration-thickness: 3px;
+.link:hover > :last-child {
+  background: #fff;
+}
+
+.link[aria-pressed="true"] > :last-child {
+  background: var(--pen);
+  color: #fff;
 }
 
 @media (min-width: 72rem) {
   .chain {
     grid-template-columns:
-      minmax(0, 1fr) 8rem minmax(0, 1fr) 8rem minmax(0, 1fr) 8rem minmax(0, 1fr);
-    align-items: center;
+      minmax(0, 1fr) 7.75rem minmax(0, 1fr) 7.75rem minmax(0, 1fr) 7.75rem minmax(0, 1fr);
+    align-items: start;
     max-width: none;
-    font-size: 0.9375rem;
+    font-size: 1rem;
+  }
+
+  .chain > div[class] {
+    border-top: 0.625rem solid var(--pen);
+    border-radius: 0;
   }
 
   .link {
+    --down: 90deg;
+    --line-width: 100%;
+    --line-height: 0.625rem;
     grid-template-columns: 1fr;
-    gap: 0.25rem;
-    align-self: center;
-    padding: 0 0.375rem;
-    font-size: 1rem;
+    align-items: start;
+    gap: 0.5rem;
+    padding: 0;
     text-align: center;
   }
 
-  .link svg {
-    width: calc(100% + 1.75rem);
-    margin: 0 -0.875rem;
-    rotate: none;
+  .link > :last-child {
+    padding: 0.5rem 0.25rem;
   }
 }

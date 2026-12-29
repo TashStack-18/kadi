@@ -48,7 +48,7 @@ export function CaseView({ input, note, onEdit }: Props) {
   return (
     <ResultView input={current} result={result} note={note}>
       <div className={styles.actions}>
-        {canDraftAffidavit(current, result) && <AffidavitButton input={current} />}
+        {canDraftAffidavit(current, result) && <AffidavitButton input={current} result={result} />}
         {Object.keys(answers).length > 0 && (
           <button type="button" className="button secondary" onClick={() => setAnswers({})}>
             Change my answers

@@ -1,0 +1,22 @@
+/* Runs across, or down when a parent sets --down. */
+.line {
+  --along: var(--down, 90deg);
+  display: block;
+  width: var(--line-width, 100%);
+  height: var(--line-height, 0.625rem);
+  background: var(--pen);
+}
+
+.line[data-strength="weak"] {
+  background: repeating-linear-gradient(var(--along), var(--pen) 0 0.75rem, transparent 0.75rem 1.125rem);
+}
+
+.line[data-strength="unproven"],
+.line[data-strength="conflict"] {
+  background: linear-gradient(var(--along), var(--pen) 32%, transparent 32% 68%, var(--pen) 68%);
+}
+
+.line[data-strength="conflict"] {
+  --pen: var(--break);
+  rotate: 6deg;
+}

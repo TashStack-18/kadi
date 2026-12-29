@@ -120,7 +120,7 @@ export function BlackoutEditor({ image, label, onDone, onCancel }: Props) {
         <h2 id="editor-heading" ref={heading} tabIndex={-1}>
           Check your {label} photo
         </h2>
-        <p>This is the exact copy we would send. Look closely. Can you still read an Aadhaar number anywhere?</p>
+        <p>This is the copy Kadi will read. Look closely. Can you still read an Aadhaar number anywhere?</p>
         {/* A local blob, so next/image has nothing to optimise. */}
         <img className={styles.preview} src={preview.url} alt={`Your ${label} with the hidden parts in black`} />
         <div className={styles.actions}>

@@ -10,9 +10,23 @@ Built for CodeSolstice 2026, theme "Worst Day Ever", by team Claude's Clan: Tash
 
 ## Status
 
-Working: comparing names, linking papers by shared numbers, asking the family when unsure, ordering the fixes, and a draft affidavit PDF. Families type the details from each paper. Plain code compares them, and no paper details go to an AI service.
+Working: comparing names, linking papers by shared numbers, asking the family when unsure, ordering the fixes, and a draft affidavit PDF. Families add photos or type the details. Photos are read on their own phone or computer with [Tesseract](https://github.com/naptha/tesseract.js), a free text reader, and are never uploaded. Plain code compares the names, and no paper details go to an AI service.
 
-Photo reading is built but switched off on the live site. It needs an `ANTHROPIC_API_KEY`, and has only been tested with stand-in replies, never the real AI.
+Photo reading can get letters wrong, so doubtful boxes are marked and the family checks every detail. It has been tested on 7 made-up papers, tilted and blurred by computer, not on real papers or handwriting. It reads English print only.
+
+The site has no server code that receives a photo, a name or a number. The affidavit PDF is made in the browser too. See [Security](#security).
+
+## Security
+
+These are government papers, so the safest thing is never to receive them.
+
+- **Nothing to steal:** photos are read, names compared and the affidavit made in the browser. There is no API, account or database.
+- **A strict content policy** ([proxy.ts](proxy.ts)): only scripts sent with the page may run, and the page may only talk to this site.
+- **Other headers** ([next.config.ts](next.config.ts)): no framing, no type guessing, no referrer, no camera, microphone or location.
+- **No bot check (such as Turnstile):** there is no form that reaches a server, so there is nothing for a bot to abuse. Adding one would send every visitor's details to another company.
+- Numbers are masked on the result. `npm audit --omit=dev` found no known problems on 29 Dec 2026.
+
+What this cannot protect is on the [privacy page](https://kadi-sigma.vercel.app/privacy).
 
 ## How well the matcher does
 

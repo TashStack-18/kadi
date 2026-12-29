@@ -1,28 +1,34 @@
 :root {
-  --ground: #fbfdfb;
-  --table: #cfe3d9; /* the table the papers lie on */
-  --ink: #10302a;
-  --green: #0e4a3d;
-  --muted: #4c635c;
-  --line: #c3d5cc;
-  --wash: #edf5f0;
-  --thread: #c2185b; /* what ties papers together */
-  --thread-soft: #fce6ee;
-  --marker: #ffe14d; /* highlighter pen: what differs */
+  --ground: #ffffff;
+  --ink: #14122b;
+  --pen: #1b27d1; /* ballpoint: what ties papers together */
+  --marigold: #ffb800;
+  --sky: #c4e4ff;
+  --break: #ff5a2b; /* where a name breaks */
+  --muted: #4b4968;
+  --rule: #c9c8d8;
+  --notice: #fff0b8;
 
-  --heading: var(--font-heading), "Noto Serif Devanagari", Georgia, serif;
+  --loud: var(--font-anek), system-ui, sans-serif;
+  --hand: var(--font-pen), cursive;
   --typed: var(--font-typed), "Courier New", monospace;
 
   /* One size per job. */
   --text-note: 1rem;
-  --text-body: 1.1875rem;
-  --text-lead: clamp(1.3125rem, 1.2rem + 0.5vw, 1.5rem);
-  --text-item: 1.5rem;
-  --text-section: clamp(2rem, 1.7rem + 1.4vw, 2.875rem);
-  --text-title: clamp(2.25rem, 1.75rem + 2.4vw, 3.75rem);
-  --text-display: clamp(2.625rem, 1.8rem + 3.4vw, 4.5rem);
+  --text-body: 1.125rem;
+  --text-lead: 1.25rem;
+  --text-item: 1.375rem;
+  --text-section: clamp(1.75rem, 1.5rem + 1.2vw, 2.5rem);
+  --text-title: clamp(2.125rem, 1.7rem + 2vw, 3.25rem);
+  --text-shout: clamp(2.75rem, 1.6rem + 5vw, 6rem);
 
-  --page: 74rem;
+  /* One gap per job. */
+  --space-s: 0.75rem;
+  --space-m: 1.5rem;
+  --space-l: 2.5rem;
+  --space-section: clamp(3rem, 2.25rem + 3vw, 5rem);
+
+  --page: 72rem;
 }
 
 * {
@@ -30,13 +36,13 @@
 }
 
 ::selection {
-  background: var(--marker);
-  color: var(--ink);
+  background: var(--pen);
+  color: #fff;
 }
 
 html {
-  accent-color: var(--green);
-  scrollbar-color: var(--green) var(--wash);
+  accent-color: var(--pen);
+  scrollbar-color: var(--pen) #fff;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -44,29 +50,30 @@ body {
   margin: 0;
   background: var(--ground);
   color: var(--ink);
-  font-family: var(--font-body), system-ui, sans-serif;
+  font-family: var(--loud);
+  overflow-x: clip;
   font-size: var(--text-body);
-  line-height: 1.55;
+  line-height: 1.45;
 }
 
 h1,
 h2 {
-  font-family: var(--heading);
-  font-weight: 400;
-  letter-spacing: -0.015em;
+  font-weight: 800;
+  font-stretch: 112%;
+  letter-spacing: -0.03em;
   text-wrap: balance;
 }
 
 h1 {
   margin: 0 0 1.25rem;
   font-size: var(--text-title);
-  line-height: 1.08;
+  line-height: 1;
 }
 
 h2 {
   margin: 0 0 1rem;
   font-size: var(--text-section);
-  line-height: 1.12;
+  line-height: 1.05;
 }
 
 h3 {
@@ -87,29 +94,30 @@ li {
 }
 
 li::marker {
-  color: var(--thread);
+  color: var(--pen);
 }
 
 a {
-  color: var(--green);
-  text-decoration-thickness: 1px;
+  color: var(--pen);
+  text-decoration-thickness: 2px;
   text-underline-offset: 0.2em;
 }
 
 a:hover {
-  text-decoration-thickness: 2px;
+  text-decoration-thickness: 4px;
 }
 
-/* Highlighter pen over the part of a name that differs */
+/* The part of a name that differs, struck with a pen */
 mark {
-  padding: 0.02em 0;
-  border-radius: 0.12em 0.25em 0.1em 0.2em;
-  background: var(--marker);
+  background: none;
   color: inherit;
+  text-decoration: underline 0.15em var(--break);
+  text-decoration-skip-ink: none;
+  text-underline-offset: 0.1em;
 }
 
 :focus-visible {
-  outline: 3px solid var(--thread);
+  outline: 4px solid var(--pen);
   outline-offset: 3px;
 }
 
@@ -134,36 +142,78 @@ main.wide {
   padding-inline: 1.25rem;
 }
 
-.site-header {
-  background: var(--table);
+.skip {
+  position: absolute;
+  z-index: 10;
+  top: 0.5rem;
+  left: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: #fff;
+  translate: 0 -200%;
 }
 
-.site-header a {
-  margin-left: max(1.25rem, calc((100vw - var(--page)) / 2 + 1.25rem));
+.skip:focus {
+  translate: none;
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  overflow: clip;
+  border-bottom: 3px solid var(--ink);
+  background: var(--marigold);
 }
 
 .brand {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 0.4em;
-  min-height: 4rem;
-  color: var(--ink);
-  font-family: var(--heading);
-  font-size: 1.625rem;
-  text-decoration: none;
+  height: 4.25rem;
+  margin-left: max(1.25rem, calc((100vw - var(--page)) / 2 + 1.25rem));
+  color: var(--pen);
 }
 
 .brand svg {
-  width: 2.5rem;
-  fill: none;
-  stroke: var(--thread);
-  stroke-width: 4;
+  height: 3.25rem;
+}
+
+/* The logo's top line runs in from the edge of the page. */
+.brand::before {
+  content: "";
+  position: absolute;
+  top: calc(0.5rem + 3.25rem * 47 / 184);
+  right: calc(100% - 1px);
+  width: 100vw;
+  height: calc(3.25rem * 22 / 184);
+  background: currentcolor;
+}
+
+.site-header nav {
+  display: flex;
+  gap: clamp(0.75rem, 2vw, 1.75rem);
+  margin-right: max(1.25rem, calc((100vw - var(--page)) / 2 + 1.25rem));
+}
+
+.site-header nav a {
+  display: grid;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--ink);
+  font-size: var(--text-note);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.site-header nav a:hover {
+  text-decoration: underline 3px;
 }
 
 .site-footer {
   padding: 2rem 1.25rem;
   background: var(--ink);
-  color: #dcebe4;
+  color: #fff;
   font-size: var(--text-note);
 }
 
@@ -172,53 +222,81 @@ main.wide {
   margin: 0 auto;
 }
 
+.site-footer a {
+  display: inline-block;
+  padding: 0.625rem 1.5rem 0.625rem 0;
+  color: inherit;
+}
+
+.prose h2 {
+  margin-top: var(--space-l);
+}
+
+.prose ul {
+  padding-left: 1.25rem;
+}
+
+.prose li {
+  margin-bottom: var(--space-s);
+}
+
+main > .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-s);
+  margin-top: var(--space-m);
+}
+
 .button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  min-height: 3.25rem;
-  padding: 0.625rem 1.5rem;
-  border: 2px solid var(--green);
-  border-radius: 2rem;
-  background: var(--green);
+  min-height: 3rem;
+  padding: 0.5rem 1.25rem;
+  border: 3px solid var(--ink);
+  background: var(--pen);
   color: #fff;
   font: inherit;
-  font-weight: 600;
-  line-height: 1.25;
+  font-weight: 700;
+  line-height: 1.2;
   text-align: center;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 0.15s, transform 0.15s;
+  transition: background-color 0.15s, color 0.15s, rotate 0.2s cubic-bezier(0.2, 0.9, 0.2, 1);
 }
 
 .button:hover {
   background: var(--ink);
+  rotate: -1.5deg;
 }
 
 .button:active {
-  transform: translateY(1px);
+  rotate: 0deg;
+  translate: 0 2px;
 }
 
 .button.secondary {
-  background: transparent;
-  color: var(--green);
+  background: #fff;
+  color: var(--ink);
 }
 
 .button.secondary:hover {
-  background: rgb(255 255 255 / 0.65);
+  background: var(--marigold);
 }
 
 .button:disabled,
 .button[data-disabled] {
   border-color: var(--muted);
-  background: transparent;
+  border-style: dashed;
+  background: #fff;
   color: var(--muted);
   cursor: not-allowed;
+  rotate: none;
 }
 
 label.button:focus-within {
-  outline: 3px solid var(--thread);
+  outline: 4px solid var(--pen);
   outline-offset: 3px;
 }
 

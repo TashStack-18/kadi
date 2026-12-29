@@ -1,4 +1,3 @@
-import { z } from "zod";
 import type { Paper, PaperFields, PaperKind } from "@/lib/types";
 
 /** The only details we ask for on each paper. Nothing else is read or typed in. */
@@ -20,11 +19,6 @@ export const blankFields: PaperFields = {
   bankName: null,
   nominee: null,
 };
-
-export function readingSchema(kind: PaperKind) {
-  const fields = Object.fromEntries(FIELDS[kind].map((field) => [field, z.string().nullable()]));
-  return z.object({ ...fields, unclear: z.array(z.string()) });
-}
 
 export type Reading = Partial<Record<keyof PaperFields, string | null>> & { unclear: string[] };
 

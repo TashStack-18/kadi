@@ -29,46 +29,52 @@ export function FamilyQuestion({ difference, chain, note, onAnswer, onEdit }: Pr
   );
 
   return (
-    <div className={`inner ${styles.question}`}>
-      <h1 ref={heading} tabIndex={-1}>
-        Is this the same person?
-      </h1>
-      <dl className={styles.names}>
-        {[
-          { kind: reference, name: match.b, against: null },
-          { kind: paper, name: match.a, against: match.b },
-        ].map(({ kind, name, against }) => (
-          <div key={kind}>
-            <dt>{PAPER_LABELS[kind]}</dt>
-            <dd>
-              <PersonName name={name} reference={against} />
-            </dd>
-          </div>
-        ))}
-      </dl>
-      <p>{match.reason}</p>
-      {clues.length > 0 && (
-        <p>
-          <strong>What may help:</strong> {clues.map((c) => c.basis).join(". ")}.
-        </p>
-      )}
-      <div className={styles.actions}>
-        {ANSWERS.map(([answer, text]) => (
-          <button key={answer} type="button" className="button secondary" onClick={() => onAnswer(answer)}>
-            {text}
-          </button>
-        ))}
+    <>
+      <div className={styles.top}>
+        <div className="inner">
+          <h1 ref={heading} tabIndex={-1}>
+            Is this the same person?
+          </h1>
+          <dl className={styles.names}>
+            {[
+              { kind: reference, name: match.b, against: null },
+              { kind: paper, name: match.a, against: match.b },
+            ].map(({ kind, name, against }) => (
+              <div key={kind}>
+                <dt>{PAPER_LABELS[kind]}</dt>
+                <dd>
+                  <PersonName name={name} reference={against} />
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
       </div>
-      <p className={styles.small}>
-        Only say &ldquo;same person&rdquo; if you are certain. If you are not, we will not suggest changing the{" "}
-        {labelInSentence(paper)}.
-      </p>
-      {onEdit && (
-        <button type="button" className={styles.back} onClick={onEdit}>
-          A name is typed wrong. Change the details
-        </button>
-      )}
-      {note && <p className={styles.small}>{note}</p>}
-    </div>
+      <div className={`inner ${styles.question}`}>
+        <p>{match.reason}</p>
+        {clues.length > 0 && (
+          <p>
+            <strong>What may help:</strong> {clues.map((c) => c.basis).join(". ")}.
+          </p>
+        )}
+        <div className={styles.actions}>
+          {ANSWERS.map(([answer, text]) => (
+            <button key={answer} type="button" className="button secondary" onClick={() => onAnswer(answer)}>
+              {text}
+            </button>
+          ))}
+        </div>
+        <p className={styles.small}>
+          Only say &ldquo;same person&rdquo; if you are certain. If you are not, we will not suggest changing the{" "}
+          {labelInSentence(paper)}.
+        </p>
+        {onEdit && (
+          <button type="button" className={styles.back} onClick={onEdit}>
+            A name is typed wrong. Change the details
+          </button>
+        )}
+        {note && <p className={styles.small}>{note}</p>}
+      </div>
+    </>
   );
 }

@@ -1,14 +1,65 @@
+/* Two papers, and a gap where the line should be */
+.top {
+  padding: var(--space-l) 0;
+  border-bottom: 3px solid var(--ink);
+  background: var(--marigold);
+}
+
 .question {
-  padding-block: 2.5rem 1rem;
+  padding-block: 2rem 1rem;
 }
 
 .names {
   display: grid;
-  gap: 1rem;
-  margin: 1.5rem 0;
-  padding: 1.5rem;
-  border-radius: 1rem;
-  background: var(--table);
+  --gap: 3.5rem;
+  margin: 2rem 0 0;
+}
+
+.names > div {
+  padding: 0.75rem 1rem;
+  border: 3px solid var(--ink);
+  background: #fff;
+}
+
+.names > div {
+  position: relative;
+}
+
+.names > div + div {
+  margin-top: var(--gap);
+}
+
+/* The line stops short: nobody has joined these two yet. */
+.names > div + div::before {
+  content: "";
+  position: absolute;
+  bottom: calc(100% + 3px);
+  left: 1.5rem;
+  width: 0.625rem;
+  height: calc(var(--gap) - 6px);
+  background: linear-gradient(var(--pen) 32%, transparent 32% 68%, var(--pen) 68%);
+}
+
+@media (min-width: 60rem) {
+  .names {
+    --gap: 7rem;
+    grid-template-columns: 1fr 1fr;
+    column-gap: var(--gap);
+  }
+
+  .names > div + div {
+    margin-top: 0;
+  }
+
+  .names > div + div::before {
+    top: calc(50% - 0.3125rem);
+    right: calc(100% + 3px);
+    bottom: auto;
+    left: auto;
+    width: calc(var(--gap) - 6px);
+    height: 0.625rem;
+    background: linear-gradient(90deg, var(--pen) 32%, transparent 32% 68%, var(--pen) 68%);
+  }
 }
 
 .names dt {
@@ -17,10 +68,9 @@
 
 .names dd {
   margin: 0;
-  font-family: var(--typed);
-  font-size: clamp(1.5rem, 1.1rem + 1.8vw, 2.5rem);
-  font-weight: 700;
-  letter-spacing: -0.035em;
+  font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.375rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
   line-height: 1.25;
 }
 
@@ -45,7 +95,7 @@
   padding: 0;
   border: 0;
   background: none;
-  color: var(--green);
+  color: var(--pen);
   font: inherit;
   text-align: left;
   text-decoration: underline;
@@ -56,17 +106,15 @@
 .alert {
   flex-basis: 100%;
   padding: 0.75rem 1rem;
-  border-radius: 0.75rem;
-  background: #fff6c9;
+  border: 3px solid var(--ink);
+  background: var(--notice);
 }
 
 .paper {
   min-width: 0;
-  margin: 2rem 0;
+  margin: 2.5rem 0;
   padding: 1.25rem;
-  border: 1px solid var(--line);
-  border-radius: 1rem;
-  background: #fff;
+  border: 3px solid var(--ink);
 }
 
 .paper legend {
@@ -90,17 +138,19 @@
 
 .field input {
   width: 100%;
-  min-height: 3rem;
+  min-height: 3.25rem;
   padding: 0.5rem 0.75rem;
-  border: 1px solid var(--muted);
-  border-radius: 0.5rem;
-  background: var(--ground);
+  border: 3px solid var(--ink);
+  border-radius: 0;
+  background: #fff;
   color: inherit;
   font: inherit;
 }
 
 .field input[data-unclear] {
-  border: 2px solid var(--thread);
+  border-color: var(--break);
+  border-bottom-width: 8px;
+  background: var(--notice);
 }
 
 .check {
