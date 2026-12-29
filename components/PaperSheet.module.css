@@ -53,8 +53,8 @@
 }
 
 .sheet dl div[data-tied] {
-  background: var(--pen);
-  color: #fff;
+  background: var(--ink);
+  color: var(--glow);
 }
 
 .sheet dl div[data-tied] dt {

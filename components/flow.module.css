@@ -37,7 +37,7 @@
   left: 1.5rem;
   width: 0.25rem;
   height: calc(var(--gap) - 2px);
-  background: linear-gradient(var(--pen) 32%, transparent 32% 68%, var(--pen) 68%);
+  background: linear-gradient(var(--thread) 32%, transparent 32% 68%, var(--thread) 68%);
 }
 
 @media (min-width: 60rem) {
@@ -58,7 +58,7 @@
     left: auto;
     width: calc(var(--gap) - 2px);
     height: 0.25rem;
-    background: linear-gradient(90deg, var(--pen) 32%, transparent 32% 68%, var(--pen) 68%);
+    background: linear-gradient(90deg, var(--thread) 32%, transparent 32% 68%, var(--thread) 68%);
   }
 }
 
@@ -115,7 +115,7 @@
   padding: 0;
   border: 0;
   background: none;
-  color: var(--pen);
+  color: var(--thread-text);
   font: inherit;
   text-align: left;
   text-decoration: underline;

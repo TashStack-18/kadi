@@ -86,7 +86,7 @@
   padding: 0 0.5rem;
   border: 0;
   background: none;
-  color: var(--pen);
+  color: var(--thread-text);
   font: inherit;
   text-decoration: underline;
   cursor: pointer;
