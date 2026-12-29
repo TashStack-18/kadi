@@ -12,7 +12,7 @@ Built for CodeSolstice 2026, theme "Worst Day Ever", by team Claude's Clan: Tash
 
 Working: comparing names, linking papers by shared numbers, asking the family when unsure, ordering the fixes, and a draft affidavit PDF. Families add photos or type the details. Photos are read on their own phone or computer with [Tesseract](https://github.com/naptha/tesseract.js), a free text reader, and are never uploaded. Plain code compares the names, and no paper details go to an AI service.
 
-Photo reading can get letters wrong, so doubtful boxes are marked and the family checks every detail. It has been tested on 7 made-up papers, tilted and blurred by computer, not on real papers or handwriting. It reads English print only.
+Photo reading can get letters wrong, so doubtful boxes are marked and the family checks every detail. It reads English and Hindi print. It has been tested on 12 made-up papers (7 English or bilingual, 5 Hindi), tilted and blurred by computer, not on real papers or handwriting. Hindi tables with ruled lines and dark photos are the hardest: those boxes are often left blank for the family to fill in. A Hindi name and an English one are not compared by Kadi. The family is asked if they are the same person.
 
 The site has no server code that receives a photo, a name or a number. The affidavit PDF is made in the browser too. See [Security](#security).
 

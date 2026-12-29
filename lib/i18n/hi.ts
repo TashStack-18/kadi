@@ -101,8 +101,8 @@ export const hi: Record<string, string> = {
   "What does happen": "फिर होता क्या है",
   "Vercel hosts this website. Like any host, it can see your internet address and which page you opened, but not your papers.":
     "यह वेबसाइट Vercel पर चलती है। हर होस्ट की तरह वह आपका इंटरनेट पता और खोला गया पेज देख सकता है, पर आपके कागज़ नहीं।",
-  "Your browser keeps a copy of the text reader so it starts faster next time. It holds English letter shapes, not your papers.":
-    "अक्षर पढ़ने वाले प्रोग्राम की एक कॉपी आपके ब्राउज़र में रहती है, ताकि अगली बार जल्दी शुरू हो। उसमें अंग्रेज़ी अक्षरों की बनावट है, आपके कागज़ नहीं।",
+  "Your browser keeps a copy of the text reader so it starts faster next time. It holds English and Hindi letter shapes, not your papers.":
+    "अक्षर पढ़ने वाले प्रोग्राम की एक कॉपी आपके ब्राउज़र में रहती है, ताकि अगली बार जल्दी शुरू हो। उसमें अंग्रेज़ी और हिंदी अक्षरों की बनावट है, आपके कागज़ नहीं।",
   "Your photos and details are gone from this page when you close or reload it.":
     "पेज बंद करते ही या दोबारा खोलते ही आपकी फ़ोटो और जानकारी यहाँ से मिट जाती है।",
   "If you download the draft affidavit, that file is yours to look after. It has names in it.":
