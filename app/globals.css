@@ -1,0 +1,38 @@
+:root {
+  --bg: #f7f4ec;
+  --ink: #1b2336;
+  --indigo: #22305c;
+  --saffron: #e8912d;
+  --muted: #55596b;
+  --indigo-tint: #dde3f0;
+  --saffron-tint: #f6dfbb;
+  --card: #ece6d6;
+  --line: #cfc7b0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--indigo);
+  font-family: var(--font-heading), system-ui, sans-serif;
+  line-height: 1.15;
+}
+
+main {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 3rem 1.25rem;
+}
