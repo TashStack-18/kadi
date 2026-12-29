@@ -58,7 +58,7 @@ export function PaperForm({ papers, problems, bankHasNominee, onDone }: Props) {
       </h1>
       <p>
         Copy each paper exactly, even if the spelling looks wrong. Leave a paper empty if you do not have it. These
-        details stay on this page, unless you download the affidavit. Then they are sent to make it, and not saved.
+        details stay on this device. They are not sent to us or saved.
       </p>
       {papers.some((paper) => paper.unclear.length > 0) && (
         <p className={styles.alert}>

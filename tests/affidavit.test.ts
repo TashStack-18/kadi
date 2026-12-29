@@ -1,6 +1,5 @@
 import { PDFDocument } from "pdf-lib";
 import { describe, expect, it } from "vitest";
-import { POST } from "@/app/api/affidavit/route";
 import { analyseCase } from "@/lib/case/analyse";
 import { affidavitPdf, affidavitText } from "@/lib/pdf/affidavit";
 import { raoCase, raoPapers } from "@/lib/sample/rao";
@@ -8,8 +7,6 @@ import { raoAnsweredCase } from "@/lib/sample/rao-result";
 import type { CaseInput } from "@/lib/types";
 
 const text = (input: CaseInput) => affidavitText(input, analyseCase(input)).join("\n");
-const post = (body: unknown) =>
-  POST(new Request("http://localhost/api/affidavit", { method: "POST", body: typeof body === "string" ? body : JSON.stringify(body) }));
 
 describe("affidavitText", () => {
   it("lists every spelling with its paper, and the evidence", () => {
@@ -53,22 +50,5 @@ describe("affidavitPdf", () => {
     const papers = raoPapers.map((p) => (p.kind === "passbook" ? { ...p, fields: { ...p.fields, name: `R. K.${space}Rao` } } : p));
     const input = { ...raoAnsweredCase, papers, answers: { ...raoAnsweredCase.answers, passbook: "same_person" as const } };
     await expect(affidavitPdf(input, analyseCase(input))).resolves.toBeInstanceOf(Uint8Array);
-  });
-});
-
-describe("POST /api/affidavit", () => {
-  it("returns a private PDF download", async () => {
-    const response = await post(raoAnsweredCase);
-    expect(response.status).toBe(200);
-    expect(response.headers.get("content-type")).toBe("application/pdf");
-    expect(response.headers.get("cache-control")).toBe("no-store");
-    expect(Buffer.from(await response.arrayBuffer()).subarray(0, 5).toString()).toBe("%PDF-");
-  });
-
-  it("refuses bad input and a case with nothing to state", async () => {
-    expect((await post("not json")).status).toBe(400);
-    expect((await post({ papers: "x" })).status).toBe(400);
-    expect((await post({ ...raoAnsweredCase, papers: [raoPapers[0], raoPapers[0]] })).status).toBe(400);
-    expect((await post({ ...raoAnsweredCase, papers: [raoPapers[0]] })).status).toBe(422);
   });
 });

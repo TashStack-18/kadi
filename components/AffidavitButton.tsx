@@ -1,22 +1,19 @@
 "use client";
 
 import { useState } from "react";
-import type { CaseInput } from "@/lib/types";
+import type { CaseInput, CaseResult } from "@/lib/types";
 import styles from "./flow.module.css";
 
-export function AffidavitButton({ input }: { input: CaseInput }) {
+export function AffidavitButton({ input, result }: { input: CaseInput; result: CaseResult }) {
   const [state, setState] = useState<"ready" | "busy" | "failed">("ready");
 
   const download = async () => {
     setState("busy");
     try {
-      const response = await fetch("/api/affidavit", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(input),
-      });
-      if (!response.ok) throw new Error();
-      const url = URL.createObjectURL(await response.blob());
+      // Made here, so the details never leave this device.
+      const { affidavitPdf } = await import("@/lib/pdf/affidavit");
+      const pdf = await affidavitPdf(input, result);
+      const url = URL.createObjectURL(new Blob([pdf as Uint8Array<ArrayBuffer>], { type: "application/pdf" }));
       const link = document.createElement("a");
       link.href = url;
       link.download = "kadi-draft-affidavit.pdf";
@@ -35,7 +32,7 @@ export function AffidavitButton({ input }: { input: CaseInput }) {
       </button>
       {state === "failed" && (
         <p role="alert" className={styles.alert}>
-          We could not prepare the draft. Check your connection and try again.
+          We could not prepare the draft. Reload the page and try again.
         </p>
       )}
     </>
