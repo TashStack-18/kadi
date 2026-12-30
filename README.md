@@ -13,7 +13,7 @@ Kadi helps a bereaved family see which name differences can hold up a claim, and
 [![Next.js 16](https://img.shields.io/badge/Next.js-16-2c211c)](https://nextjs.org)
 [![TypeScript](https://img.shields.io/badge/TypeScript-7-2c211c)](https://www.typescriptlang.org)
 
-[Open Kadi](https://kadi-sigma.vercel.app) · [हिन्दी में देखें](https://kadi-sigma.vercel.app/hi) · [See an example family](https://kadi-sigma.vercel.app/sample) · [Report a problem](https://github.com/TashStack-18/kadi/issues)
+[Open Kadi](https://kadi-sigma.vercel.app) · [हिन्दी में देखें](https://kadi-sigma.vercel.app/hi) · [See an example family](https://kadi-sigma.vercel.app/sample) · [Final presentation (PDF)](docs/Claudes-Clan-Kadi-Final-Presentation.pdf) · [Report a problem](https://github.com/TashStack-18/kadi/issues)
 
 <img src="docs/images/home.jpg" width="820" alt="The Kadi home page. A man sits by a window, and four papers above him each spell his name differently.">
 
